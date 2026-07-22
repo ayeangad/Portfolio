@@ -10,6 +10,8 @@ import { Resume } from './pages/Resume';
 import { Writing } from './pages/Writing';
 import { NotFound } from './pages/NotFound';
 
+import { ThemeProvider } from './components/ThemeContext';
+
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -35,12 +37,14 @@ const AnimatedRoutes = () => {
 
 const App: React.FC = () => {
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="noise-overlay" />
-      <Navigation />
-      <AnimatedRoutes />
-    </Router>
+    <ThemeProvider>
+      <Router>
+        <ScrollToTop />
+        <div className="noise-overlay" />
+        <Navigation />
+        <AnimatedRoutes />
+      </Router>
+    </ThemeProvider>
   );
 };
 

@@ -16,14 +16,12 @@
   --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Premium architectural paper at night */
-    --bg-color: #161615;      /* Warm charcoal */
-    --text-primary: #E8E8E6;  /* Soft off-white */
-    --text-secondary: #8A8A88; /* Muted grey */
-    --text-tertiary: #525250;  /* Deeper grey */
-  }
+[data-theme='dark'] {
+  /* Premium architectural paper at night */
+  --bg-color: #161615;      /* Warm charcoal */
+  --text-primary: #E8E8E6;  /* Soft off-white */
+  --text-secondary: #8A8A88; /* Muted grey */
+  --text-tertiary: #525250;  /* Deeper grey */
 }
 
 * {
@@ -41,7 +39,7 @@ body {
   line-height: 1.4;
   overflow-x: hidden;
   font-size: 16px;
-  transition: background-color 0.4s var(--ease-slow), color 0.4s var(--ease-slow);
+  transition: background-color 0.8s var(--ease-slow), color 0.8s var(--ease-slow);
 }
 
 ::selection {
@@ -63,18 +61,16 @@ a {
   height: 100vh;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.04;
-  /* Removed for now due to Vite parsing errors with the SVG data URI */
+  opacity: 0.015; /* Barely visible */
   background-image: none;
   mix-blend-mode: multiply;
+  transition: opacity 0.8s var(--ease-slow);
 }
 
 /* Dark mode grain adjustment */
-@media (prefers-color-scheme: dark) {
-  .noise-overlay {
-    mix-blend-mode: overlay;
-    opacity: 0.02;
-  }
+[data-theme='dark'] .noise-overlay {
+  mix-blend-mode: overlay;
+  opacity: 0.01;
 }
 
 /* Typography Utilities */

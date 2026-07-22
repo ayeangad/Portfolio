@@ -1,11 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 
 export const CentralisedExchange: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
   const svgRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(svgRef, { once: true, margin: "-20%" });
   
+  const { scrollYProgress } = useScroll();
   const easeLuxury = [0.16, 1, 0.3, 1];
 
   return (
@@ -34,7 +35,12 @@ export const CentralisedExchange: React.FC = () => {
             transition={{ duration: 2 }}
             animate={{ x: isHovered ? -10 : 0 }}
           >
-            <p className="meta-tiny" style={{ marginBottom: '1.5rem' }}>02</p>
+            <motion.p 
+              className="meta-tiny" 
+              style={{ marginBottom: '1.5rem', y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
+            >
+              02
+            </motion.p>
             <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
               Centralised Exchange
             </h2>

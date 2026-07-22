@@ -1,14 +1,32 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 export const Hero: React.FC = () => {
+  const [ticker, setTicker] = useState('001');
+
+  useEffect(() => {
+    const sequence = ['001', '002', '003', '005', '008', '000 — INIT ...'];
+    let index = 0;
+    
+    const interval = setInterval(() => {
+      index++;
+      if (index < sequence.length) {
+        setTicker(sequence[index]);
+      } else {
+        clearInterval(interval);
+      }
+    }, 120); // Fast tick
+
+    return () => clearInterval(interval);
+  }, []);
+
   const containerVariants = {
     initial: { opacity: 0 },
     animate: {
       opacity: 1,
       transition: {
         staggerChildren: 0.1,
-        delayChildren: 0.2
+        delayChildren: 0.8 // Wait for ticker to almost finish
       }
     }
   };
@@ -28,16 +46,11 @@ export const Hero: React.FC = () => {
   return (
     <section style={{ minHeight: '100vh', position: 'relative' }}>
       
-      {/* Tiny Metadata top left to anchor the page */}
+      {/* Ticking Metadata */}
       <div style={{ position: 'absolute', top: '2.5rem', left: '5vw' }}>
-        <motion.span 
-          className="meta-tiny"
-          initial={{ opacity: 0, filter: 'blur(2px)' }}
-          animate={{ opacity: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          000 — INIT ...
-        </motion.span>
+        <span className="meta-tiny" style={{ color: ticker.includes('INIT') ? 'var(--text-tertiary)' : 'var(--text-secondary)' }}>
+          {ticker}
+        </span>
       </div>
 
       <div className="grid-container">
@@ -59,7 +72,7 @@ export const Hero: React.FC = () => {
           </motion.h1>
         </div>
 
-        {/* Layer 2: The Title (Appearing with confidence 700ms after name assembles) */}
+        {/* Layer 2: The Title */}
         <div style={{ gridColumn: '8 / span 4', marginTop: '40vh' }}>
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -67,7 +80,7 @@ export const Hero: React.FC = () => {
             transition={{ 
               duration: 1.2, 
               ease: [0.16, 1, 0.3, 1],
-              delay: 0.2 + (name.length * 0.1) + 0.7 // name start delay + stagger total + 700ms 
+              delay: 0.8 + (name.length * 0.1) + 0.7 
             }}
           >
             <p className="text-body-dense" style={{ color: 'var(--text-secondary)' }}>

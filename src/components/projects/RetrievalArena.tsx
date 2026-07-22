@@ -12,6 +12,8 @@ export const RetrievalArena: React.FC = () => {
   const svgRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(svgRef, { once: true, margin: "-20%" });
 
+  const { scrollYProgress } = useScroll();
+
   return (
     <section 
       ref={containerRef}
@@ -37,9 +39,14 @@ export const RetrievalArena: React.FC = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 2 }}
-            animate={{ x: isHovered ? -10 : 0 }} // Subtle shift left on hover
+            animate={{ x: isHovered ? -10 : 0 }}
           >
-            <p className="meta-tiny" style={{ marginBottom: '1.5rem' }}>01</p>
+            <motion.p 
+              className="meta-tiny" 
+              style={{ marginBottom: '1.5rem', y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
+            >
+              01
+            </motion.p>
             <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
               Retrieval Arena
             </h2>
