@@ -29,7 +29,7 @@ export const Home: React.FC = () => {
       <div className="spacer-giant" />
       
       {/* Introduction to Projects */}
-      <section className="grid-container" style={{ marginBottom: '10vh' }}>
+      <section className="grid-container" style={{ marginBottom: '5vh' }}>
         <div style={{ gridColumn: '2 / span 10' }}>
           <motion.div
             initial={{ opacity: 0 }}
@@ -38,7 +38,7 @@ export const Home: React.FC = () => {
             transition={{ duration: 2 }}
             style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--text-tertiary)', paddingBottom: '2rem' }}
           >
-            <h2 className="text-display" style={{ fontSize: '2rem' }}>Selected Work</h2>
+            <h2 className="text-display" style={{ fontSize: '2.5rem' }}>Selected Work</h2>
             <Link to="/archive" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>
               View Archive →
             </Link>
@@ -47,10 +47,10 @@ export const Home: React.FC = () => {
       </section>
 
       <RetrievalArena />
-      <div className="spacer-huge" />
+      <div className="spacer-large" />
       
       <CentralisedExchange />
-      <div className="spacer-giant" />
+      <div className="spacer-large" />
 
       <Contact />
     </motion.main>

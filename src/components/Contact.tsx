@@ -11,9 +11,9 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section style={{ position: 'relative', paddingBottom: '20vh', paddingTop: '10vh' }}>
+    <section style={{ height: '100vh', display: 'flex', alignItems: 'center', width: '100%' }}>
       
-      <div className="grid-container">
+      <div className="grid-container" style={{ width: '100%' }}>
         
         <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           
@@ -22,10 +22,19 @@ export const Contact: React.FC = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 2 }}
-            style={{ textAlign: 'center' }}
+            style={{ textAlign: 'center', width: '100%' }}
           >
-            <p className="meta-label" style={{ marginBottom: '3rem', fontSize: '1rem' }}>
-              Get in touch.
+            {/* Subtle editorial divider */}
+            <div style={{ 
+              width: '100%', 
+              height: '1px', 
+              backgroundColor: 'var(--text-tertiary)', 
+              opacity: 0.2, 
+              marginBottom: '5rem' 
+            }} />
+
+            <p className="meta-label" style={{ marginBottom: '2.5rem', fontSize: '1rem' }}>
+              Let's build something meaningful.
             </p>
             
             <button 
@@ -49,9 +58,11 @@ export const Contact: React.FC = () => {
               {copied ? 'COPIED TO CLIPBOARD' : ''}
             </p>
 
-            <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', marginTop: '10rem' }}>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '6rem', alignItems: 'center' }}>
               <a href="https://github.com/ayeangad" target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>GitHub</a>
+              <span className="meta-tiny" style={{ color: 'var(--text-tertiary)' }}>·</span>
               <a href="https://linkedin.com/in/angad-sankhla" target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>LinkedIn</a>
+              <span className="meta-tiny" style={{ color: 'var(--text-tertiary)' }}>·</span>
               <a href="https://x.com/ayeangad" target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>X</a>
             </div>
             

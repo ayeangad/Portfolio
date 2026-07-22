@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export const Hero: React.FC = () => {
   const [ticker, setTicker] = useState('001');
+  const { scrollYProgress } = useScroll();
+  const subtitleOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   useEffect(() => {
     const sequence = ['001', '002', '003', '005', '008', '000 — INIT ...'];
@@ -25,8 +27,8 @@ export const Hero: React.FC = () => {
     animate: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.8 // Wait for ticker to almost finish
+        staggerChildren: 0.08,
+        delayChildren: 0.8 // Wait for ticker to finish (0.8s)
       }
     }
   };
@@ -47,16 +49,16 @@ export const Hero: React.FC = () => {
     <section style={{ minHeight: '100vh', position: 'relative' }}>
       
       {/* Ticking Metadata */}
-      <div style={{ position: 'absolute', top: '2.5rem', left: '5vw' }}>
+      <div style={{ position: 'fixed', top: '2.5rem', left: '5vw', zIndex: 110 }}>
         <span className="meta-tiny" style={{ color: ticker.includes('INIT') ? 'var(--text-tertiary)' : 'var(--text-secondary)' }}>
           {ticker}
         </span>
       </div>
 
-      <div className="grid-container">
+      <div className="grid-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh' }}>
         
-        {/* Layer 1: The Name (Assembling) */}
-        <div style={{ gridColumn: '2 / span 10', marginTop: '30vh' }}>
+        {/* Layer 1 & 2 combined for cohesiveness. Optically centered (shifted left & up) */}
+        <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', gap: '2rem', marginLeft: '-2vw' }}>
           <motion.h1 
             className="text-display" 
             style={{ letterSpacing: '-0.04em', display: 'flex' }}
@@ -70,17 +72,15 @@ export const Hero: React.FC = () => {
               </motion.span>
             ))}
           </motion.h1>
-        </div>
 
-        {/* Layer 2: The Title */}
-        <div style={{ gridColumn: '8 / span 4', marginTop: '40vh' }}>
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
+            style={{ opacity: subtitleOpacity }}
             transition={{ 
-              duration: 1.2, 
+              duration: 1.5, 
               ease: [0.16, 1, 0.3, 1],
-              delay: 0.8 + (name.length * 0.1) + 0.7 
+              delay: 0.8 + (name.length * 0.08) + 0.4 // 400ms delay after name completes
             }}
           >
             <p className="text-body-dense" style={{ color: 'var(--text-secondary)' }}>

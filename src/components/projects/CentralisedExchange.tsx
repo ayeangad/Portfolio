@@ -2,16 +2,22 @@ import React, { useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 
 export const CentralisedExchange: React.FC = () => {
+  const containerRef = useRef<HTMLElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const svgRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(svgRef, { once: true, margin: "-20%" });
   
-  const { scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+  const numberY = useTransform(scrollYProgress, [0, 1], [50, -50]);
   const easeLuxury = [0.16, 1, 0.3, 1];
 
   return (
     <section 
-      style={{ position: 'relative', paddingBottom: '30vh' }}
+      ref={containerRef}
+      style={{ position: 'relative', paddingBottom: '25vh' }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -27,7 +33,7 @@ export const CentralisedExchange: React.FC = () => {
 
       <div className="grid-container">
         
-        <div style={{ gridColumn: '2 / span 4' }}>
+        <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -35,9 +41,10 @@ export const CentralisedExchange: React.FC = () => {
             transition={{ duration: 2 }}
             animate={{ x: isHovered ? -10 : 0 }}
           >
+            {/* Break grid into negative margin */}
             <motion.p 
               className="meta-tiny" 
-              style={{ marginBottom: '1.5rem', y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
+              style={{ position: 'absolute', left: '-3rem', top: '0.5rem', y: numberY }}
             >
               02
             </motion.p>
@@ -66,23 +73,23 @@ export const CentralisedExchange: React.FC = () => {
       </div>
 
       {/* Dynamic Information Architecture */}
-      <div className="grid-container" style={{ marginTop: '35vh' }} ref={svgRef}>
+      <div className="grid-container" style={{ marginTop: '25vh' }} ref={svgRef}>
         <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           
-          <div style={{ position: 'relative', width: '100%', height: '200px' }}>
-            <svg width="100%" height="100%" style={{ overflow: 'visible' }}>
+          <div style={{ position: 'relative', width: '105%', maxWidth: '850px' }}>
+            <svg viewBox="0 0 1000 400" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
               
               {/* Converging Connections (Bid/Ask flowing into engine) */}
               <motion.path 
-                d="M 20% 50% L 40% 50%" 
-                stroke="var(--text-primary)" strokeWidth="1" strokeDasharray="4 4"
+                d="M 200 200 L 400 200" 
+                stroke="var(--text-primary)" strokeWidth="1.5" strokeDasharray="6 6"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={isInView ? { pathLength: 1, opacity: 0.5 } : { pathLength: 0, opacity: 0 }}
                 transition={{ duration: 2, ease: easeLuxury }} 
               />
               <motion.path 
-                d="M 80% 50% L 60% 50%" 
-                stroke="var(--text-primary)" strokeWidth="1" strokeDasharray="4 4"
+                d="M 800 200 L 600 200" 
+                stroke="var(--text-primary)" strokeWidth="1.5" strokeDasharray="6 6"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={isInView ? { pathLength: 1, opacity: 0.5 } : { pathLength: 0, opacity: 0 }}
                 transition={{ duration: 2, ease: easeLuxury }} 
@@ -91,14 +98,14 @@ export const CentralisedExchange: React.FC = () => {
               {/* Orders Flowing (Particles on the lines) */}
               {isInView && (
                 <>
-                  <motion.circle r="2" fill="var(--text-primary)"
-                    initial={{ cx: '20%', cy: '50%', opacity: 0 }}
-                    animate={{ cx: '40%', cy: '50%', opacity: [0, 1, 0] }}
+                  <motion.circle r="4" fill="var(--text-primary)"
+                    initial={{ cx: 200, cy: 200, opacity: 0 }}
+                    animate={{ cx: 400, cy: 200, opacity: [0, 1, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
                   />
-                  <motion.circle r="2" fill="var(--text-primary)"
-                    initial={{ cx: '80%', cy: '50%', opacity: 0 }}
-                    animate={{ cx: '60%', cy: '50%', opacity: [0, 1, 0] }}
+                  <motion.circle r="4" fill="var(--text-primary)"
+                    initial={{ cx: 800, cy: 200, opacity: 0 }}
+                    animate={{ cx: 600, cy: 200, opacity: [0, 1, 0] }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: "linear", delay: 0.75 }}
                   />
                 </>
@@ -106,7 +113,7 @@ export const CentralisedExchange: React.FC = () => {
 
               {/* Core Engine Box */}
               <motion.rect 
-                x="40%" y="20%" width="20%" height="60%" fill="transparent" stroke="var(--text-primary)" strokeWidth="1"
+                x="400" y="50" width="200" height="300" fill="transparent" stroke="var(--text-primary)" strokeWidth="1.5"
                 initial={{ scaleY: 0, opacity: 0 }}
                 animate={isInView ? { scaleY: 1, opacity: 1 } : { scaleY: 0, opacity: 0 }}
                 transition={{ duration: 1.5, delay: 1, ease: easeLuxury }}
@@ -115,24 +122,24 @@ export const CentralisedExchange: React.FC = () => {
 
               {/* Engine Pulsing Core */}
               <motion.circle 
-                cx="50%" cy="50%" r="4" fill="var(--text-primary)"
+                cx="500" cy="200" r="8" fill="var(--text-primary)"
                 initial={{ scale: 0 }}
                 animate={isInView ? { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] } : { scale: 0 }}
                 transition={{ duration: 2, delay: 2.5, repeat: Infinity, ease: "easeInOut" }}
               />
 
               {/* Architecture Labels */}
-              <motion.text x="50%" y="10%" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-                initial={{ opacity: 0, y: -5 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -5 }} transition={{ duration: 1, delay: 1.5 }}>
+              <motion.text x="500" y="30" fill="var(--text-primary)" fontSize="16" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
+                initial={{ opacity: 0, y: -10 }} animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }} transition={{ duration: 1, delay: 1.5 }}>
                 MATCHING ENGINE
               </motion.text>
 
-              <motion.text x="18%" y="50%" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-sans)" letterSpacing="0.02em" textAnchor="end" alignmentBaseline="middle"
+              <motion.text x="180" y="200" fill="var(--text-primary)" fontSize="16" fontFamily="var(--font-sans)" letterSpacing="0.02em" textAnchor="end" alignmentBaseline="middle"
                 initial={{ opacity: 0, x: -10 }} animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }} transition={{ duration: 1, delay: 0.5 }}>
                 Bid Stream
               </motion.text>
 
-              <motion.text x="82%" y="50%" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-sans)" letterSpacing="0.02em" textAnchor="start" alignmentBaseline="middle"
+              <motion.text x="820" y="200" fill="var(--text-primary)" fontSize="16" fontFamily="var(--font-sans)" letterSpacing="0.02em" textAnchor="start" alignmentBaseline="middle"
                 initial={{ opacity: 0, x: 10 }} animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }} transition={{ duration: 1, delay: 0.5 }}>
                 Ask Stream
               </motion.text>
@@ -141,7 +148,7 @@ export const CentralisedExchange: React.FC = () => {
           </div>
 
           <motion.div 
-            style={{ marginTop: '5rem', textAlign: 'center' }}
+            style={{ marginTop: '6rem', textAlign: 'center' }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

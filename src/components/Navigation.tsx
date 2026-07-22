@@ -8,12 +8,8 @@ const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) =>
     <Link to={to} style={{ position: 'relative', display: 'inline-block' }}>
       <motion.span 
         className="text-mono-small" 
-        style={{ color: 'var(--text-secondary)', display: 'inline-block' }}
-        whileHover={{ 
-          color: 'var(--text-primary)', 
-          letterSpacing: '0.06em', 
-          opacity: 1 
-        }}
+        style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
+        whileHover={{ opacity: 1 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
@@ -26,20 +22,34 @@ export const Navigation: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <nav style={{ 
-      position: 'fixed', 
-      top: '2.5rem', 
-      right: '5vw', 
-      display: 'flex', 
-      gap: '1.5rem',
-      zIndex: 100,
-      alignItems: 'center'
-    }}>
-      <NavLink to="/">Index</NavLink>
-      <NavLink to="/resume">Resume</NavLink>
-      <NavLink to="/archive">Code</NavLink>
+    <motion.nav 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
+      style={{ 
+        position: 'fixed', 
+        top: 0, 
+        left: 0,
+        width: '100%',
+        padding: '2.5rem 5vw',
+        display: 'flex', 
+        justifyContent: 'flex-end',
+        gap: '2rem',
+        zIndex: 100,
+        alignItems: 'center',
+        background: 'linear-gradient(to bottom, var(--bg-color) 40%, transparent)',
+        backdropFilter: 'blur(4px)',
+        WebkitBackdropFilter: 'blur(4px)',
+        transition: 'background 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
+      }}
+    >
+      <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+        <NavLink to="/">Index</NavLink>
+        <NavLink to="/resume">Resume</NavLink>
+        <NavLink to="/archive">Code</NavLink>
+      </div>
       
-      <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)', margin: '0 0.5rem' }} />
+      <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} />
 
       <button 
         onClick={toggleTheme}
@@ -49,27 +59,29 @@ export const Navigation: React.FC = () => {
           border: 'none', 
           cursor: 'pointer', 
           padding: 0,
-          color: 'var(--text-secondary)',
           display: 'flex',
           alignItems: 'center',
           gap: '0.4rem',
-          outline: 'none'
+          outline: 'none',
+          fontFamily: 'var(--font-mono)'
         }}
       >
         <motion.span 
-          animate={{ color: theme === 'dark' ? 'var(--text-primary)' : 'var(--text-secondary)' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          style={{ color: 'var(--text-primary)' }}
+          animate={{ opacity: theme === 'light' ? 1 : 0.3 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          {theme === 'light' ? '●' : '○'} LIGHT
+          {theme === 'light' ? '●' : '○'} L
         </motion.span>
-        <span style={{ color: 'var(--text-tertiary)' }}>/</span>
+        <span style={{ color: 'var(--text-tertiary)', opacity: 0.5 }}>/</span>
         <motion.span 
-          animate={{ color: theme === 'dark' ? 'var(--text-secondary)' : 'var(--text-primary)' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          style={{ color: 'var(--text-primary)' }}
+          animate={{ opacity: theme === 'dark' ? 1 : 0.3 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          DARK {theme === 'dark' ? '●' : '○'}
+          {theme === 'dark' ? '●' : '○'} D
         </motion.span>
       </button>
-    </nav>
+    </motion.nav>
   );
 };

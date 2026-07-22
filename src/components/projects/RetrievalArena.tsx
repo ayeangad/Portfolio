@@ -12,12 +12,18 @@ export const RetrievalArena: React.FC = () => {
   const svgRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(svgRef, { once: true, margin: "-20%" });
 
-  const { scrollYProgress } = useScroll();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+  
+  // Slower parallax for the number to give it weight
+  const numberY = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
   return (
     <section 
       ref={containerRef}
-      style={{ position: 'relative', paddingBottom: '30vh', transition: 'background-color 0.8s ease' }}
+      style={{ position: 'relative', paddingBottom: '25vh', transition: 'background-color 0.8s ease' }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -33,7 +39,7 @@ export const RetrievalArena: React.FC = () => {
 
       <div className="grid-container">
         
-        <div style={{ gridColumn: '2 / span 4' }}>
+        <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -41,9 +47,10 @@ export const RetrievalArena: React.FC = () => {
             transition={{ duration: 2 }}
             animate={{ x: isHovered ? -10 : 0 }}
           >
+            {/* Breaking the grid: Pulling the 01 into the negative margin */}
             <motion.p 
               className="meta-tiny" 
-              style={{ marginBottom: '1.5rem', y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
+              style={{ position: 'absolute', left: '-3rem', top: '0.5rem', y: numberY }}
             >
               01
             </motion.p>
@@ -72,7 +79,7 @@ export const RetrievalArena: React.FC = () => {
       </div>
 
       {/* Abstract Information Architecture (Information Design) */}
-      <div className="grid-container" style={{ marginTop: '35vh' }} ref={svgRef}>
+      <div className="grid-container" style={{ marginTop: '25vh' }} ref={svgRef}>
         <div style={{ gridColumn: '3 / span 8', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', position: 'relative' }}>
           
           <motion.span 
@@ -86,12 +93,12 @@ export const RetrievalArena: React.FC = () => {
             Architecture Topology
           </motion.span>
           
-          {/* SVG Line and Nodes */}
-          <div style={{ position: 'relative', width: '100%', height: '60px' }}>
-            <svg width="100%" height="100%" style={{ overflow: 'visible' }}>
+          {/* SVG Line and Nodes - Intentionally exceeding width slightly to break grid */}
+          <div style={{ position: 'relative', width: '105%', left: '-2.5%' }}>
+            <svg viewBox="0 0 1000 100" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
               {/* The main growing line */}
               <motion.line 
-                x1="0%" y1="30" x2="100%" y2="30" 
+                x1="0" y1="50" x2="1000" y2="50" 
                 stroke="var(--text-primary)" 
                 strokeWidth="1"
                 initial={{ pathLength: 0 }}
@@ -100,20 +107,20 @@ export const RetrievalArena: React.FC = () => {
               />
               
               {/* Nodes and Labels */}
-              {[0, 33, 66, 100].map((pos, i) => (
+              {[0, 333, 666, 1000].map((pos, i) => (
                 <g key={i}>
                   <motion.circle 
-                    cx={`${pos}%`} cy="30" r="3" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1"
+                    cx={pos} cy="50" r="4" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1.5"
                     initial={{ opacity: 0, scale: 0 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-                    transition={{ duration: 0.5, delay: (pos / 100) * 4 }} // Wait for line to reach it
+                    transition={{ duration: 0.5, delay: (i / 3) * 4 }}
                   />
                   <motion.text
-                    x={`${pos}%`} y="15" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-sans)" letterSpacing="0.02em"
+                    x={pos} y="30" fill="var(--text-primary)" fontSize="14" fontFamily="var(--font-sans)" letterSpacing="0.02em"
                     textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
                     initial={{ opacity: 0, y: 5 }}
                     animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
-                    transition={{ duration: 0.8, delay: (pos / 100) * 4 + 0.2 }}
+                    transition={{ duration: 0.8, delay: (i / 3) * 4 + 0.2 }}
                   >
                     {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'][i]}
                   </motion.text>
@@ -123,7 +130,7 @@ export const RetrievalArena: React.FC = () => {
           </div>
 
           <motion.div 
-            style={{ marginTop: '8rem', alignSelf: 'flex-start' }}
+            style={{ marginTop: '6rem', alignSelf: 'flex-start' }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

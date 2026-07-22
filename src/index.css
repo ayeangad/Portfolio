@@ -39,7 +39,23 @@ body {
   line-height: 1.4;
   overflow-x: hidden;
   font-size: 16px;
-  transition: background-color 0.8s var(--ease-slow), color 0.8s var(--ease-slow);
+}
+
+body, .noise-overlay, nav {
+  transition: background-color 0.8s var(--ease-slow) 0.15s,
+              background 0.8s var(--ease-slow) 0.15s,
+              opacity 0.8s var(--ease-slow);
+}
+
+h1, h2, h3, p, span, a {
+  transition: color 0.6s var(--ease-slow) 0.25s, opacity 0.6s var(--ease-slow);
+}
+
+svg, path, circle, rect, text, line, .archive-row {
+  transition: stroke 0.6s var(--ease-slow) 0.35s, 
+              fill 0.6s var(--ease-slow) 0.35s,
+              border-color 0.6s var(--ease-slow) 0.35s,
+              background-color 0.6s var(--ease-slow) 0.35s;
 }
 
 ::selection {
@@ -106,18 +122,66 @@ a {
   padding: 0 5vw;
 }
 
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 0 6vw;
+  }
+  
+  .grid-container > div {
+    grid-column: 1 / -1 !important;
+  }
+  
+  /* Navigation adjustment */
+  nav {
+    padding: 2rem 6vw !important;
+    justify-content: space-between !important;
+  }
+  
+  nav > div:first-child {
+    gap: 1rem !important;
+  }
+
+  /* SVG Diagrams must scale responsively */
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Line length constraints */
+  .text-body-dense, .meta-label {
+    max-width: 65ch;
+  }
+}
+
+/* Focus Management */
+a, button, input, textarea {
+  outline: none;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--text-tertiary);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 /* Utilities */
 .spacer-giant {
-  height: 45vh;
+  height: clamp(25vh, 40vh, 350px);
 }
 .spacer-huge {
-  height: 35vh;
+  height: clamp(15vh, 30vh, 250px);
 }
 .spacer-large {
-  height: 20vh;
+  height: clamp(10vh, 20vh, 200px);
 }
 .spacer-medium {
-  height: 10vh;
+  height: clamp(5vh, 10vh, 100px);
 }
 
 .meta-tiny {
@@ -133,6 +197,7 @@ a {
   font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--text-secondary);
+  max-width: 65ch; /* Ensure good line length universally */
 }
 
 .archive-row:hover .archive-details {
