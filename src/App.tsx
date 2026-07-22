@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import './index.css';
 
 import { Navigation } from './components/Navigation';
@@ -17,20 +18,28 @@ const ScrollToTop = () => {
   return null;
 };
 
-const App: React.FC = () => {
+const AnimatedRoutes = () => {
+  const location = useLocation();
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="noise-overlay" />
-      <Navigation />
-      
-      <Routes>
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/archive" element={<Archive />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/writing" element={<Writing />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+    </AnimatePresence>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <ScrollToTop />
+      <div className="noise-overlay" />
+      <Navigation />
+      <AnimatedRoutes />
     </Router>
   );
 };

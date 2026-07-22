@@ -1,17 +1,33 @@
-import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 
 export const RetrievalArena: React.FC = () => {
-  const { scrollYProgress } = useScroll();
-  const lineScale = useTransform(scrollYProgress, [0.3, 0.6], [0, 1]);
+  const containerRef = useRef<HTMLElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  
+  // Custom easing for luxury interactions
+  const easeLuxury = [0.16, 1, 0.3, 1];
+
+  // SVG Line drawing triggered by inView
+  const svgRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(svgRef, { once: true, margin: "-20%" });
 
   return (
-    <section style={{ position: 'relative', paddingBottom: '30vh' }}>
+    <section 
+      ref={containerRef}
+      style={{ position: 'relative', paddingBottom: '30vh', transition: 'background-color 0.8s ease' }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       
       {/* Tiny page number metadata */}
-      <div style={{ position: 'absolute', top: 0, right: '5vw' }}>
+      <motion.div 
+        style={{ position: 'absolute', top: 0, right: '5vw' }}
+        animate={{ y: isHovered ? -5 : 0 }}
+        transition={{ duration: 0.8, ease: easeLuxury }}
+      >
         <span className="meta-tiny">001</span>
-      </div>
+      </motion.div>
 
       <div className="grid-container">
         
@@ -21,6 +37,7 @@ export const RetrievalArena: React.FC = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 2 }}
+            animate={{ x: isHovered ? -10 : 0 }} // Subtle shift left on hover
           >
             <p className="meta-tiny" style={{ marginBottom: '1.5rem' }}>01</p>
             <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
@@ -39,6 +56,7 @@ export const RetrievalArena: React.FC = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 2, delay: 0.2 }}
+            animate={{ x: isHovered ? 10 : 0 }} // Description slides right subtly
           >
             Measuring retrieval systems instead of guessing which architecture works best. An experimental framework for comparing retrieval pipelines under identical conditions.
           </motion.p>
@@ -47,12 +65,12 @@ export const RetrievalArena: React.FC = () => {
       </div>
 
       {/* Abstract Information Architecture (Information Design) */}
-      <div className="grid-container" style={{ marginTop: '35vh' }}>
-        <div style={{ gridColumn: '3 / span 8', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div className="grid-container" style={{ marginTop: '35vh' }} ref={svgRef}>
+        <div style={{ gridColumn: '3 / span 8', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', position: 'relative' }}>
           
           <motion.span 
             className="meta-tiny" 
-            style={{ letterSpacing: '0.1em' }}
+            style={{ letterSpacing: '0.1em', marginBottom: '2rem' }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -61,30 +79,44 @@ export const RetrievalArena: React.FC = () => {
             Architecture Topology
           </motion.span>
           
-          <motion.div 
-            style={{ 
-              height: '1px', 
-              backgroundColor: 'var(--text-primary)',
-              width: '100%',
-              marginTop: '1.5rem',
-              marginBottom: '5rem',
-              scaleX: lineScale,
-              transformOrigin: 'left'
-            }} 
-          />
-
-          <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', paddingRight: '2rem' }}>
-            <motion.div className="meta-label" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1.5, delay: 0.2 }}>Chunking</motion.div>
-            <motion.div className="meta-tiny" style={{ color: 'var(--text-tertiary)' }} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.5, delay: 0.4 }}>↓</motion.div>
-            <motion.div className="meta-label" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1.5, delay: 0.6 }}>Embedding</motion.div>
-            <motion.div className="meta-tiny" style={{ color: 'var(--text-tertiary)' }} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.5, delay: 0.8 }}>↓</motion.div>
-            <motion.div className="meta-label" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1.5, delay: 1.0 }}>Hybrid Search</motion.div>
-            <motion.div className="meta-tiny" style={{ color: 'var(--text-tertiary)' }} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.5, delay: 1.2 }}>↓</motion.div>
-            <motion.div className="meta-label" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1.5, delay: 1.4 }}>Evaluation</motion.div>
+          {/* SVG Line and Nodes */}
+          <div style={{ position: 'relative', width: '100%', height: '60px' }}>
+            <svg width="100%" height="100%" style={{ overflow: 'visible' }}>
+              {/* The main growing line */}
+              <motion.line 
+                x1="0%" y1="30" x2="100%" y2="30" 
+                stroke="var(--text-primary)" 
+                strokeWidth="1"
+                initial={{ pathLength: 0 }}
+                animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
+                transition={{ duration: 4, ease: "linear" }} 
+              />
+              
+              {/* Nodes and Labels */}
+              {[0, 33, 66, 100].map((pos, i) => (
+                <g key={i}>
+                  <motion.circle 
+                    cx={`${pos}%`} cy="30" r="3" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
+                    transition={{ duration: 0.5, delay: (pos / 100) * 4 }} // Wait for line to reach it
+                  />
+                  <motion.text
+                    x={`${pos}%`} y="15" fill="var(--text-primary)" fontSize="10" fontFamily="var(--font-sans)" letterSpacing="0.02em"
+                    textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
+                    transition={{ duration: 0.8, delay: (pos / 100) * 4 + 0.2 }}
+                  >
+                    {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'][i]}
+                  </motion.text>
+                </g>
+              ))}
+            </svg>
           </div>
 
           <motion.div 
-            style={{ marginTop: '10rem', alignSelf: 'flex-start' }}
+            style={{ marginTop: '8rem', alignSelf: 'flex-start' }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

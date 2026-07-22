@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 const archiveProjects = [
@@ -10,16 +10,91 @@ const archiveProjects = [
   { name: 'OneCompiler', desc: 'Browser-based multi-language compiler experiment.', year: '2026', link: 'https://github.com/ayeangad/OneCompiler' },
 ];
 
+const easeLuxury = [0.16, 1, 0.3, 1];
+
+const pageVariants = {
+  initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 1.2, ease: easeLuxury, staggerChildren: 0.1 } },
+  exit: { opacity: 0, y: -20, filter: 'blur(4px)', transition: { duration: 0.8, ease: easeLuxury } }
+};
+
+const ArchiveRow = ({ project, index }: { project: any, index: number }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: index * 0.05, ease: easeLuxury }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{ 
+        borderBottom: '1px solid var(--text-tertiary)', 
+        padding: '2.5rem 0',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'baseline',
+        position: 'relative',
+        cursor: 'pointer'
+      }}
+    >
+      <motion.div
+        animate={{ x: isHovered ? 10 : 0 }}
+        transition={{ duration: 0.6, ease: easeLuxury }}
+      >
+        <h3 className="text-display" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>{project.name}</h3>
+        <motion.p 
+          className="meta-label" 
+          style={{ maxWidth: '400px', lineHeight: 1.5, overflow: 'hidden' }}
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: isHovered ? 'auto' : 0, opacity: isHovered ? 1 : 0, marginTop: isHovered ? '0.5rem' : 0 }}
+          transition={{ duration: 0.6, ease: easeLuxury }}
+        >
+          {project.desc}
+        </motion.p>
+      </motion.div>
+      
+      <div style={{ display: 'flex', gap: '3rem', alignItems: 'center' }}>
+        <motion.span 
+          className="meta-tiny"
+          animate={{ x: isHovered ? -10 : 0, opacity: isHovered ? 0.5 : 1 }}
+          transition={{ duration: 0.6, ease: easeLuxury }}
+        >
+          {project.year}
+        </motion.span>
+        <motion.a 
+          href={project.link} 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="meta-tiny" 
+          style={{ color: 'var(--text-primary)' }}
+          initial={{ opacity: 0, x: -10 }}
+          animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : -10 }}
+          transition={{ duration: 0.6, ease: easeLuxury }}
+        >
+          GitHub →
+        </motion.a>
+      </div>
+    </motion.div>
+  );
+};
+
 export const Archive: React.FC = () => {
   return (
-    <main style={{ paddingBottom: '20vh', minHeight: '100vh', paddingTop: '15vh' }}>
+    <motion.main 
+      style={{ paddingBottom: '20vh', minHeight: '100vh', paddingTop: '15vh' }}
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
       <div className="grid-container">
         
         <div style={{ gridColumn: '3 / span 8' }}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 1, ease: easeLuxury }}
             style={{ marginBottom: '6rem' }}
           >
             <h1 className="text-display" style={{ fontSize: '2rem', marginBottom: '1rem' }}>Archive</h1>
@@ -28,36 +103,12 @@ export const Archive: React.FC = () => {
           
           <div style={{ borderTop: '1px solid var(--text-tertiary)' }}>
             {archiveProjects.map((project, i) => (
-              <motion.div 
-                key={project.name}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.05 }}
-                style={{ 
-                  borderBottom: '1px solid var(--text-tertiary)', 
-                  padding: '2.5rem 0',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'baseline'
-                }}
-              >
-                <div>
-                  <h3 className="text-display" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>{project.name}</h3>
-                  <p className="meta-label" style={{ maxWidth: '400px', lineHeight: 1.5 }}>{project.desc}</p>
-                </div>
-                
-                <div style={{ display: 'flex', gap: '3rem', alignItems: 'center' }}>
-                  <span className="meta-tiny">{project.year}</span>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>
-                    GitHub →
-                  </a>
-                </div>
-              </motion.div>
+              <ArchiveRow key={project.name} project={project} index={i} />
             ))}
           </div>
 
         </div>
       </div>
-    </main>
+    </motion.main>
   );
 };
