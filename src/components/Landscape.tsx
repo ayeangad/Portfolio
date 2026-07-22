@@ -202,11 +202,11 @@ export const Landscape: React.FC = () => {
       style={{ 
         width: '100%', 
         maxWidth: '520px', 
-        height: '300px',
+        height: '240px',
         position: 'relative',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'flex-start'
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

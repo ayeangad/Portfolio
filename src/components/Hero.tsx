@@ -56,13 +56,13 @@ export const Hero: React.FC = () => {
         </span>
       </div>
 
-      <div className="grid-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh' }}>
+      <div className="grid-container hero-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh' }}>
         
         {/* Typography */}
         <div style={{ gridColumn: '2 / span 5', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '2rem' }}>
           <motion.h1 
             className="text-display" 
-            style={{ letterSpacing: '-0.04em', display: 'flex' }}
+            style={{ letterSpacing: '-0.04em', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-start' }}
             variants={containerVariants}
             initial="initial"
             animate="animate"
@@ -91,7 +91,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Counterweight Landscape */}
-        <div style={{ gridColumn: '7 / span 5', display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+        <div className="hero-landscape-wrapper" style={{ gridColumn: '7 / span 5', display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
           <Landscape />
         </div>
 

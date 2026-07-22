@@ -39,7 +39,7 @@ export const Contact: React.FC = () => {
             
             <button 
               onClick={handleCopy}
-              className="text-display"
+              className="text-display email-break"
               style={{ 
                 background: 'none', 
                 border: 'none', 
@@ -52,13 +52,13 @@ export const Contact: React.FC = () => {
                 outline: 'none',
               }}
             >
-              contact.angadsankhla@gmail.com
+              contact.angadsankhla<br className="mobile-break" />@gmail.com
             </button>
             <p className="meta-tiny" style={{ marginTop: '1rem', height: '1rem', color: 'var(--text-tertiary)' }}>
               {copied ? 'COPIED TO CLIPBOARD' : ''}
             </p>
 
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '6rem', alignItems: 'center' }}>
+            <div className="contact-links" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '6rem', alignItems: 'center' }}>
               <a href="https://github.com/ayeangad" target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>GitHub</a>
               <span className="meta-tiny" style={{ color: 'var(--text-tertiary)' }}>·</span>
               <a href="https://linkedin.com/in/angad-sankhla" target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>LinkedIn</a>

@@ -5,7 +5,7 @@ import { useTheme } from './ThemeContext';
 
 const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) => {
   return (
-    <Link to={to} style={{ position: 'relative', display: 'inline-block' }}>
+    <Link to={to} className="nav-link" style={{ position: 'relative', display: 'inline-block' }}>
       <motion.span 
         className="text-mono-small" 
         style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
@@ -54,12 +54,11 @@ export const Navigation: React.FC = () => {
 
       <button 
         onClick={toggleTheme}
-        className="text-mono-small"
+        className="text-mono-small theme-toggle"
         style={{ 
           background: 'none', 
           border: 'none', 
           cursor: 'pointer', 
-          padding: 0,
           display: 'flex',
           alignItems: 'center',
           gap: '0.4rem',

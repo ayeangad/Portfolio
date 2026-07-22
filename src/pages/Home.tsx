@@ -31,12 +31,23 @@ export const Home: React.FC = () => {
       {/* Introduction to Projects */}
       <section className="grid-container" style={{ marginBottom: '5vh' }}>
         <div style={{ gridColumn: '2 / span 10' }}>
+          
+          <div className="mobile-divider" />
+          
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 2 }}
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: '1px solid var(--text-tertiary)', paddingBottom: '2rem' }}
+            style={{ 
+              display: 'flex', 
+              flexWrap: 'wrap', 
+              justifyContent: 'space-between', 
+              alignItems: 'baseline', 
+              borderBottom: '1px solid var(--text-tertiary)', 
+              paddingBottom: '2rem',
+              gap: '1rem' 
+            }}
           >
             <h2 className="text-display" style={{ fontSize: '2.5rem' }}>Selected Work</h2>
             <Link to="/archive" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>

@@ -1,9 +1,17 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 
 export const RetrievalArena: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   
   // Custom easing for luxury interactions
   const easeLuxury = [0.16, 1, 0.3, 1];
@@ -79,7 +87,7 @@ export const RetrievalArena: React.FC = () => {
       </div>
 
       {/* Abstract Information Architecture (Information Design) */}
-      <div className="grid-container" style={{ marginTop: '25vh' }} ref={svgRef}>
+      <div className="grid-container" style={{ marginTop: 'clamp(10vh, 20vh, 25vh)' }} ref={svgRef}>
         <div style={{ gridColumn: '3 / span 8', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', position: 'relative' }}>
           
           <motion.span 
@@ -93,41 +101,77 @@ export const RetrievalArena: React.FC = () => {
             Architecture Topology
           </motion.span>
           
-          {/* SVG Line and Nodes - Intentionally exceeding width slightly to break grid */}
-          <div style={{ position: 'relative', width: '105%', left: '-2.5%' }}>
-            <svg viewBox="0 0 1000 100" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
-              {/* The main growing line */}
-              <motion.line 
-                x1="0" y1="50" x2="1000" y2="50" 
-                stroke="var(--text-primary)" 
-                strokeWidth="1"
-                initial={{ pathLength: 0 }}
-                animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
-                transition={{ duration: 4, ease: "linear" }} 
-              />
+          {!isMobile ? (
+            /* Desktop SVG */
+            <div style={{ position: 'relative', width: '105%', left: '-2.5%' }}>
+              <svg viewBox="0 0 1000 100" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
+                {/* The main growing line */}
+                <motion.line 
+                  x1="0" y1="50" x2="1000" y2="50" 
+                  stroke="var(--text-primary)" 
+                  strokeWidth="1"
+                  initial={{ pathLength: 0 }}
+                  animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
+                  transition={{ duration: 1, ease: "linear" }} 
+                />
+                
+                {/* Nodes and Labels */}
+                {[0, 333, 666, 1000].map((pos, i) => (
+                  <g key={i}>
+                    <motion.circle 
+                      cx={pos} cy="50" r="4" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1.5"
+                      initial={{ opacity: 0, scale: 0 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
+                      transition={{ duration: 0.2, delay: (i / 3) * 1 }}
+                    />
+                    <motion.text
+                      x={pos} y="30" fill="var(--text-primary)" fontSize="14" fontFamily="var(--font-sans)" letterSpacing="0.02em"
+                      textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
+                      initial={{ opacity: 0, y: 5 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
+                      transition={{ duration: 0.3, delay: (i / 3) * 1 + 0.1 }}
+                    >
+                      {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'][i]}
+                    </motion.text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          ) : (
+            /* Mobile Animated Vertical Flow (DOM) */
+            <div style={{ position: 'relative', width: '100%', marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
               
-              {/* Nodes and Labels */}
-              {[0, 333, 666, 1000].map((pos, i) => (
-                <g key={i}>
-                  <motion.circle 
-                    cx={pos} cy="50" r="4" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1.5"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-                    transition={{ duration: 0.5, delay: (i / 3) * 4 }}
+              {/* The Vertical Spine */}
+              <div style={{ position: 'absolute', left: '3px', top: '6px', bottom: '6px', width: '1px' }}>
+                <motion.div 
+                  style={{ width: '100%', height: '100%', backgroundColor: 'var(--text-primary)', transformOrigin: 'top' }}
+                  initial={{ scaleY: 0 }}
+                  animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
+                  transition={{ duration: 1, ease: "linear" }}
+                />
+              </div>
+
+              {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'].map((step, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', position: 'relative', zIndex: 2 }}>
+                  <motion.div 
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
+                    transition={{ duration: 0.2, delay: (i / 3) * 1 }}
+                    style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--bg-color)', border: '1.5px solid var(--text-primary)', flexShrink: 0 }} 
                   />
-                  <motion.text
-                    x={pos} y="30" fill="var(--text-primary)" fontSize="14" fontFamily="var(--font-sans)" letterSpacing="0.02em"
-                    textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
-                    transition={{ duration: 0.8, delay: (i / 3) * 4 + 0.2 }}
+                  <motion.span 
+                    className="text-body-dense" 
+                    style={{ paddingLeft: '1.5rem', margin: 0 }}
+                    initial={{ opacity: 0, x: -5 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -5 }}
+                    transition={{ duration: 0.3, delay: (i / 3) * 1 + 0.1 }}
                   >
-                    {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'][i]}
-                  </motion.text>
-                </g>
+                    {step}
+                  </motion.span>
+                </div>
               ))}
-            </svg>
-          </div>
+            </div>
+          )}
 
           <motion.div 
             style={{ marginTop: '6rem', alignSelf: 'flex-start' }}

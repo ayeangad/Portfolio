@@ -125,22 +125,41 @@ a {
 @media (max-width: 768px) {
   .grid-container {
     grid-template-columns: 1fr;
-    gap: 3rem;
-    padding: 0 6vw;
+    gap: 2rem;
+    padding: 0 1.75rem; /* Increased padding (~28px) for breathing room */
   }
   
   .grid-container > div {
     grid-column: 1 / -1 !important;
   }
   
+  /* Hero Specific Mobile Tweaks */
+  .hero-container {
+    padding-top: 35px !important; /* Move hero block 30-40px lower */
+  }
+
+  .hero-landscape-wrapper {
+    margin-top: -20px; /* Reduce gap between subtitle and artwork by ~16-24px */
+    justify-content: flex-start !important; /* Ensure perfect left edge alignment */
+  }
+
   /* Navigation adjustment */
   nav {
-    padding: 2rem 6vw !important;
+    padding: 1.5rem 1.75rem !important; /* Match grid padding */
     justify-content: space-between !important;
   }
   
   nav > div:first-child {
     gap: 1rem !important;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0; /* Increase tap target */
+  }
+
+  .theme-toggle {
+    padding: 1rem; /* Increase tap target without changing visual size */
+    margin: -1rem; /* Offset padding */
   }
 
   /* SVG Diagrams must scale responsively */
@@ -151,7 +170,57 @@ a {
   
   /* Line length constraints */
   .text-body-dense, .meta-label {
-    max-width: 65ch;
+    max-width: 100%;
+  }
+
+  /* Order overriding for Hero */
+  .mobile-order-first {
+    order: -1 !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .mobile-text-center {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .mobile-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: var(--text-tertiary);
+    opacity: 0.2;
+    margin: 3rem 0;
+  }
+
+  .email-break {
+    word-break: break-word;
+    font-size: clamp(1.2rem, 8vw, 2rem) !important;
+    line-height: 1.2;
+  }
+
+  .contact-links {
+    gap: 1.5rem !important;
+  }
+  
+  .contact-links a {
+    padding: 0.5rem; /* Larger tap targets */
+  }
+  
+  .mobile-break {
+    display: block;
+  }
+}
+
+/* Hide divider on desktop */
+@media (min-width: 769px) {
+  .mobile-divider {
+    display: none;
+  }
+  
+  .mobile-break {
+    display: none;
   }
 }
 
