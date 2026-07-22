@@ -47,6 +47,7 @@ export const Navigation: React.FC = () => {
         <NavLink to="/">Index</NavLink>
         <NavLink to="/resume">Resume</NavLink>
         <NavLink to="/archive">Code</NavLink>
+        <NavLink to="/writing">Writing</NavLink>
       </div>
       
       <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} />

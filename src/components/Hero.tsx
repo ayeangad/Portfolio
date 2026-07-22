@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { Landscape } from './Landscape';
 
 export const Hero: React.FC = () => {
   const [ticker, setTicker] = useState('001');
@@ -57,8 +58,8 @@ export const Hero: React.FC = () => {
 
       <div className="grid-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh' }}>
         
-        {/* Layer 1 & 2 combined for cohesiveness. Optically centered (shifted left & up) */}
-        <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', gap: '2rem', marginLeft: '-2vw' }}>
+        {/* Typography */}
+        <div style={{ gridColumn: '2 / span 5', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '2rem' }}>
           <motion.h1 
             className="text-display" 
             style={{ letterSpacing: '-0.04em', display: 'flex' }}
@@ -87,6 +88,11 @@ export const Hero: React.FC = () => {
               Software Engineer.
             </p>
           </motion.div>
+        </div>
+
+        {/* Counterweight Landscape */}
+        <div style={{ gridColumn: '7 / span 5', display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+          <Landscape />
         </div>
 
       </div>

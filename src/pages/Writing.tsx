@@ -31,14 +31,26 @@ export const Writing: React.FC = () => {
           </motion.div>
           
           <div style={{ borderTop: '1px solid var(--text-tertiary)', paddingTop: '4rem' }}>
-            <motion.p 
-              className="meta-label"
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: easeLuxury }}
             >
-              Coming Soon.
-            </motion.p>
+              <p className="text-body-dense" style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
+                I'm slowly building a collection of notes.
+              </p>
+              <p className="text-body-dense" style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
+                Most of my writing starts as Obsidian notes—<br />
+                ideas about software engineering, retrieval systems,<br />
+                architecture, AI, and things I'm learning.
+              </p>
+              <p className="text-body-dense" style={{ marginBottom: '2.5rem', color: 'var(--text-secondary)' }}>
+                The garden is still growing.
+              </p>
+              <p className="meta-label">
+                Coming soon.
+              </p>
+            </motion.div>
           </div>
 
         </div>
