@@ -89,8 +89,9 @@ export const Landscape: React.FC = () => {
 
       ctx.clearRect(0, 0, w, h);
 
-      const themeTarget = theme === 'dark' ? 1 : 0;
-      themeProgress.current += (themeTarget - themeProgress.current) * 0.05; // 0.05 gives ~400-500ms ease
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const themeTarget = currentTheme === 'dark' ? 1 : 0;
+      themeProgress.current += (themeTarget - themeProgress.current) * 0.02; // 0.02 gives ~1.2s sunrise ease
 
       const lerp = (start: number, end: number, t: number) => start + (end - start) * t;
 
@@ -243,7 +244,7 @@ export const Landscape: React.FC = () => {
       window.removeEventListener('mousemove', handleGlobalMouseMove);
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
     };
-  }, [theme, fogDensity]);
+  }, [fogDensity]);
 
   return (
     <motion.div

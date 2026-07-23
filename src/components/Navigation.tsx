@@ -116,7 +116,7 @@ export const Navigation: React.FC = () => {
 
         <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <button
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme(e)}
             className="theme-toggle"
             aria-label="Toggle theme"
             style={{
@@ -132,6 +132,7 @@ export const Navigation: React.FC = () => {
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
+              viewTransitionName: 'theme-toggle'
             }}
           >
             <motion.div
