@@ -9,8 +9,8 @@ export const Bio: React.FC = () => {
       <div style={{ gridColumn: '2 / span 2', display: 'flex', alignItems: 'flex-start' }}>
         <motion.span
           className="meta-tiny"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 2 }}
         >
@@ -20,8 +20,8 @@ export const Bio: React.FC = () => {
 
       <div style={{ gridColumn: '5 / span 6' }}>
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.5, ease: [0.25, 1, 0.4, 1] }}
         >

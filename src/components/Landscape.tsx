@@ -56,6 +56,27 @@ export const Landscape: React.FC = () => {
   const fogDensity = useTransform(scrollYProgress, [0, 0.15], [0, 1]);
 
   useEffect(() => {
+    const handleWindowMouseMove = (e: MouseEvent) => {
+      mouse.current.targetX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.current.targetY = (e.clientY / window.innerHeight) * 2 - 1;
+      mouse.current.isActive = true;
+    };
+    const handleWindowMouseLeave = () => {
+      mouse.current.targetX = 0;
+      mouse.current.targetY = 0;
+      mouse.current.isActive = false;
+    };
+
+    window.addEventListener('mousemove', handleWindowMouseMove);
+    window.addEventListener('mouseout', handleWindowMouseLeave);
+    
+    return () => {
+      window.removeEventListener('mousemove', handleWindowMouseMove);
+      window.removeEventListener('mouseout', handleWindowMouseLeave);
+    };
+  }, []);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -120,13 +141,17 @@ export const Landscape: React.FC = () => {
         
         const layerOffset = i * 250; // Vastly different segments of noise per layer
         
-        // Very subtle parallax / mist drift
-        const mistShiftX = time.current * (5 + (1-depth)*10) + (mouse.current.x * 0.05 * depth);
+        // Parallax mapping: foreground (depth=1) is ±8px, background (depth=0) is ±2px
+        const parallaxX = mouse.current.x * (2 + depth * 6);
+        const parallaxY = mouse.current.y * (2 + depth * 6);
+
+        // Very subtle mist drift + exact parallax X shift
+        const mistShiftX = time.current * (5 + (1-depth)*10) + parallaxX;
         
         const emergeOffset = (1 - easeEntry) * h;
         
-        // Push the base height down. Mountains are huge, we only see the peaks emerging from fog.
-        const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset;
+        // Push the base height down. Add parallax Y directly to baseHeight
+        const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset - parallaxY;
         
         // Massive amplitude so peaks are extremely jagged and steep
         const amplitude = h * 0.5 + (depth * h * 0.2);
@@ -180,23 +205,6 @@ export const Landscape: React.FC = () => {
 
     return () => cancelAnimationFrame(animationFrameId);
   }, [theme, fogDensity]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = canvasRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    mouse.current.targetX = x;
-    mouse.current.targetY = y;
-    mouse.current.isActive = true;
-  };
-
-  const handleMouseLeave = () => {
-    mouse.current.targetX = 0;
-    mouse.current.targetY = 0;
-    mouse.current.isActive = false;
-  };
-
   return (
     <motion.div 
       style={{ 
@@ -211,8 +219,6 @@ export const Landscape: React.FC = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 0.2 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
     >
       <motion.div
         style={{

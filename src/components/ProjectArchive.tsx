@@ -23,8 +23,8 @@ export const ProjectArchive: React.FC = () => {
         
         <div style={{ gridColumn: '2 / span 10' }}>
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 2 }}
             style={{ marginBottom: '4rem' }}

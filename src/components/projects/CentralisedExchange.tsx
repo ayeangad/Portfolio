@@ -1,9 +1,9 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
+import { easeLuxury } from '../../utils/animations';
 
 export const CentralisedExchange: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   
   useEffect(() => {
@@ -16,26 +16,19 @@ export const CentralisedExchange: React.FC = () => {
   const svgRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(svgRef, { once: true, margin: "-20%" });
   
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-  const numberY = useTransform(scrollYProgress, [0, 1], [50, -50]);
-  const easeLuxury = [0.16, 1, 0.3, 1];
-
   return (
     <section 
       ref={containerRef}
       style={{ position: 'relative', paddingBottom: '25vh' }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
     >
       
       {/* Tiny page number metadata */}
       <motion.div 
         style={{ position: 'absolute', top: 0, right: '5vw' }}
-        animate={{ y: isHovered ? -5 : 0 }}
-        transition={{ duration: 0.8, ease: easeLuxury }}
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease: easeLuxury }}
       >
         <span className="meta-tiny">002</span>
       </motion.div>
@@ -44,19 +37,18 @@ export const CentralisedExchange: React.FC = () => {
         
         <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 2 }}
-            animate={{ x: isHovered ? -10 : 0 }}
+            transition={{ duration: 1, ease: easeLuxury }}
           >
             {/* Break grid into negative margin */}
-            <motion.p 
+            <p 
               className="meta-tiny" 
-              style={{ position: 'absolute', left: '-3rem', top: '0.5rem', y: numberY }}
+              style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
             >
               02
-            </motion.p>
+            </p>
             <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
               Centralised Exchange
             </h2>
@@ -69,11 +61,10 @@ export const CentralisedExchange: React.FC = () => {
           <motion.p 
             className="text-body-dense" 
             style={{ color: 'var(--text-secondary)' }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 2, delay: 0.2 }}
-            animate={{ x: isHovered ? 10 : 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: easeLuxury }}
           >
             Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.
           </motion.p>
@@ -224,10 +215,10 @@ export const CentralisedExchange: React.FC = () => {
 
           <motion.div 
             style={{ marginTop: '6rem', textAlign: 'center' }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 2 }}
+            transition={{ duration: 1, ease: easeLuxury }}
           >
             <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>Figure 2</p>
             <p className="meta-label">Continuous Execution / 2026</p>

@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Landscape } from './Landscape';
+import { easeLuxury } from '../utils/animations';
 
 export const Hero: React.FC = () => {
   const [ticker, setTicker] = useState('001');
-  const { scrollYProgress } = useScroll();
-  const subtitleOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   useEffect(() => {
     const sequence = ['001', '002', '003', '005', '008', '000 — INIT ...'];
@@ -23,29 +22,6 @@ export const Hero: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const containerVariants = {
-    initial: { opacity: 0 },
-    animate: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.8 // Wait for ticker to finish (0.8s)
-      }
-    }
-  };
-
-  const letterVariants = {
-    initial: { opacity: 0, y: 10, filter: 'blur(2px)' },
-    animate: { 
-      opacity: 1, 
-      y: 0, 
-      filter: 'blur(0px)',
-      transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } 
-    }
-  };
-
-  const name = "Angad Sankhla".split("");
-
   return (
     <section style={{ minHeight: '100vh', position: 'relative' }}>
       
@@ -62,26 +38,21 @@ export const Hero: React.FC = () => {
         <div style={{ gridColumn: '2 / span 5', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '2rem' }}>
           <motion.h1 
             className="text-display" 
-            style={{ letterSpacing: '-0.04em', display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-start' }}
-            variants={containerVariants}
-            initial="initial"
-            animate="animate"
+            style={{ letterSpacing: '-0.04em' }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.8, ease: easeLuxury }}
           >
-            {name.map((char, index) => (
-              <motion.span key={index} variants={letterVariants} style={{ display: 'inline-block' }}>
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
+            Angad Sankhla
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            style={{ opacity: subtitleOpacity }}
             transition={{ 
               duration: 1.5, 
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.8 + (name.length * 0.08) + 0.4 // 400ms delay after name completes
+              ease: easeLuxury,
+              delay: 1.2
             }}
           >
             <p className="text-body-dense" style={{ color: 'var(--text-secondary)' }}>
