@@ -135,8 +135,16 @@ a {
     justify-content: space-between !important;
   }
   
-  nav > div:first-child {
+  .nav-internal-links {
     gap: 1rem !important;
+  }
+  
+  .nav-links-group {
+    gap: 1rem !important;
+  }
+  
+  .nav-divider {
+    display: none !important;
   }
 
   .nav-link {
@@ -207,6 +215,16 @@ a {
   
   .mobile-break {
     display: none;
+  }
+  
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
   }
 }
 

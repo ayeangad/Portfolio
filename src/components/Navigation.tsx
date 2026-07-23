@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Sun, Moon } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 
 const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) => {
@@ -63,49 +64,100 @@ export const Navigation: React.FC = () => {
         transition: 'background 0.8s cubic-bezier(0.16, 1, 0.3, 1)'
       }}
     >
-      <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-        <NavLink to="/">Index</NavLink>
-        <NavLink to="/resume">Resume</NavLink>
-        <NavLink to="/archive">Code</NavLink>
-        <NavLink to="/writing">Writing</NavLink>
+      {/* Left Navigation Group */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }} className="nav-links-group">
+        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }} className="nav-internal-links">
+          <NavLink to="/">Index</NavLink>
+          <NavLink to="/resume">Resume</NavLink>
+          <NavLink to="/archive">Code</NavLink>
+          <NavLink to="/writing">Writing</NavLink>
+        </div>
+        
+        <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} className="nav-divider" />
+        
+        <ExternalNavLink href="https://github.com/ayeangad">Github</ExternalNavLink>
       </div>
       
-      <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} />
-      
-      <ExternalNavLink href="https://github.com/ayeangad">Github</ExternalNavLink>
-      
-      <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} />
+      {/* Desktop Only Divider between Nav and Theme Toggle */}
+      <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} className="desktop-only" />
 
-      <button 
-        onClick={toggleTheme}
-        className="text-mono-small theme-toggle"
-        style={{ 
-          background: 'none', 
-          border: 'none', 
-          cursor: 'pointer', 
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          outline: 'none',
-          fontFamily: 'var(--font-mono)'
-        }}
-      >
-        <motion.span 
-          style={{ color: 'var(--text-primary)' }}
-          animate={{ opacity: theme === 'light' ? 1 : 0.3 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      {/* Right Theme Toggle Group */}
+      <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+        <button 
+          onClick={toggleTheme}
+          className="text-mono-small theme-toggle desktop-only"
+          style={{ 
+            background: 'none', 
+            border: 'none', 
+            cursor: 'pointer', 
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            outline: 'none',
+            fontFamily: 'var(--font-mono)'
+          }}
         >
-          {theme === 'light' ? '●' : '○'} L
-        </motion.span>
-        <span style={{ color: 'var(--text-tertiary)', opacity: 0.5 }}>/</span>
-        <motion.span 
-          style={{ color: 'var(--text-primary)' }}
-          animate={{ opacity: theme === 'dark' ? 1 : 0.3 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          <motion.span 
+            style={{ color: 'var(--text-primary)' }}
+            animate={{ opacity: theme === 'light' ? 1 : 0.3 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {theme === 'light' ? '●' : '○'} L
+          </motion.span>
+          <span style={{ color: 'var(--text-tertiary)', opacity: 0.5 }}>/</span>
+          <motion.span 
+            style={{ color: 'var(--text-primary)' }}
+            animate={{ opacity: theme === 'dark' ? 1 : 0.3 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {theme === 'dark' ? '●' : '○'} D
+          </motion.span>
+        </button>
+
+        {/* Mobile Icon Toggle */}
+        <button 
+          onClick={toggleTheme}
+          className="theme-toggle mobile-only"
+          style={{ 
+            background: 'none', 
+            border: 'none', 
+            cursor: 'pointer',
+            outline: 'none',
+            color: 'var(--text-primary)',
+            position: 'relative',
+            width: '24px',
+            height: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+          }}
         >
-          {theme === 'dark' ? '●' : '○'} D
-        </motion.span>
-      </button>
+          <motion.div
+            style={{ position: 'absolute', display: 'flex' }}
+            initial={false}
+            animate={{ 
+              opacity: theme === 'light' ? 1 : 0, 
+              scale: theme === 'light' ? 1 : 0.9 
+            }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Sun size={18} strokeWidth={1.5} opacity={0.5} />
+          </motion.div>
+          
+          <motion.div
+            style={{ position: 'absolute', display: 'flex' }}
+            initial={false}
+            animate={{ 
+              opacity: theme === 'dark' ? 1 : 0, 
+              scale: theme === 'dark' ? 1 : 0.9 
+            }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Moon size={18} strokeWidth={1.5} opacity={0.5} />
+          </motion.div>
+        </button>
+      </div>
     </motion.nav>
   );
 };
