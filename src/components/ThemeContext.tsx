@@ -9,21 +9,21 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>('light');
+const getInitialTheme = (): Theme => {
+  if (typeof document !== 'undefined') {
+    return (document.documentElement.getAttribute('data-theme') as Theme) || 'light';
+  }
+  return 'light';
+};
 
-  useEffect(() => {
-    // Read the synchronously set theme from index.html on initial client mount
-    const activeTheme = document.documentElement.getAttribute('data-theme') as Theme;
-    if (activeTheme) {
-      setTheme(activeTheme);
-    }
-  }, []);
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   const toggleTheme = () => {
     setTheme(prev => {
       const newTheme = prev === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', newTheme);
+      document.documentElement.style.colorScheme = newTheme;
       localStorage.setItem('theme', newTheme);
       return newTheme;
     });
