@@ -23,7 +23,7 @@ export const Bio: React.FC = () => {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.5, ease: [0.25, 1, 0.4, 1] }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="text-body-dense" style={{ marginBottom: '3rem', fontSize: '1.125rem' }}>
             I'm interested in building systems where correctness, clarity, and thoughtful architecture matter. The problems that excite me most are the ones beneath the surface like how information flows, how components interact, and how small engineering decisions compound into software that is reliable, extensible, and easy to reason about. Recently, that curiosity has led me toward AI infrastructure, retrieval systems, developer tooling, and distributed systems.

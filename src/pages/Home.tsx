@@ -31,7 +31,7 @@ export const Home: React.FC = () => {
       <div className="spacer-giant" />
       
       {/* Introduction to Projects */}
-      <section className="grid-container" style={{ marginBottom: '5vh' }}>
+      <section className="grid-container" style={{ marginBottom: '5vh', marginTop: '-40px' }}>
         <div style={{ gridColumn: '2 / span 10' }}>
           
           <div className="mobile-divider" />

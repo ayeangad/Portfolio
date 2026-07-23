@@ -115,32 +115,23 @@ export const Landscape: React.FC = () => {
       const mountainColorBase = isDark ? [130, 140, 155] : [40, 45, 50]; 
       const fogColor = isDark ? 'rgba(26, 26, 26, ' : 'rgba(245, 244, 240, ';
 
-      // Drifting atmospheric haze/clouds in the very back
-      ctx.fillStyle = `${fogColor}${0.7 * easeEntry})`;
-      for (let c = 0; c < 3; c++) {
-        const cx = ((time.current * 15 + c * 400) % (w + 600)) - 300;
-        const cy = h * 0.3 + noise(c * 10) * 80;
-        const cr = 150 + noise(c * 20) * 150;
-        
-        ctx.beginPath();
-        const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr);
-        gradient.addColorStop(0, `rgba(${isDark ? '200,210,220' : '255,255,255'}, ${0.15 * easeEntry})`);
-        gradient.addColorStop(1, `rgba(${isDark ? '200,210,220' : '255,255,255'}, 0)`);
-        ctx.fillStyle = gradient;
-        ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // Very slow time progression for 20-60s loops
+      const ambientTime = time.current;
 
       // 6 Layers of dramatic overlapping mountain ridges
       const layers = 6;
+      // Cycles in seconds for each layer so they never sync
+      const cyclePeriods = [72, 63, 57, 48, 41, 35];
+      
       for (let i = 0; i < layers; i++) {
         const depth = i / (layers - 1); // 0 = furthest back, 1 = closest front
         
         ctx.beginPath();
-        ctx.moveTo(0, h);
+        ctx.moveTo(-50, h + 50); // padding to prevent tearing
         
-        const layerOffset = i * 250; // Vastly different segments of noise per layer
+        const layerOffset = i * 250;
         
+<<<<<<< HEAD
         // Parallax mapping: foreground (depth=1) is ±8px, background (depth=0) is ±2px
         const parallaxX = mouse.current.x * (2 + depth * 6);
         const parallaxY = mouse.current.y * (2 + depth * 6);
@@ -154,41 +145,85 @@ export const Landscape: React.FC = () => {
         const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset - parallaxY;
         
         // Massive amplitude so peaks are extremely jagged and steep
+=======
+        // Ambient drifting with specific, non-syncing 35-72 second cycles
+        // time.current increases by roughly 0.06 per second (60fps)
+        const speedX = (2 * Math.PI) / (cyclePeriods[i] * 0.06);
+        const speedY = (2 * Math.PI) / ((cyclePeriods[i] + 7) * 0.06); 
+        const ambientX = Math.sin(ambientTime * speedX) * (4 + depth * 4); // ±4px to ±8px
+        const ambientY = Math.cos(ambientTime * speedY) * (2 + depth * 2); // ±2px to ±4px
+        
+        // Viewport Parallax Mapping (Foreground: ±6px, Mid: ±4px, Back: ±2px, Haze: ±1px)
+        const parallaxAmp = 1 + depth * 5; 
+        const parallaxX = mouse.current.x * parallaxAmp;
+        const parallaxY = mouse.current.y * parallaxAmp;
+        
+        const totalShiftX = ambientX + parallaxX;
+        const totalShiftY = ambientY + parallaxY;
+        
+        const emergeOffset = (1 - easeEntry) * h;
+        const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset;
+>>>>>>> experiments
         const amplitude = h * 0.5 + (depth * h * 0.2);
 
-        for (let x = 0; x <= w; x += 2) {
-          // Low frequency so mountains are wide, but ridged MF gives them sharp edges
-          const nx = (x + mistShiftX + layerOffset) * 0.0015;
+        for (let x = -50; x <= w + 50; x += 2) {
+          const nx = (x + layerOffset) * 0.0015;
           const ridge = ridgedMF(nx, noise, 6);
-          const y = baseHeight - ridge * amplitude;
-          ctx.lineTo(x, y);
+          const y = baseHeight - ridge * amplitude + totalShiftY;
+          ctx.lineTo(x + totalShiftX, y);
         }
         
-        ctx.lineTo(w, h);
+        ctx.lineTo(w + 50, h + 50);
         ctx.closePath();
 
-        // Atmospheric perspective: front is darker/sharper, back is faded
         const alpha = 0.15 + (depth * 0.75) * easeEntry;
         const color = `rgba(${mountainColorBase[0]}, ${mountainColorBase[1]}, ${mountainColorBase[2]}, ${alpha})`;
         
         ctx.fillStyle = color;
         ctx.fill();
         
-        // Heavy base fog: Creates the "peaks floating in a sea of clouds" sumi-e look
-        // The fog should be stronger at the bottom of the canvas and fade upwards
-        const fogBaseY = baseHeight - amplitude * 0.3; // Fog starts covering the lower parts of the mountains
-        const fogGradient = ctx.createLinearGradient(0, fogBaseY - h * 0.2, 0, h);
-        const mouseMistIntensity = mouse.current.isActive ? Math.sin(time.current*3 + i)*0.05 : 0;
-        
-        // Density decreases as layers come forward, but remains heavy to separate ridges
-        const layerFogAlpha = 0.8 - (depth * 0.3) + mouseMistIntensity;
+        // Base fog integration
+        const fogBaseY = baseHeight - amplitude * 0.2;
+        const fogGradient = ctx.createLinearGradient(0, fogBaseY - h * 0.15, 0, h);
+        const layerFogAlpha = 0.8 - (depth * 0.3);
         
         fogGradient.addColorStop(0, `${fogColor}0)`);
-        fogGradient.addColorStop(0.4, `${fogColor}${layerFogAlpha * 0.5 * easeEntry})`);
+        fogGradient.addColorStop(0.4, `${fogColor}${layerFogAlpha * 0.4 * easeEntry})`);
         fogGradient.addColorStop(1, `${fogColor}${layerFogAlpha * easeEntry})`);
         
         ctx.fillStyle = fogGradient;
-        ctx.fillRect(0, fogBaseY - h * 0.2, w, h - (fogBaseY - h * 0.2));
+        ctx.fillRect(-50, fogBaseY - h * 0.15, w + 100, h - (fogBaseY - h * 0.15) + 50);
+
+        // Drifting Mist between layers
+        if (i < layers - 1) {
+          const mistBaseY = baseHeight - amplitude * 0.25;
+          for (let m = 0; m < 2; m++) {
+            // Very slow horizontal movement
+            const mistX = ((ambientTime * (15 + i * 3) + m * (w/2)) % (w + 800)) - 400;
+            // Naturally disappear and reform (opacity peaks at 4-6%)
+            const mistOpacity = (Math.sin(ambientTime * 1.8 + i + m) * 0.5 + 0.5) * 0.06 * easeEntry;
+            
+            if (mistOpacity > 0.01) {
+              const mistY = mistBaseY + Math.cos(ambientTime * 2 + m) * 15 + totalShiftY;
+              const mistR = 120 + i * 30;
+              
+              ctx.beginPath();
+              const mistGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, mistR);
+              const cRGB = isDark ? '200,215,225' : '255,255,255';
+              mistGrad.addColorStop(0, `rgba(${cRGB}, ${mistOpacity})`);
+              mistGrad.addColorStop(1, `rgba(${cRGB}, 0)`);
+              
+              ctx.fillStyle = mistGrad;
+              ctx.save();
+              ctx.translate(mistX, mistY);
+              // Stretch mist horizontally to feel like atmospheric fog bands
+              ctx.scale(2.5, 0.5); 
+              ctx.arc(0, 0, mistR, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
       }
 
       // Final full-screen scroll fog (fades out the entire artwork on scroll)
@@ -203,8 +238,26 @@ export const Landscape: React.FC = () => {
 
     render();
 
-    return () => cancelAnimationFrame(animationFrameId);
+    const handleGlobalMouseMove = (e: MouseEvent) => {
+      // Normalize cursor to viewport (-1 to 1)
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = (e.clientY / window.innerHeight) * 2 - 1;
+      mouse.current.targetX = x;
+      mouse.current.targetY = y;
+      mouse.current.isActive = true;
+    };
+
+    window.addEventListener('mousemove', handleGlobalMouseMove);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('mousemove', handleGlobalMouseMove);
+    };
   }, [theme, fogDensity]);
+<<<<<<< HEAD
+=======
+
+>>>>>>> experiments
   return (
     <motion.div 
       style={{ 
@@ -218,7 +271,11 @@ export const Landscape: React.FC = () => {
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+<<<<<<< HEAD
       transition={{ duration: 1, delay: 0.2 }}
+=======
+      transition={{ duration: 1.5, delay: 0.2 }}
+>>>>>>> experiments
     >
       <motion.div
         style={{

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
@@ -14,6 +15,16 @@ export const RetrievalArena: React.FC = () => {
   }, []);
   
   // Custom easing for luxury interactions
+=======
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+
+export const RetrievalArena: React.FC = () => {
+  const containerRef = useRef<HTMLElement>(null);
+  
+  // Custom easing for luxury interactions
+  const easeLuxury = [0.22, 1, 0.36, 1];
+>>>>>>> experiments
 
   // SVG Line drawing triggered by inView
   const svgRef = useRef<HTMLDivElement>(null);
@@ -29,6 +40,7 @@ export const RetrievalArena: React.FC = () => {
     >
       
       {/* Tiny page number metadata */}
+<<<<<<< HEAD
       <motion.div 
         style={{ position: 'absolute', top: 0, right: '5vw' }}
         initial={{ opacity: 0, y: 12 }}
@@ -36,13 +48,18 @@ export const RetrievalArena: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
+=======
+      <div style={{ position: 'absolute', top: 0, right: '5vw' }}>
+>>>>>>> experiments
         <span className="meta-tiny">001</span>
-      </motion.div>
+      </div>
 
       <div className="grid-container">
         
         <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
+          
           <motion.div
+<<<<<<< HEAD
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
@@ -50,27 +67,92 @@ export const RetrievalArena: React.FC = () => {
           >
             {/* Breaking the grid: Pulling the 01 into the negative margin */}
             <p 
+=======
+            initial={{ opacity: 0, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20%" }}
+            transition={{ duration: 0.8, delay: 0, ease: easeLuxury }}
+          >
+            <motion.p 
+>>>>>>> experiments
               className="meta-tiny" 
               style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
             >
               01
+<<<<<<< HEAD
             </p>
             <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
               Retrieval Arena
             </h2>
+=======
+            </motion.p>
+            <div style={{ marginBottom: '0.5rem' }}>
+              <motion.a 
+                href="https://github.com/ayeangad/Retrieval-Arena" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ 
+                  textDecoration: 'none', 
+                  color: 'var(--text-primary)',
+                  display: 'inline-flex',
+                  alignItems: 'baseline',
+                  position: 'relative',
+                  cursor: 'pointer'
+                }}
+                whileHover="hover"
+                initial="rest"
+                animate="rest"
+              >
+                <motion.h2 
+                  className="text-display" 
+                  style={{ fontSize: '2rem', margin: 0 }}
+                  variants={{ 
+                    rest: { y: 0, filter: "brightness(1)" }, 
+                    hover: { y: -1, filter: "brightness(1.15)" } 
+                  }}
+                  transition={{ duration: 0.2, ease: easeLuxury }}
+                >
+                  Retrieval Arena
+                </motion.h2>
+                <motion.span 
+                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }} 
+                  transition={{ duration: 0.2, ease: easeLuxury }}
+                  style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
+                >
+                  ↗
+                </motion.span>
+              </motion.a>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20%" }}
+            transition={{ duration: 0.8, delay: 0.05, ease: easeLuxury }}
+          >
+>>>>>>> experiments
             <p className="meta-label">RAG Evaluation Platform</p>
             <p className="meta-tiny" style={{ marginTop: '2.5rem', color: 'var(--text-tertiary)' }}>2026</p>
           </motion.div>
+
         </div>
 
         <div style={{ gridColumn: '7 / span 5' }}>
           <motion.p 
             className="text-body-dense" 
             style={{ color: 'var(--text-secondary)' }}
+<<<<<<< HEAD
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 0.7, ease: "easeOut" }}
+=======
+            initial={{ opacity: 0, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-20%" }}
+            transition={{ duration: 0.8, delay: 0.1, ease: easeLuxury }}
+>>>>>>> experiments
           >
             Measuring retrieval systems instead of guessing which architecture works best. An experimental framework for comparing retrieval pipelines under identical conditions.
           </motion.p>
@@ -85,14 +167,22 @@ export const RetrievalArena: React.FC = () => {
           <motion.span 
             className="meta-tiny" 
             style={{ letterSpacing: '0.1em', marginBottom: '2rem' }}
+<<<<<<< HEAD
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
+=======
+            initial={{ opacity: 0, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.15, ease: easeLuxury }}
+>>>>>>> experiments
           >
             Architecture Topology
           </motion.span>
           
+<<<<<<< HEAD
           {!isMobile ? (
             /* Desktop SVG */
             <div style={{ position: 'relative', width: '105%', left: '-2.5%' }}>
@@ -201,6 +291,36 @@ export const RetrievalArena: React.FC = () => {
                       times: [0, 0.7 / labelTotal, (T + 0.05) / labelTotal, 1],
                       ease: ["easeOut", "linear", easeSmooth]
                     }}
+=======
+          {/* SVG Line and Nodes - Intentionally exceeding width slightly to break grid */}
+          <div style={{ position: 'relative', width: '105%', left: '-2.5%' }}>
+            <svg viewBox="0 0 1000 100" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
+              {/* The main growing line */}
+              <motion.line 
+                x1="0" y1="50" x2="1000" y2="50" 
+                stroke="var(--text-primary)" 
+                strokeWidth="1"
+                initial={{ pathLength: 0 }}
+                animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
+                transition={{ duration: 4, ease: "linear", delay: 0.6 }}
+              />
+              
+              {/* Nodes and Labels */}
+              {[0, 333, 666, 1000].map((pos, i) => (
+                <g key={i}>
+                  <motion.circle 
+                    cx={pos} cy="50" r="4" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1.5"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
+                    transition={{ duration: 0.5, delay: 0.6 + (i / 3) * 4 }}
+                  />
+                  <motion.text
+                    x={pos} y="30" fill="var(--text-primary)" fontSize="14" fontFamily="var(--font-sans)" letterSpacing="0.02em"
+                    textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
+                    transition={{ duration: 0.8, ease: easeLuxury, delay: 0.6 + (i / 3) * 4 + 0.2 }}
+>>>>>>> experiments
                   >
                     {step}
                   </motion.span>
@@ -211,10 +331,17 @@ export const RetrievalArena: React.FC = () => {
 
           <motion.div 
             style={{ marginTop: '6rem', alignSelf: 'flex-start' }}
+<<<<<<< HEAD
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
+=======
+            initial={{ opacity: 0, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}
+>>>>>>> experiments
           >
             <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>Figure 1</p>
             <p className="meta-label">Evaluation Pipeline / 2026</p>

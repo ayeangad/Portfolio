@@ -39,7 +39,7 @@ export const ProjectArchive: React.FC = () => {
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 1, delay: i * 0.1 }}
+                transition={{ duration: 1, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{ 
                   borderBottom: '1px solid var(--text-tertiary)', 
                   padding: '2rem 0',

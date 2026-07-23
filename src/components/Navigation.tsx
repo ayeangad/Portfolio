@@ -18,6 +18,26 @@ const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) =>
   );
 };
 
+const ExternalNavLink = ({ href, children }: { href: string, children: React.ReactNode }) => {
+  return (
+    <motion.a 
+      href={href} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      style={{ position: 'relative', display: 'inline-block', textDecoration: 'none' }}
+    >
+      <motion.span 
+        className="text-mono-small" 
+        style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
+        whileHover={{ opacity: 1, y: -1 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.span>
+    </motion.a>
+  );
+};
+
 export const Navigation: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
 
@@ -49,6 +69,10 @@ export const Navigation: React.FC = () => {
         <NavLink to="/archive">Code</NavLink>
         <NavLink to="/writing">Writing</NavLink>
       </div>
+      
+      <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} />
+      
+      <ExternalNavLink href="https://github.com/ayeangad">Github</ExternalNavLink>
       
       <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} />
 
