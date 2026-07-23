@@ -22,31 +22,7 @@ export const Hero: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-<<<<<<< HEAD
-=======
-  const containerVariants = {
-    initial: { opacity: 0 },
-    animate: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 1.0 // Wait for ticker to finish (1.0s)
-      }
-    }
-  };
-
-  const letterVariants = {
-    initial: { opacity: 0, y: 8 },
-    animate: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] } 
-    }
-  };
-
   const name = "Angad Sankhla".split("");
-
->>>>>>> experiments
   return (
     <section style={{ minHeight: '100vh', position: 'relative' }}>
       
@@ -57,11 +33,7 @@ export const Hero: React.FC = () => {
         </span>
       </div>
 
-<<<<<<< HEAD
-      <div className="grid-container hero-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh' }}>
-=======
-      <div className="grid-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh', transform: 'translateY(50px)' }}>
->>>>>>> experiments
+      <div className="grid-container hero-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh', transform: 'translateY(50px)' }}>
         
         {/* Typography */}
         <div style={{ gridColumn: '2 / span 5', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '2rem' }}>
@@ -79,15 +51,9 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ 
-<<<<<<< HEAD
-              duration: 1.5, 
-              ease: easeLuxury,
-              delay: 1.2
-=======
               duration: 0.8, 
-              ease: [0.22, 1, 0.36, 1],
+              ease: easeLuxury,
               delay: 1.0 + (name.length * 0.08) + 0.2 // 200ms delay after name completes
->>>>>>> experiments
             }}
           >
             <p className="text-body-dense" style={{ color: 'var(--text-secondary)' }}>
@@ -97,11 +63,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Counterweight Landscape */}
-<<<<<<< HEAD
-        <div className="hero-landscape-wrapper" style={{ gridColumn: '7 / span 5', display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-=======
-        <div style={{ gridColumn: '7 / span 5', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', transform: 'translateY(15px)' }}>
->>>>>>> experiments
+        <div className="hero-landscape-wrapper" style={{ gridColumn: '7 / span 5', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', transform: 'translateY(15px)' }}>
           <Landscape />
         </div>
 

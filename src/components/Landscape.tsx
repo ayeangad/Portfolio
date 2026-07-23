@@ -131,21 +131,6 @@ export const Landscape: React.FC = () => {
         
         const layerOffset = i * 250;
         
-<<<<<<< HEAD
-        // Parallax mapping: foreground (depth=1) is ±8px, background (depth=0) is ±2px
-        const parallaxX = mouse.current.x * (2 + depth * 6);
-        const parallaxY = mouse.current.y * (2 + depth * 6);
-
-        // Very subtle mist drift + exact parallax X shift
-        const mistShiftX = time.current * (5 + (1-depth)*10) + parallaxX;
-        
-        const emergeOffset = (1 - easeEntry) * h;
-        
-        // Push the base height down. Add parallax Y directly to baseHeight
-        const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset - parallaxY;
-        
-        // Massive amplitude so peaks are extremely jagged and steep
-=======
         // Ambient drifting with specific, non-syncing 35-72 second cycles
         // time.current increases by roughly 0.06 per second (60fps)
         const speedX = (2 * Math.PI) / (cyclePeriods[i] * 0.06);
@@ -163,7 +148,6 @@ export const Landscape: React.FC = () => {
         
         const emergeOffset = (1 - easeEntry) * h;
         const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset;
->>>>>>> experiments
         const amplitude = h * 0.5 + (depth * h * 0.2);
 
         for (let x = -50; x <= w + 50; x += 2) {
@@ -254,10 +238,7 @@ export const Landscape: React.FC = () => {
       window.removeEventListener('mousemove', handleGlobalMouseMove);
     };
   }, [theme, fogDensity]);
-<<<<<<< HEAD
-=======
 
->>>>>>> experiments
   return (
     <motion.div 
       style={{ 
@@ -271,11 +252,7 @@ export const Landscape: React.FC = () => {
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-<<<<<<< HEAD
-      transition={{ duration: 1, delay: 0.2 }}
-=======
       transition={{ duration: 1.5, delay: 0.2 }}
->>>>>>> experiments
     >
       <motion.div
         style={{
