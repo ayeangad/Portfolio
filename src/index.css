@@ -132,15 +132,24 @@ a {
   /* Navigation adjustment */
   nav {
     padding: 1.5rem 1.75rem !important; /* Match grid padding */
-    justify-content: space-between !important;
   }
   
   .nav-internal-links {
     gap: 1rem !important;
   }
   
-  .nav-links-group {
+  .nav-links-cluster {
+    margin-left: 2rem !important; /* Fixed gap from logo */
+    margin-right: auto !important; /* Push toggle to far right */
     gap: 1rem !important;
+  }
+  
+  .nav-toggle-cluster {
+    margin-left: 1rem;
+  }
+  
+  .logo-svg {
+    height: 16px !important;
   }
   
   .nav-divider {
@@ -255,6 +264,20 @@ a, button, input, textarea {
 }
 .spacer-medium {
   height: clamp(5vh, 10vh, 100px);
+}
+
+.logo-svg {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.nav-links-cluster {
+  margin-left: auto; /* Pushes itself (and toggle) to the right on desktop */
+}
+
+.nav-toggle-cluster {
+  /* Default desktop layout */
 }
 
 .meta-tiny {
