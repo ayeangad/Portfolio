@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 
 export const CodingHarness: React.FC = () => {
   const { scrollYProgress } = useScroll();
+  const easeLuxury = [0.22, 1, 0.36, 1];
   // Surprise: The steps fade in sequentially based on scroll depth to simulate the loop
   const stepOpacity1 = useTransform(scrollYProgress, [0.3, 0.4], [0.2, 1]);
   const stepOpacity2 = useTransform(scrollYProgress, [0.4, 0.5], [0.2, 1]);
@@ -13,19 +14,24 @@ export const CodingHarness: React.FC = () => {
   return (
     <section style={{ position: 'relative', paddingBottom: '40vh' }}>
       
-      {/* Tiny page number metadata */}
-      <div style={{ position: 'absolute', top: 0, right: '5vw' }}>
+      <motion.div 
+        style={{ position: 'absolute', top: 0, right: '5vw' }}
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: easeLuxury }}
+      >
         <span className="meta-tiny">003</span>
-      </div>
+      </motion.div>
 
       <div className="grid-container">
         
         <div style={{ gridColumn: '2 / span 4' }}>
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 2 }}
+            transition={{ duration: 0.8, ease: easeLuxury }}
           >
             <p className="meta-tiny" style={{ marginBottom: '1rem' }}>Study No. 03</p>
             <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
@@ -40,10 +46,10 @@ export const CodingHarness: React.FC = () => {
           <motion.p 
             className="text-body-dense" 
             style={{ color: 'var(--text-secondary)' }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 2, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: easeLuxury }}
           >
             A command-line coding agent designed to execute software engineering tasks through an iterative reasoning and tool-use loop. The complexity lies in orchestrating an agent that can safely reason about a repository, recover from failures, and maintain coherent progress without losing context.
           </motion.p>
@@ -56,10 +62,10 @@ export const CodingHarness: React.FC = () => {
         <div style={{ gridColumn: '5 / span 4', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 2 }}
+            transition={{ duration: 0.8, ease: easeLuxury }}
             style={{ marginBottom: '4rem', textAlign: 'center' }}
           >
              <p className="meta-tiny" style={{ letterSpacing: '0.1em' }}>Execution Loop</p>
@@ -90,10 +96,10 @@ export const CodingHarness: React.FC = () => {
 
           <motion.div 
             style={{ marginTop: '8rem', textAlign: 'center' }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 2 }}
+            transition={{ duration: 0.8, ease: easeLuxury }}
           >
             <p className="meta-tiny" style={{ marginBottom: '0.25rem' }}>Figure 3</p>
             <p className="meta-label">Iterative Reasoning</p>

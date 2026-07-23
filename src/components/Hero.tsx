@@ -29,18 +29,17 @@ export const Hero: React.FC = () => {
       opacity: 1,
       transition: {
         staggerChildren: 0.08,
-        delayChildren: 0.8 // Wait for ticker to finish (0.8s)
+        delayChildren: 1.0 // Wait for ticker to finish (1.0s)
       }
     }
   };
 
   const letterVariants = {
-    initial: { opacity: 0, y: 10, filter: 'blur(2px)' },
+    initial: { opacity: 0, y: 8 },
     animate: { 
       opacity: 1, 
       y: 0, 
-      filter: 'blur(0px)',
-      transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } 
+      transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] } 
     }
   };
 
@@ -79,9 +78,9 @@ export const Hero: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             style={{ opacity: subtitleOpacity }}
             transition={{ 
-              duration: 1.5, 
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.8 + (name.length * 0.08) + 0.4 // 400ms delay after name completes
+              duration: 0.8, 
+              ease: [0.22, 1, 0.36, 1],
+              delay: 1.0 + (name.length * 0.08) + 0.2 // 200ms delay after name completes
             }}
           >
             <p className="text-body-dense" style={{ color: 'var(--text-secondary)' }}>

@@ -2,7 +2,9 @@
 
 :root {
   /* Subconscious Luxury: Not "paper", just a calm, warm presence */
-  --bg-color: #F4F4F2;
+  --bg-center: #F7F7F5;
+  --bg-edge: #EBEBE9;
+  --bg-color: var(--bg-edge);
   --text-primary: #1A1A1A;
   --text-secondary: #737373;
   --text-tertiary: #A3A3A3;
@@ -18,7 +20,9 @@
 
 [data-theme='dark'] {
   /* Premium architectural paper at night */
-  --bg-color: #161615;      /* Warm charcoal */
+  --bg-center: #1b1b1b;
+  --bg-edge: #151514;
+  --bg-color: var(--bg-edge);      /* Warm charcoal */
   --text-primary: #E8E8E6;  /* Soft off-white */
   --text-secondary: #8A8A88; /* Muted grey */
   --text-tertiary: #525250;  /* Deeper grey */
@@ -31,7 +35,8 @@
 }
 
 body {
-  background-color: var(--bg-color);
+  background: radial-gradient(circle at center, var(--bg-center) 0%, var(--bg-edge) 100%);
+  background-color: var(--bg-color); /* Fallback */
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -68,26 +73,7 @@ a {
   text-decoration: none;
 }
 
-/* The Grain - Subconscious texture */
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.015; /* Barely visible */
-  background-image: none;
-  mix-blend-mode: multiply;
-  transition: opacity 0.8s var(--ease-slow);
-}
 
-/* Dark mode grain adjustment */
-[data-theme='dark'] .noise-overlay {
-  mix-blend-mode: overlay;
-  opacity: 0.01;
-}
 
 /* Typography Utilities */
 .text-display {
