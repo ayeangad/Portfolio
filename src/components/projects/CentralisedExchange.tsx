@@ -40,9 +40,43 @@ export const CentralisedExchange: React.FC = () => {
             >
               02
             </motion.p>
-            <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
-              Centralised Exchange
-            </h2>
+            <div style={{ marginBottom: '0.5rem' }}>
+              <motion.a 
+                href="https://github.com/ayeangad/Centralised-Exchange" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ 
+                  textDecoration: 'none', 
+                  color: 'var(--text-primary)',
+                  display: 'inline-flex',
+                  alignItems: 'baseline',
+                  position: 'relative',
+                  cursor: 'pointer'
+                }}
+                whileHover="hover"
+                initial="rest"
+                animate="rest"
+              >
+                <motion.h2 
+                  className="text-display" 
+                  style={{ fontSize: '2rem', margin: 0 }}
+                  variants={{ 
+                    rest: { y: 0, filter: "brightness(1)" }, 
+                    hover: { y: -1, filter: "brightness(1.15)" } 
+                  }}
+                  transition={{ duration: 0.2, ease: easeLuxury }}
+                >
+                  Centralised Exchange
+                </motion.h2>
+                <motion.span 
+                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }} 
+                  transition={{ duration: 0.2, ease: easeLuxury }}
+                  style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
+                >
+                  ↗
+                </motion.span>
+              </motion.a>
+            </div>
           </motion.div>
 
           <motion.div

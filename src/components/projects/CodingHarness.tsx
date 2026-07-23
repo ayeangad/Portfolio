@@ -34,9 +34,43 @@ export const CodingHarness: React.FC = () => {
             transition={{ duration: 0.8, ease: easeLuxury }}
           >
             <p className="meta-tiny" style={{ marginBottom: '1rem' }}>Study No. 03</p>
-            <h2 className="text-display" style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
-              Coding Harness
-            </h2>
+            <div style={{ marginBottom: '0.5rem' }}>
+              <motion.a 
+                href="https://github.com/angadsankhla" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ 
+                  textDecoration: 'none', 
+                  color: 'var(--text-primary)',
+                  display: 'inline-flex',
+                  alignItems: 'baseline',
+                  position: 'relative',
+                  cursor: 'pointer'
+                }}
+                whileHover="hover"
+                initial="rest"
+                animate="rest"
+              >
+                <motion.h2 
+                  className="text-display" 
+                  style={{ fontSize: '2rem', margin: 0 }}
+                  variants={{ 
+                    rest: { y: 0, filter: "brightness(1)" }, 
+                    hover: { y: -1, filter: "brightness(1.15)" } 
+                  }}
+                  transition={{ duration: 0.2, ease: easeLuxury }}
+                >
+                  Coding Harness
+                </motion.h2>
+                <motion.span 
+                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }} 
+                  transition={{ duration: 0.2, ease: easeLuxury }}
+                  style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
+                >
+                  ↗
+                </motion.span>
+              </motion.a>
+            </div>
             <p className="meta-label">Agent Runtime</p>
             <p className="meta-tiny" style={{ marginTop: '2rem', color: 'var(--text-tertiary)' }}>2026</p>
           </motion.div>
