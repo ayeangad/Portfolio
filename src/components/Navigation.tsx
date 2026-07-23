@@ -7,8 +7,8 @@ import { useTheme } from './ThemeContext';
 const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) => {
   return (
     <Link to={to} className="nav-link" style={{ position: 'relative', display: 'inline-block' }}>
-      <motion.span 
-        className="text-mono-small" 
+      <motion.span
+        className="text-mono-small"
         style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
         whileHover={{ opacity: 1, y: -1 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -22,15 +22,15 @@ const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) =>
 const LogoLink = ({ to }: { to: string }) => {
   return (
     <Link to={to} className="nav-link" aria-label="Home" style={{ display: 'flex', alignItems: 'center' }}>
-      <motion.span 
+      <motion.span
         style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
         whileHover={{ opacity: 1, y: -1 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
-        <svg 
+        <svg
           className="logo-svg"
-          xmlns="http://www.w3.org/2000/svg" 
-          viewBox="-8 10 80 54" 
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="-8 10 80 54"
           style={{ display: 'block' }}
         >
           <defs>
@@ -49,15 +49,15 @@ const LogoLink = ({ to }: { to: string }) => {
 
 const ExternalNavLink = ({ href, children, className }: { href: string, children: React.ReactNode, className?: string }) => {
   return (
-    <motion.a 
-      href={href} 
-      target="_blank" 
+    <motion.a
+      href={href}
+      target="_blank"
       rel="noopener noreferrer"
       className={className}
       style={{ position: 'relative', display: 'inline-block', textDecoration: 'none' }}
     >
-      <motion.span 
-        className="text-mono-small" 
+      <motion.span
+        className="text-mono-small"
         style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
         whileHover={{ opacity: 1, y: -1 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -72,17 +72,17 @@ export const Navigation: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <motion.nav 
+    <motion.nav
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
-      style={{ 
-        position: 'fixed', 
-        top: 0, 
+      style={{
+        position: 'fixed',
+        top: 0,
         left: 0,
         width: '100%',
         padding: '2.5rem 5vw',
-        display: 'flex', 
+        display: 'flex',
         justifyContent: 'flex-start',
         gap: '2rem',
         alignItems: 'center',
@@ -104,61 +104,61 @@ export const Navigation: React.FC = () => {
           <NavLink to="/archive">Code</NavLink>
           <NavLink to="/writing">Writing</NavLink>
         </div>
-        
+
         <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} className="nav-divider" />
-        
+
         <ExternalNavLink href="https://github.com/ayeangad" className="desktop-only">Github</ExternalNavLink>
       </div>
-      
+
       {/* Theme Toggle Cluster */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }} className="nav-toggle-cluster">
         <div style={{ width: '1px', height: '12px', backgroundColor: 'var(--text-tertiary)' }} className="desktop-only" />
-        
+
         <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-        <button 
-          onClick={toggleTheme}
-          className="theme-toggle"
-          aria-label="Toggle theme"
-          style={{ 
-            background: 'none', 
-            border: 'none', 
-            cursor: 'pointer',
-            outline: 'none',
-            color: 'var(--text-primary)',
-            position: 'relative',
-            width: '24px',
-            height: '24px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-          }}
-        >
-          <motion.div
-            style={{ position: 'absolute', display: 'flex' }}
-            initial={false}
-            animate={{ 
-              opacity: theme === 'light' ? 1 : 0, 
-              rotate: theme === 'light' ? 0 : 180 
+          <button
+            onClick={toggleTheme}
+            className="theme-toggle"
+            aria-label="Toggle theme"
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              outline: 'none',
+              color: 'var(--text-primary)',
+              position: 'relative',
+              width: '24px',
+              height: '24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
             }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Sun size={18} strokeWidth={1.5} opacity={0.5} />
-          </motion.div>
-          
-          <motion.div
-            style={{ position: 'absolute', display: 'flex' }}
-            initial={false}
-            animate={{ 
-              opacity: theme === 'dark' ? 1 : 0, 
-              rotate: theme === 'dark' ? 0 : -180 
-            }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Moon size={18} strokeWidth={1.5} opacity={0.5} />
-          </motion.div>
-        </button>
-      </div>
+            <motion.div
+              style={{ position: 'absolute', display: 'flex' }}
+              initial={false}
+              animate={{
+                opacity: theme === 'light' ? 1 : 0,
+                rotate: theme === 'light' ? 0 : 10
+              }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Sun size={18} strokeWidth={1.5} opacity={0.5} />
+            </motion.div>
+
+            <motion.div
+              style={{ position: 'absolute', display: 'flex' }}
+              initial={false}
+              animate={{
+                opacity: theme === 'dark' ? 1 : 0,
+                rotate: theme === 'dark' ? 0 : -10
+              }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Moon size={18} strokeWidth={1.5} opacity={0.5} />
+            </motion.div>
+          </button>
+        </div>
       </div>
     </motion.nav>
   );
