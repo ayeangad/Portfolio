@@ -42,7 +42,9 @@ const App: React.FC = () => {
         <ScrollToTop />
         <div className="noise-overlay" />
         <Navigation />
-        <AnimatedRoutes />
+        <main>
+          <AnimatedRoutes />
+        </main>
       </Router>
     </ThemeProvider>
   );
