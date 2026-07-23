@@ -84,6 +84,7 @@ export const Navigation: React.FC = () => {
         padding: '2.5rem 5vw',
         display: 'flex', 
         justifyContent: 'flex-start',
+        gap: '2rem',
         alignItems: 'center',
         zIndex: 100,
         background: 'linear-gradient(to bottom, var(--bg-color) 40%, transparent)',
@@ -116,39 +117,8 @@ export const Navigation: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
         <button 
           onClick={toggleTheme}
-          className="text-mono-small theme-toggle desktop-only"
-          style={{ 
-            background: 'none', 
-            border: 'none', 
-            cursor: 'pointer', 
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            outline: 'none',
-            fontFamily: 'var(--font-mono)'
-          }}
-        >
-          <motion.span 
-            style={{ color: 'var(--text-primary)' }}
-            animate={{ opacity: theme === 'light' ? 1 : 0.3 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {theme === 'light' ? '●' : '○'} L
-          </motion.span>
-          <span style={{ color: 'var(--text-tertiary)', opacity: 0.5 }}>/</span>
-          <motion.span 
-            style={{ color: 'var(--text-primary)' }}
-            animate={{ opacity: theme === 'dark' ? 1 : 0.3 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {theme === 'dark' ? '●' : '○'} D
-          </motion.span>
-        </button>
-
-        {/* Mobile Icon Toggle */}
-        <button 
-          onClick={toggleTheme}
-          className="theme-toggle mobile-only"
+          className="theme-toggle"
+          aria-label="Toggle theme"
           style={{ 
             background: 'none', 
             border: 'none', 
@@ -169,9 +139,9 @@ export const Navigation: React.FC = () => {
             initial={false}
             animate={{ 
               opacity: theme === 'light' ? 1 : 0, 
-              scale: theme === 'light' ? 1 : 0.9 
+              rotate: theme === 'light' ? 0 : 180 
             }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <Sun size={18} strokeWidth={1.5} opacity={0.5} />
           </motion.div>
@@ -181,9 +151,9 @@ export const Navigation: React.FC = () => {
             initial={false}
             animate={{ 
               opacity: theme === 'dark' ? 1 : 0, 
-              scale: theme === 'dark' ? 1 : 0.9 
+              rotate: theme === 'dark' ? 0 : -180 
             }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <Moon size={18} strokeWidth={1.5} opacity={0.5} />
           </motion.div>

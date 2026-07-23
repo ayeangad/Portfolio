@@ -50,6 +50,7 @@ export const Landscape: React.FC = () => {
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0, isActive: false });
   const time = useRef(0);
   const entryProgress = useRef(0);
+  const themeProgress = useRef(theme === 'dark' ? 1 : 0);
 
   const { scrollYProgress } = useScroll();
   const frameOpacity = useTransform(scrollYProgress, [0, 0.15], [0.15, 0]);
@@ -110,10 +111,22 @@ export const Landscape: React.FC = () => {
 
       ctx.clearRect(0, 0, w, h);
 
-      const isDark = theme === 'dark';
-      
-      const mountainColorBase = isDark ? [130, 140, 155] : [40, 45, 50]; 
-      const fogColor = isDark ? 'rgba(26, 26, 26, ' : 'rgba(245, 244, 240, ';
+      const themeTarget = theme === 'dark' ? 1 : 0;
+      themeProgress.current += (themeTarget - themeProgress.current) * 0.05; // 0.05 gives ~400-500ms ease
+
+      const lerp = (start: number, end: number, t: number) => start + (end - start) * t;
+
+      const mLight = [40, 45, 50];
+      const mDark = [130, 140, 155];
+      const mountainColorBase = [
+        Math.round(lerp(mLight[0], mDark[0], themeProgress.current)),
+        Math.round(lerp(mLight[1], mDark[1], themeProgress.current)),
+        Math.round(lerp(mLight[2], mDark[2], themeProgress.current))
+      ];
+
+      const fLight = [245, 244, 240];
+      const fDark = [26, 26, 26];
+      const fogColor = `rgba(${Math.round(lerp(fLight[0], fDark[0], themeProgress.current))}, ${Math.round(lerp(fLight[1], fDark[1], themeProgress.current))}, ${Math.round(lerp(fLight[2], fDark[2], themeProgress.current))}, `;
 
       // Very slow time progression for 20-60s loops
       const ambientTime = time.current;
@@ -193,7 +206,9 @@ export const Landscape: React.FC = () => {
               
               ctx.beginPath();
               const mistGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, mistR);
-              const cRGB = isDark ? '200,215,225' : '255,255,255';
+              const mistLight = [255, 255, 255];
+              const mistDark = [200, 215, 225];
+              const cRGB = `${Math.round(lerp(mistLight[0], mistDark[0], themeProgress.current))},${Math.round(lerp(mistLight[1], mistDark[1], themeProgress.current))},${Math.round(lerp(mistLight[2], mistDark[2], themeProgress.current))}`;
               mistGrad.addColorStop(0, `rgba(${cRGB}, ${mistOpacity})`);
               mistGrad.addColorStop(1, `rgba(${cRGB}, 0)`);
               
