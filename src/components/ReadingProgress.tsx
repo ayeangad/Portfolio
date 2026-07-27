@@ -10,7 +10,7 @@ export const ReadingProgress: React.FC = () => {
   });
 
   const [isVisible, setIsVisible] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [percentage, setPercentage] = useState(0);
 
   // Hook into scrollYProgress to update the percentage display safely
