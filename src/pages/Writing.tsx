@@ -1,8 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 import type { Variants } from 'framer-motion';
 import { easeLuxury } from '../utils/animations';
+
+import retrievalArenaRaw from './writing/RetrievalArena?raw';
+
+function getReadingTimeFromRaw(rawString: string) {
+  let content = rawString.split('<div className="article-content"')[1] || '';
+  content = content.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '');
+  content = content.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, '');
+  content = content.replace(/<figcaption\b[^>]*>[\s\S]*?<\/figcaption>/gi, '');
+  content = content.replace(/<[^>]+>/g, ' ');
+  
+  const words = content.trim().split(/\s+/).filter(word => word.length > 0).length;
+  return Math.ceil(words / 190);
+}
+
+const retrievalArenaReadingTime = getReadingTimeFromRaw(retrievalArenaRaw);
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
@@ -31,26 +47,23 @@ export const Writing: React.FC = () => {
             <h1 className="text-display" style={{ fontSize: '2rem', marginBottom: '1rem' }}>Writing</h1>
           </motion.div>
           
-          <div style={{ borderTop: '1px solid var(--text-tertiary)', paddingTop: '4rem' }}>
+          <div className="editorial-index">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: easeLuxury }}
             >
-              <p className="text-body-dense" style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
-                I'm slowly building a collection of notes.
-              </p>
-              <p className="text-body-dense" style={{ marginBottom: '1.5rem', color: 'var(--text-secondary)' }}>
-                Most of my writing starts as Obsidian notes—<br />
-                ideas about software engineering, retrieval systems,<br />
-                architecture, AI, and things I'm learning.
-              </p>
-              <p className="text-body-dense" style={{ marginBottom: '2.5rem', color: 'var(--text-secondary)' }}>
-                The garden is still growing.
-              </p>
-              <p className="meta-label">
-                Coming soon.
-              </p>
+              <div className="editorial-section">Research Notes</div>
+              
+              <Link to="/writing/retrieval-arena" className="editorial-entry">
+                <div className="editorial-content">
+                  <h3>Retrieval Arena</h3>
+                  <p>Measuring retrieval systems instead of guessing which architecture works best.</p>
+                  <span className="editorial-meta">July 2026 • {retrievalArenaReadingTime} min read</span>
+                </div>
+                <div className="editorial-arrow">→</div>
+              </Link>
+              
             </motion.div>
           </div>
 

@@ -136,7 +136,7 @@ export const Navigation: React.FC = () => {
             }}
           >
             <motion.div
-              style={{ position: 'absolute', display: 'flex' }}
+              style={{ position: 'absolute', display: 'flex', marginTop: '-1px' }}
               initial={false}
               animate={{
                 opacity: theme === 'light' ? 1 : 0,
@@ -144,11 +144,11 @@ export const Navigation: React.FC = () => {
               }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Sun size={18} strokeWidth={1.5} opacity={0.5} />
+              <Sun size={15} strokeWidth={1.5} opacity={0.4} />
             </motion.div>
 
             <motion.div
-              style={{ position: 'absolute', display: 'flex' }}
+              style={{ position: 'absolute', display: 'flex', marginTop: '-1px' }}
               initial={false}
               animate={{
                 opacity: theme === 'dark' ? 1 : 0,
@@ -156,7 +156,7 @@ export const Navigation: React.FC = () => {
               }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Moon size={18} strokeWidth={1.5} opacity={0.5} />
+              <Moon size={15} strokeWidth={1.5} opacity={0.4} />
             </motion.div>
           </button>
         </div>

@@ -134,7 +134,8 @@ a {
     /* Increased padding (~28px) for breathing room */
   }
 
-  .grid-container>div {
+  .grid-container>div,
+  .grid-container>article {
     grid-column: 1 / -1 !important;
   }
 
@@ -155,6 +156,8 @@ a {
   nav {
     padding: 1.5rem 1.75rem !important;
     /* Match grid padding */
+    gap: 1.75rem !important;
+    /* Deliberate optical separation for theme toggle */
   }
 
   .nav-internal-links {
@@ -162,10 +165,10 @@ a {
   }
 
   .nav-links-cluster {
-    margin-left: 0 !important;
-    /* Spacing handled cleanly by nav flex gap */
-    margin-right: auto !important;
-    /* Push toggle to far right */
+    margin-left: auto !important;
+    /* Push group to the right */
+    margin-right: 0 !important;
+    /* Remove center spread */
     gap: 1rem !important;
   }
 
@@ -345,4 +348,189 @@ textarea {
 
 html {
   scrollbar-width: none;
+}
+
+/* Article Layout */
+.article-page {
+  padding-bottom: 20vh;
+  min-height: 100vh;
+  padding-top: 20vh; /* Fixed clipped header by increasing top padding */
+  display: block; /* Relying on grid-container for flex layout now */
+}
+
+/* Width is now controlled by gridColumn: 2 / span 8 */
+.article-container {
+  width: 100%;
+}
+
+.article-header {
+  margin-bottom: 4rem;
+}
+
+.article-meta {
+  color: var(--text-tertiary);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.article-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+.article-content {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.article-content p {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.article-content h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-top: 3.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.article-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: rgba(120, 115, 110, 0.1);
+  padding: 0.15em 0.3em;
+  border-radius: 4px;
+}
+
+.article-content pre {
+  background-color: rgba(120, 115, 110, 0.05);
+  padding: 1.5rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(120, 115, 110, 0.2);
+}
+
+.article-content pre code {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  font-size: 0.85rem;
+}
+
+.article-content figure {
+  margin: 3rem 0;
+}
+
+/* Custom scrollbar override */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* WebKit */
+}
+.article-content figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  border: 1px solid rgba(120, 115, 110, 0.1);
+}
+
+.article-content figcaption {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.article-content hr {
+  border: 0;
+  height: 1px;
+  background: var(--text-tertiary);
+  opacity: 0.2;
+  margin: 4rem 0;
+}
+
+.article-footer-note {
+  font-size: 0.9rem !important;
+  color: var(--text-tertiary) !important;
+}
+
+.article-content a {
+  text-decoration: underline;
+  text-decoration-color: var(--text-tertiary);
+  text-underline-offset: 4px;
+  transition: all 0.2s ease;
+}
+
+.article-content a:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--text-primary);
+}
+
+/* Editorial Index */
+.editorial-index {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(120, 115, 110, 0.2);
+}
+
+.editorial-section {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin-bottom: 2rem;
+}
+
+.editorial-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  group: true;
+}
+
+.editorial-entry:hover {
+  opacity: 0.7;
+}
+
+.editorial-content h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.editorial-content p {
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  max-width: 60ch;
+  line-height: 1.5;
+}
+
+.editorial-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.editorial-arrow {
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  font-size: 1.25rem;
 }
