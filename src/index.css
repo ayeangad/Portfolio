@@ -131,8 +131,7 @@ a {
   .grid-container {
     grid-template-columns: 1fr;
     gap: 2rem;
-    padding: 0 1.75rem;
-    /* Increased padding (~28px) for breathing room */
+    padding: 0 2.5rem; /* ~40px horizontal padding */
   }
 
   .grid-container>div,
@@ -155,7 +154,7 @@ a {
 
   /* Navigation adjustment */
   nav {
-    padding: 1.5rem 1.75rem !important;
+    padding: 1.5rem 2rem !important;
     /* Match grid padding */
     gap: 1.75rem !important;
     /* Deliberate optical separation for theme toggle */
@@ -247,6 +246,36 @@ a {
 
   .mobile-break {
     display: block;
+  }
+
+  /* Article Mobile Tweaks */
+  .article-container {
+    max-width: 34ch !important; /* Constrains column to ~30-32 chars per line */
+    margin: 0 auto !important;  /* Centers the column in the viewport */
+  }
+
+  .article-meta {
+    margin-bottom: 2rem !important;
+  }
+  
+  .article-title {
+    margin-bottom: 3rem !important;
+  }
+  
+  .article-header {
+    margin-bottom: 7rem !important; /* Increased gap before first paragraph */
+  }
+
+  .article-content {
+    line-height: 1.85 !important; /* Increased line-height for readability */
+  }
+  
+  .article-content p {
+    margin-bottom: 2.5rem !important;
+  }
+  
+  .article-content h2 {
+    margin-top: 4.5rem !important;
   }
 }
 

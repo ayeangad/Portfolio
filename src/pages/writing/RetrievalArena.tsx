@@ -26,8 +26,8 @@ export const RetrievalArena: React.FC = () => {
       const text = clone.textContent || '';
       const words = text.trim().split(/\s+/).filter(word => word.length > 0).length;
 
-      // Technical reading speed of 190 wpm, rounded up
-      setReadingTime(Math.ceil(words / 190));
+      // Technical reading speed of 235 wpm, rounded up
+      setReadingTime(Math.ceil(words / 235));
     }
   }, []);
 
@@ -43,7 +43,7 @@ export const RetrievalArena: React.FC = () => {
         <article className="article-container" style={{ gridColumn: '2 / span 8' }}>
           <header className="article-header">
             <p className="article-meta text-mono-small">July 2026 • {readingTime > 0 ? `${readingTime} min read` : '...'}</p>
-            <h1 className="article-title text-display">What I Learned Building an Evaluation Framework for RAG (Instead of Just Another RAG App)</h1>
+            <h1 className="article-title text-display">What I Learned Building an Evaluation Framework for RAG</h1>
           </header>
 
           <div className="article-content" ref={contentRef}>

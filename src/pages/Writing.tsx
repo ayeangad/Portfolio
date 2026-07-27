@@ -15,7 +15,7 @@ function getReadingTimeFromRaw(rawString: string) {
   content = content.replace(/<[^>]+>/g, ' ');
   
   const words = content.trim().split(/\s+/).filter(word => word.length > 0).length;
-  return Math.ceil(words / 190);
+  return Math.ceil(words / 235);
 }
 
 const retrievalArenaReadingTime = getReadingTimeFromRaw(retrievalArenaRaw);
