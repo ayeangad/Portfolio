@@ -117,7 +117,15 @@ export const Resume: React.FC = () => {
             style={{ marginBottom: '6rem', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}
           >
             <h1 className="text-display" style={{ fontSize: '2rem' }}>Resume</h1>
-            <a href="#" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>
+            <a 
+              href="/resume/Angad_Sankhla_Resume.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="meta-tiny" 
+              style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} 
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} 
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+            >
               Print Resume
             </a>
           </motion.div>

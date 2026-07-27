@@ -76,6 +76,7 @@ body {
   from {
     --mask-radius: 0%;
   }
+
   to {
     --mask-radius: 150vmax;
   }
@@ -354,8 +355,10 @@ html {
 .article-page {
   padding-bottom: 20vh;
   min-height: 100vh;
-  padding-top: 20vh; /* Fixed clipped header by increasing top padding */
-  display: block; /* Relying on grid-container for flex layout now */
+  padding-top: 20vh;
+  /* Fixed clipped header by increasing top padding */
+  display: block;
+  /* Relying on grid-container for flex layout now */
 }
 
 /* Width is now controlled by gridColumn: 2 / span 8 */
@@ -430,12 +433,17 @@ html {
 
 /* Custom scrollbar override */
 .hide-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
 }
+
 .hide-scrollbar::-webkit-scrollbar {
-  display: none; /* WebKit */
+  display: none;
+  /* WebKit */
 }
+
 .article-content figure img {
   width: 100%;
   height: auto;

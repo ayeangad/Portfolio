@@ -17,15 +17,15 @@ export const ReadingProgress: React.FC = () => {
   useEffect(() => {
     return scrollYProgress.onChange((latest) => {
       setPercentage(Math.round(latest * 100));
-      
+
       // Show indicator
       setIsVisible(true);
-      
+
       // Reset timeout
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
-      
+
       // Hide after 1.5s of inactivity
       timeoutRef.current = setTimeout(() => {
         setIsVisible(false);
@@ -39,7 +39,7 @@ export const ReadingProgress: React.FC = () => {
     timeoutRef.current = setTimeout(() => {
       setIsVisible(false);
     }, 2500);
-    
+
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
@@ -62,9 +62,9 @@ export const ReadingProgress: React.FC = () => {
       animate={{ opacity: isVisible ? 1 : 0 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      <span 
-        className="meta-tiny text-mono-small" 
-        style={{ 
+      <span
+        className="meta-tiny text-mono-small"
+        style={{
           color: 'var(--text-tertiary)',
           fontSize: '10px',
           fontVariantNumeric: 'tabular-nums',
@@ -72,7 +72,7 @@ export const ReadingProgress: React.FC = () => {
       >
         {percentage.toString().padStart(2, '0')}
       </span>
-      <div 
+      <div
         style={{
           width: '2px',
           height: 'clamp(100px, 15vh, 160px)',
@@ -82,7 +82,7 @@ export const ReadingProgress: React.FC = () => {
           position: 'relative'
         }}
       >
-        <motion.div 
+        <motion.div
           style={{
             width: '100%',
             height: '100%',
