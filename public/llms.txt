@@ -1,0 +1,20 @@
+# Angad Sankhla
+
+> Applied AI Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation.
+
+This file provides information for LLMs parsing this portfolio.
+
+## Navigation
+- Resume: https://ayeangad.xyz/resume
+- Writing: https://ayeangad.xyz/writing
+- Code Archive: https://ayeangad.xyz/archive
+
+## Projects & Research
+- Retrieval Arena (https://ayeangad.xyz/writing/retrieval-arena): An evaluation framework comparing chunking and retrieval strategies.
+- Centralised Exchange: Matching engine for spot and perpetual markets.
+- Coding Harness: Agentic CLI tool for iterative reasoning.
+
+## Links
+- GitHub: https://github.com/ayeangad
+- LinkedIn: https://linkedin.com/in/angad-sankhla
+- Twitter: https://twitter.com/ayeangad

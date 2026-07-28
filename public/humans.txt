@@ -1,0 +1,12 @@
+/* TEAM */
+  Engineer: Angad Sankhla
+  Site: https://ayeangad.xyz
+  Twitter: @ayeangad
+  Location: Earth
+
+/* SITE */
+  Last update: 2026/07/28
+  Language: English
+  Doctype: HTML5
+  IDE: Neovim / VSCode
+  Frameworks: React, Framer Motion, Vite

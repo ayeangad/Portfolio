@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import type { Variants } from 'framer-motion';
 import { easeLuxury } from '../utils/animations';
+import { SEO } from '../components/SEO';
 
 import retrievalArenaRaw from './writing/RetrievalArena?raw';
 
@@ -35,6 +36,12 @@ export const Writing: React.FC = () => {
       animate="animate"
       exit="exit"
     >
+      <SEO 
+        title="Writing | Angad Sankhla" 
+        description="Technical articles and research notes on Retrieval Systems, Agentic Systems, and AI Engineering."
+        url="https://ayeangad.xyz/writing"
+      />
+
       <div className="grid-container">
         
         <div style={{ gridColumn: '3 / span 8' }}>

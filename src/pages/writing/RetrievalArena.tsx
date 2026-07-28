@@ -2,6 +2,7 @@ import React, { useRef, useLayoutEffect, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
 import { ReadingProgress } from '../../components/ReadingProgress';
+import { SEO } from '../../components/SEO';
 
 export const RetrievalArena: React.FC = () => {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -38,6 +39,23 @@ export const RetrievalArena: React.FC = () => {
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 1.2, ease: easeLuxury } }}
       exit={{ opacity: 0, y: -20, filter: 'blur(4px)', transition: { duration: 0.8, ease: easeLuxury } }}
     >
+      <SEO 
+        title="What I Learned Building an Evaluation Framework for RAG | Angad Sankhla" 
+        description="An experimental framework for comparing retrieval pipelines under identical conditions. Exploring BM25, vector search, hybrid retrieval, and LLM-as-a-judge."
+        url="https://ayeangad.xyz/writing/retrieval-arena"
+        type="article"
+        keywords={['Retrieval Arena', 'RAG Evaluation', 'Hybrid Retrieval', 'Vector Search', 'Contextual Retrieval', 'Embeddings', 'pgvector', 'BM25', 'LLM Evaluation', 'AI Infrastructure']}
+        article={{
+          publishedTime: '2026-07-28T00:00:00Z',
+          modifiedTime: '2026-07-28T00:00:00Z',
+          author: 'Angad Sankhla'
+        }}
+        breadcrumbs={[
+          { name: 'Home', url: 'https://ayeangad.xyz/' },
+          { name: 'Writing', url: 'https://ayeangad.xyz/writing' },
+          { name: 'Retrieval Arena', url: 'https://ayeangad.xyz/writing/retrieval-arena' }
+        ]}
+      />
       <ReadingProgress />
       <div className="grid-container">
         <article className="article-container" style={{ gridColumn: '2 / span 8' }}>
@@ -65,7 +83,7 @@ export const RetrievalArena: React.FC = () => {
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 1, ease: easeLuxury }}
             >
-              <img src="/writing/architecture.png" alt="Retrieval Arena architecture diagram" />
+              <img src="/writing/architecture.png" alt="Retrieval Arena architecture diagram" loading="lazy" decoding="async" />
               <figcaption>Retrieval Arena architecture diagram</figcaption>
             </motion.figure>
 
@@ -309,7 +327,7 @@ export const RetrievalArena: React.FC = () => {
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 1, ease: easeLuxury }}
             >
-              <img src="/writing/leaderboard.png" alt="Benchmark leaderboard output" />
+              <img src="/writing/leaderboard.png" alt="Benchmark leaderboard output" loading="lazy" decoding="async" />
               <figcaption>
                 The actual <code>bun run src/cli/index.ts compare</code> leaderboard table output, comparing all nine chunker/retriever combinations across correctness, faithfulness, recall, precision, MRR, nDCG, and latency.
               </figcaption>

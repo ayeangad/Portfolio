@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 
 import type { Variants } from 'framer-motion';
 import { easeLuxury } from '../utils/animations';
+import { SEO } from '../components/SEO';
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
@@ -107,6 +108,12 @@ export const Resume: React.FC = () => {
       animate="animate"
       exit="exit"
     >
+      <SEO 
+        title="Resume | Angad Sankhla" 
+        description="Applied AI Engineer and systems developer. View my experience, technical skills, and projects."
+        url="https://ayeangad.xyz/resume"
+      />
+
       <div className="grid-container">
 
         <div style={{ gridColumn: '3 / span 8' }}>

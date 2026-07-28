@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Angad Sankhla - Articles</title>
+    <description>Technical articles and research notes on Retrieval Systems, Agentic Systems, and AI Engineering.</description>
+    <link>https://ayeangad.xyz/writing</link>
+    <atom:link href="https://ayeangad.xyz/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 28 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <language>en-us</language>
+    <item>
+      <title>What I Learned Building an Evaluation Framework for RAG</title>
+      <link>https://ayeangad.xyz/writing/retrieval-arena</link>
+      <guid>https://ayeangad.xyz/writing/retrieval-arena</guid>
+      <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
+      <description>An experimental framework for comparing retrieval pipelines under identical conditions. Exploring BM25, vector search, hybrid retrieval, and LLM-as-a-judge.</description>
+    </item>
+  </channel>
+</rss>

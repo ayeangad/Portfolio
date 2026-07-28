@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { SEO } from '../components/SEO';
 
 const archiveProjects = [
   { name: 'Retrieval Arena', desc: 'Evaluation framework for measuring and comparing RAG retrieval pipelines.', year: '2026', link: 'https://github.com/ayeangad/Retrieval-Arena' },
@@ -89,6 +90,11 @@ export const Archive: React.FC = () => {
       animate="animate"
       exit="exit"
     >
+      <SEO 
+        title="Code Archive | Angad Sankhla" 
+        description="A collection of open-source projects, experiments, and technical explorations by Angad Sankhla."
+        url="https://ayeangad.xyz/archive"
+      />
       <div className="grid-container">
         
         <div style={{ gridColumn: '3 / span 8' }}>
