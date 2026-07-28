@@ -154,26 +154,21 @@ a {
 
   /* Navigation adjustment */
   nav {
-    padding: 1.5rem 2rem !important;
-    /* Match grid padding */
-    gap: 1.75rem !important;
-    /* Deliberate optical separation for theme toggle */
+    padding: 1.5rem 1.5rem !important;
+    justify-content: space-between !important;
   }
 
   .nav-internal-links {
-    gap: 1rem !important;
+    display: none !important; /* Simplified mobile navigation */
   }
 
   .nav-links-cluster {
-    margin-left: auto !important;
-    /* Push group to the right */
-    margin-right: 0 !important;
-    /* Remove center spread */
-    gap: 1rem !important;
+    margin: 0 !important;
+    gap: 0 !important;
   }
 
   .nav-toggle-cluster {
-    margin-left: 0;
+    margin: 0 !important;
   }
 
   .logo-svg {
@@ -249,33 +244,40 @@ a {
   }
 
   /* Article Mobile Tweaks */
+  .article-page {
+    padding-top: 12vh !important; /* Reduced from 20vh to bring metadata closer to navigation */
+  }
+
   .article-container {
-    max-width: 34ch !important; /* Constrains column to ~30-32 chars per line */
+    max-width: 32ch !important; /* Constrains column to ~30-32 chars per line */
     margin: 0 auto !important;  /* Centers the column in the viewport */
   }
 
   .article-meta {
-    margin-bottom: 2rem !important;
+    margin-bottom: 1.25rem !important; /* Bring meta tighter to the title */
   }
   
   .article-title {
-    margin-bottom: 3rem !important;
+    font-size: clamp(1.75rem, 7vw, 2.25rem) !important; /* Reduced by ~15% from desktop, preserves typography */
+    line-height: 1.15 !important;
+    margin-bottom: 0 !important; /* Move spacing responsibility to the header container */
   }
   
   .article-header {
-    margin-bottom: 7rem !important; /* Increased gap before first paragraph */
+    margin-bottom: 4.5rem !important; /* Increased distinct separation between title and first paragraph */
   }
 
   .article-content {
-    line-height: 1.85 !important; /* Increased line-height for readability */
+    line-height: 1.75 !important;
+    font-size: 1.125rem !important; /* Ensure the text is large enough to naturally wrap at ~32ch */
   }
   
   .article-content p {
-    margin-bottom: 2.5rem !important;
+    margin-bottom: 2rem !important;
   }
   
   .article-content h2 {
-    margin-top: 4.5rem !important;
+    margin-top: 3.5rem !important;
   }
 }
 
