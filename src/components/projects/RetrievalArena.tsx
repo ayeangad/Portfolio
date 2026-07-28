@@ -5,7 +5,8 @@ import { easeLuxury } from '../../utils/animations';
 export const RetrievalArena: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
-  
+  const [hoveredNode, setHoveredNode] = useState<number | null>(null);
+
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
     checkMobile();
@@ -20,14 +21,32 @@ export const RetrievalArena: React.FC = () => {
   // A very smooth, non-snappy easing curve
   const easeSmooth = "easeInOut";
 
+  const pipelineStages = [
+    { step: 'Corpus', detail: 'Documents' },
+    { step: 'Ingestion', detail: 'Chunking + Contextualization' },
+    { step: 'Indexing', detail: 'Embeddings + pgvector' },
+    { 
+      step: 'Retrieval', 
+      detail: 'Vector · BM25 · Hybrid · Optional Reranker',
+      mobileDetail: (
+        <>
+          Vector · BM25<br />
+          Hybrid · Optional Reranker
+        </>
+      )
+    },
+    { step: 'Generation', detail: 'Local / API Models' },
+    { step: 'Evaluation', detail: 'LLM Judge + Metrics' }
+  ];
+
   return (
-    <section 
+    <section
       ref={containerRef}
       style={{ position: 'relative', paddingBottom: '25vh' }}
     >
-      
+
       {/* Tiny page number metadata */}
-      <motion.div 
+      <motion.div
         style={{ position: 'absolute', top: 0, right: '5vw' }}
         initial={{ opacity: 0, y: 6 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -38,28 +57,28 @@ export const RetrievalArena: React.FC = () => {
       </motion.div>
 
       <div className="grid-container">
-        
+
         <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 0.8, delay: 0, ease: easeLuxury }}
           >
-            <motion.p 
-              className="meta-tiny" 
+            <motion.p
+              className="meta-tiny"
               style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
             >
               01
             </motion.p>
             <div style={{ marginBottom: '0.5rem' }}>
-              <motion.a 
-                href="https://github.com/ayeangad/Retrieval-Arena" 
-                target="_blank" 
+              <motion.a
+                href="https://github.com/ayeangad/Retrieval-Arena"
+                target="_blank"
                 rel="noopener noreferrer"
-                style={{ 
-                  textDecoration: 'none', 
+                style={{
+                  textDecoration: 'none',
                   color: 'var(--text-primary)',
                   display: 'inline-flex',
                   alignItems: 'baseline',
@@ -70,19 +89,19 @@ export const RetrievalArena: React.FC = () => {
                 initial="rest"
                 animate="rest"
               >
-                <motion.h2 
-                  className="text-display" 
+                <motion.h2
+                  className="text-display"
                   style={{ fontSize: '2rem', margin: 0 }}
-                  variants={{ 
-                    rest: { y: 0, filter: "brightness(1)" }, 
-                    hover: { y: -1, filter: "brightness(1.15)" } 
+                  variants={{
+                    rest: { y: 0, filter: "brightness(1)" },
+                    hover: { y: -1, filter: "brightness(1.15)" }
                   }}
                   transition={{ duration: 0.2, ease: easeLuxury }}
                 >
                   Retrieval Arena
                 </motion.h2>
-                <motion.span 
-                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }} 
+                <motion.span
+                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
                   transition={{ duration: 0.2, ease: easeLuxury }}
                   style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
                 >
@@ -105,8 +124,8 @@ export const RetrievalArena: React.FC = () => {
         </div>
 
         <div style={{ gridColumn: '7 / span 5' }}>
-          <motion.p 
-            className="text-body-dense" 
+          <motion.p
+            className="text-body-dense"
             style={{ color: 'var(--text-secondary)' }}
             initial={{ opacity: 0, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -120,12 +139,12 @@ export const RetrievalArena: React.FC = () => {
       </div>
 
       {/* Abstract Information Architecture (Information Design) */}
-      <div className="grid-container" style={{ marginTop: 'clamp(10vh, 20vh, 25vh)' }} ref={svgRef}>
-        <div style={{ gridColumn: '3 / span 8', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', position: 'relative' }}>
-          
-          <motion.span 
-            className="meta-tiny" 
-            style={{ letterSpacing: '0.1em', marginBottom: '2rem' }}
+      <div className="grid-container" style={{ marginTop: 'clamp(10vh, 20vh, 25vh)' }} ref={svgRef} onClick={() => setHoveredNode(null)}>
+        <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', position: 'relative' }}>
+
+          <motion.span
+            className="meta-tiny"
+            style={{ letterSpacing: '0.1em', marginBottom: '4rem' }}
             initial={{ opacity: 0, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -133,41 +152,79 @@ export const RetrievalArena: React.FC = () => {
           >
             Architecture Topology
           </motion.span>
-          
+
           {!isMobile ? (
             /* Desktop SVG */
             <div style={{ position: 'relative', width: '105%', left: '-2.5%' }}>
-              <svg viewBox="0 0 1000 100" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
+              <svg viewBox="0 0 1200 240" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
                 {/* The main growing line */}
                 <motion.line 
-                  x1="0" y1="50" x2="1000" y2="50" 
+                  x1="0" y1="80" x2="1200" y2="80" 
                   stroke="var(--text-primary)" 
-                  strokeWidth="1"
+                  strokeWidth="2"
                   initial={{ pathLength: 0 }}
                   animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
-                  transition={{ duration: 4, ease: "linear", delay: 0.6 }}
+                  transition={{ duration: 5, ease: "linear", delay: 0.6 }}
                 />
                 
                 {/* Nodes and Labels */}
-                {[0, 333, 666, 1000].map((pos, i) => (
+                {pipelineStages.map((stage, i) => {
+                  const pos = (1200 / (pipelineStages.length - 1)) * i;
+                  
+                  return (
                   <g key={i}>
+                    {/* Invisible Hit Area for generous hover target */}
+                    <rect 
+                      x={pos - 60} y="40" width="120" height="160" 
+                      fill="transparent" 
+                      style={{ cursor: 'pointer' }}
+                      onMouseEnter={() => setHoveredNode(i)}
+                      onMouseLeave={() => setHoveredNode(null)}
+                      onClick={() => setHoveredNode(hoveredNode === i ? null : i)}
+                    />
+                    
                     <motion.circle 
-                      cx={pos} cy="50" r="4" fill="var(--bg-color)" stroke="var(--text-primary)" strokeWidth="1.5"
+                      cx={pos} cy="80" r="6" stroke="var(--text-primary)" strokeWidth="2.5"
                       initial={{ opacity: 0, scale: 0 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
-                      transition={{ duration: 0.5, delay: 0.6 + (i / 3) * 4 }}
+                      transition={{ duration: 0.5, delay: 0.6 + (i / (pipelineStages.length - 1)) * 5 }}
+                      style={{ 
+                        fill: hoveredNode === i ? "var(--text-primary)" : "var(--bg-color)", 
+                        transition: "fill 0.3s ease",
+                        pointerEvents: "none"
+                      }}
                     />
-                    <motion.text
-                      x={pos} y="30" fill="var(--text-primary)" fontSize="14" fontFamily="var(--font-sans)" letterSpacing="0.02em"
-                      textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"}
-                      initial={{ opacity: 0, y: 5 }}
-                      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 5 }}
-                      transition={{ duration: 0.8, ease: easeLuxury, delay: 0.6 + (i / 3) * 4 + 0.2 }}
+                    
+                    <motion.g
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+                      transition={{ duration: 0.8, ease: easeLuxury, delay: 0.6 + (i / (pipelineStages.length - 1)) * 5 + 0.1 }}
                     >
-                      {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'][i]}
+                      <text
+                        x={pos} y="130" fill="var(--text-primary)" fontSize="17.5" fontFamily="var(--font-sans)" letterSpacing="0.02em"
+                        textAnchor="middle"
+                        style={{ 
+                          opacity: hoveredNode !== null && hoveredNode !== i ? 0.3 : 1, 
+                          transition: "opacity 0.3s ease",
+                          pointerEvents: "none"
+                        }}
+                      >
+                        {stage.step}
+                      </text>
+                    </motion.g>
+                    
+                    <motion.text
+                      x={pos} y="165" fill="var(--text-secondary)" fontSize="12.5" fontFamily="var(--font-sans)" letterSpacing="0.01em"
+                      textAnchor="middle"
+                      initial={false}
+                      animate={{ opacity: hoveredNode === i ? 1 : 0, y: hoveredNode === i ? 0 : -4 }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      style={{ pointerEvents: "none" }}
+                    >
+                      {stage.detail}
                     </motion.text>
                   </g>
-                ))}
+                )})}
               </svg>
             </div>
           ) : (
@@ -175,21 +232,37 @@ export const RetrievalArena: React.FC = () => {
             <div style={{ position: 'relative', width: '100%', marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
               
               {/* The Vertical Spine */}
-              <div style={{ position: 'absolute', left: '3px', top: '6px', bottom: '6px', width: '1px' }}>
+              <div 
+                style={{ 
+                  position: 'absolute', 
+                  left: '3px', 
+                  top: '8px', 
+                  bottom: hoveredNode === pipelineStages.length - 1 ? 'calc(8px + 1.5rem)' : '8px', 
+                  width: '1px',
+                  transition: 'bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1)'
+                }}
+              >
                 <motion.div 
                   style={{ width: '100%', height: '100%', backgroundColor: 'var(--text-primary)', transformOrigin: 'top' }}
                   initial={{ scaleY: 0 }}
                   animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
-                  transition={{ duration: 1.85, delay: 0.95, ease: easeSmooth }}
+                  transition={{ duration: 2.2, delay: 0.95, ease: easeSmooth }}
                 />
               </div>
 
-              {['Chunking', 'Embedding', 'Hybrid Search', 'Evaluation'].map((step, i) => {
-                const T = 0.7 + i * 0.7;
+              {pipelineStages.map((stage, i) => {
+                const T = 0.7 + i * 0.4;
                 const nodeTotal = T + 0.30;
                 const labelTotal = T + 0.30;
                 return (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', position: 'relative', zIndex: 2 }}>
+                <div 
+                  key={i} 
+                  style={{ display: 'flex', alignItems: 'flex-start', position: 'relative', zIndex: 2, cursor: 'pointer' }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setHoveredNode(hoveredNode === i ? null : i);
+                  }}
+                >
                   <motion.div 
                     initial={{ opacity: 0, scale: 1 }}
                     animate={isInView ? { 
@@ -201,32 +274,65 @@ export const RetrievalArena: React.FC = () => {
                       times: [0, 0.7 / nodeTotal, T / nodeTotal, (T + 0.15) / nodeTotal, 1],
                       ease: ["easeOut", "linear", easeSmooth, easeSmooth]
                     }}
-                    style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--bg-color)', border: '1.5px solid var(--text-primary)', flexShrink: 0 }} 
+                    style={{ 
+                      width: '8px', height: '8px', borderRadius: '50%', 
+                      border: '1.5px solid var(--text-primary)', flexShrink: 0, marginTop: '0.4rem',
+                      backgroundColor: hoveredNode === i ? "var(--text-primary)" : "var(--bg-color)",
+                      transition: "background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1)"
+                    }} 
                   />
-                  <motion.span 
-                    className="text-body-dense" 
-                    style={{ paddingLeft: '1.5rem', margin: 0 }}
-                    initial={{ opacity: 0, x: -5, y: 12 }}
-                    animate={isInView ? { 
-                      opacity: [0, 0.4, 0.4, 1],
-                      x: 0,
-                      y: [12, 3, 3, 0]
-                    } : { opacity: 0, x: -5, y: 12 }}
-                    transition={{ 
-                      duration: labelTotal, 
-                      times: [0, 0.7 / labelTotal, (T + 0.05) / labelTotal, 1],
-                      ease: ["easeOut", "linear", easeSmooth]
-                    }}
-                  >
-                    {step}
-                  </motion.span>
+                  <div style={{ paddingLeft: '1.5rem', margin: 0, position: 'relative' }}>
+                    <motion.div
+                      initial={{ opacity: 0, x: -5, y: 12 }}
+                      animate={isInView ? { 
+                        opacity: [0, 0.4, 0.4, 1],
+                        x: 0,
+                        y: [12, 3, 3, 0]
+                      } : { opacity: 0, x: -5, y: 12 }}
+                      transition={{ 
+                        duration: labelTotal, 
+                        times: [0, 0.7 / labelTotal, (T + 0.05) / labelTotal, 1],
+                        ease: ["easeOut", "linear", easeSmooth]
+                      }}
+                    >
+                      <p 
+                        className="text-body-dense" 
+                        style={{ 
+                          margin: 0, lineHeight: 1.2,
+                          opacity: hoveredNode !== null && hoveredNode !== i ? 0.3 : 1,
+                          transform: hoveredNode === i ? 'translateY(-2px)' : 'translateY(0px)',
+                          transition: "opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)"
+                        }}
+                      >
+                        {stage.step}
+                      </p>
+                    </motion.div>
+                    
+                    <motion.p 
+                      className="meta-label" 
+                      style={{ margin: 0, marginTop: '0.25rem', lineHeight: 1.6, fontSize: '12.5px', overflow: 'hidden' }}
+                      initial={false}
+                      animate={{ 
+                        opacity: hoveredNode === i ? 1 : 0, 
+                        height: hoveredNode === i ? 'auto' : 0, 
+                        y: hoveredNode === i ? 0 : 4 
+                      }}
+                      transition={{ 
+                        height: { duration: 0.6, ease: easeLuxury },
+                        opacity: { duration: 0.4, ease: easeLuxury, delay: hoveredNode === i ? 0.15 : 0 },
+                        y: { duration: 0.5, ease: easeLuxury, delay: hoveredNode === i ? 0.1 : 0 }
+                      }}
+                    >
+                      {stage.mobileDetail || stage.detail}
+                    </motion.p>
+                  </div>
                 </div>
               )})}
             </div>
           )}
 
-          <motion.div 
-            style={{ marginTop: '6rem', alignSelf: 'flex-start' }}
+          <motion.div
+            style={{ marginTop: '10rem', alignSelf: 'flex-start' }}
             initial={{ opacity: 0, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
