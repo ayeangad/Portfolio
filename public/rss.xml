@@ -5,8 +5,15 @@
     <description>Technical articles and research notes on Retrieval Systems, Agentic Systems, and AI Engineering.</description>
     <link>https://ayeangad.xyz/writing</link>
     <atom:link href="https://ayeangad.xyz/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 28 Jul 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 10 Aug 2026 00:00:00 GMT</lastBuildDate>
     <language>en-us</language>
+    <item>
+      <title>What Actually Deserves to Be in the Context Window</title>
+      <link>https://ayeangad.xyz/writing/context-os</link>
+      <guid>https://ayeangad.xyz/writing/context-os</guid>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
+      <description>I started ContextOS because I wanted to actually understand context engineering and memory instead of just knowing the buzzwords. Here's what I learned building a hybrid retrieval and planning pipeline.</description>
+    </item>
     <item>
       <title>What I Learned Building an Evaluation Framework for RAG</title>
       <link>https://ayeangad.xyz/writing/retrieval-arena</link>
