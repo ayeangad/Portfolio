@@ -161,8 +161,7 @@ a {
   }
 
   .nav-internal-links {
-    gap: 1rem !important;
-    display: none !important;
+    gap: 0.75rem !important;
   }
 
   .nav-links-cluster {
