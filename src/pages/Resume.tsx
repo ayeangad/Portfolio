@@ -63,38 +63,36 @@ const SkillGroup = ({ title, skills }: { title: string, skills: {name: string, d
 
 const skillGroups = [
   {
-    title: "AI Engineering",
+    title: "Applied AI & LLM Systems",
     skills: [
-      { name: "Retrieval-Augmented Generation (RAG)", desc: "Built an evaluation-first retrieval framework comparing chunking and retrieval strategies." },
-      { name: "Agentic Systems", desc: "Developed a CLI coding agent built around iterative reasoning and tool use." },
-      { name: "LLM Evaluation", desc: "Created a modular platform to systematically measure and compare AI pipeline performance." },
-      { name: "Context Engineering", desc: "Designed prompt structures and managed dynamic context windows for autonomous execution loops." }
+      { name: "Context Orchestration", desc: "Built end-to-end context orchestration for LLM conversations, managing retrieval and memory selection." },
+      { name: "Token Budgeting", desc: "Implemented greedy token-budget allocation with explainable selection decisions for LLM execution." },
+      { name: "Agentic Systems", desc: "Developed a CLI coding agent built around iterative reasoning and tool use." }
     ]
   },
   {
     title: "Retrieval Systems",
     skills: [
-      { name: "pgvector", desc: "Vector storage and similarity search powering retrieval experiments." },
-      { name: "Hybrid Search", desc: "Combined semantic retrieval with lexical ranking for improved recall." },
-      { name: "Evaluation Metrics (NDCG, MRR)", desc: "Quantified search performance using robust statistical metrics to optimize relevance." },
-      { name: "LLM-as-a-Judge", desc: "Evaluated retrieval pipelines by using LLMs to score context relevance and correctness." }
+      { name: "Semantic & Hybrid Retrieval", desc: "Implemented semantic and recency memory scoring, combining vector search with lexical ranking." },
+      { name: "pgvector & pgcontext", desc: "Implemented and benchmarked pgvector and pgcontext retrieval backends." },
+      { name: "Embeddings", desc: "Integrated OpenAI text-embedding-3-small and local BAAI/bge-small-en-v1.5 embedding providers." }
+    ]
+  },
+  {
+    title: "Evaluation & Observability",
+    skills: [
+      { name: "Evaluation Harnesses", desc: "Built deterministic evaluation harnesses supporting repeated large-scale retrieval benchmarking." },
+      { name: "Retrieval Metrics", desc: "Evaluated retrieval using Recall, Precision, MRR, NDCG and latency distributions (p50/p95/mean/std)." },
+      { name: "Execution Tracing", desc: "Built observability for retrieval, planning, embedding latency, and token consumption." }
     ]
   },
   {
     title: "Backend & Infrastructure",
     skills: [
-      { name: "TypeScript & Node.js", desc: "Built scalable backend services, CLI tools, and type-safe architectures." },
-      { name: "PostgreSQL & Redis", desc: "Designed reliable persistence layers and high-performance caching for real-time state." },
-      { name: "WebSockets", desc: "Implemented real-time bidirectional communication for live orderbook updates." },
-      { name: "Docker", desc: "Containerized microservices for reproducible deployment and environment isolation." }
-    ]
-  },
-  {
-    title: "Systems Engineering",
-    skills: [
-      { name: "Matching Engine", desc: "Order matching logic for a centralized exchange supporting spot and perpetual markets." },
-      { name: "Distributed Systems", desc: "Designed backend components around scalable, event-driven architecture." },
-      { name: "Event-Driven Architecture", desc: "Decoupled system components using asynchronous messaging for high throughput." }
+      { name: "Python & FastAPI", desc: "Built modular orchestration backends, observability pipelines, and evaluation servers." },
+      { name: "PostgreSQL & SQLAlchemy", desc: "Designed reliable persistence layers and schema migrations using Alembic." },
+      { name: "TypeScript & Node.js", desc: "Developed CLI tooling and rich interactive web interfaces for benchmarking." },
+      { name: "Docker", desc: "Containerized data stores and microservices for reproducible deployment." }
     ]
   }
 ];
@@ -152,28 +150,41 @@ export const Resume: React.FC = () => {
               <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Projects</h2>
               <div style={{ marginBottom: '4rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">ContextOS</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Built an end-to-end context orchestration pipeline for LLM conversations, managing semantic retrieval, token-budget planning, and execution.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Implemented semantic and recency memory scoring alongside greedy token-budget allocation with explainable decisions.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Integrated and benchmarked pgvector and pgcontext retrieval backends using local BGE and OpenAI embedding providers.</li>
+                  <li>Built observability tracing for retrieval, planning, embedding, token consumption, and latency metrics.</li>
+                </ul>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">Retrieval Arena</span>
                   <span className="meta-tiny">2026</span>
                 </div>
-                <p className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem' }}>
-                  An experimental framework for comparing retrieval pipelines under identical conditions.
-                </p>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>An experimental framework for comparing retrieval pipelines under identical conditions.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Evaluated retrieval using Recall, Precision, MRR, NDCG and latency distributions.</li>
+                  <li>Built a deterministic evaluation harness supporting repeated retrieval benchmarking at scale.</li>
+                </ul>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">Centralised Exchange</span>
                   <span className="meta-tiny">2026</span>
                 </div>
-                <p className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem' }}>
-                  Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.
-                </p>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li>Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.</li>
+                </ul>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">Coding Harness</span>
                   <span className="meta-tiny">2026</span>
                 </div>
-                <p className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6 }}>
-                  CLI coding agent built around iterative reasoning, tool use, and execution loops.
-                </p>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, paddingLeft: '1.25rem' }}>
+                  <li>CLI coding agent built around iterative reasoning, tool use, and execution loops.</li>
+                </ul>
               </div>
             </motion.div>
 

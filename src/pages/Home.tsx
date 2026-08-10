@@ -6,6 +6,7 @@ import type { Variants } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { Hero } from '../components/Hero';
 import { Bio } from '../components/Bio';
+import { ContextOS } from '../components/projects/ContextOS';
 import { RetrievalArena } from '../components/projects/RetrievalArena';
 import { CentralisedExchange } from '../components/projects/CentralisedExchange';
 import { Contact } from '../components/Contact';
@@ -68,6 +69,9 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      <ContextOS />
+      <div className="spacer-large" />
+      
       <RetrievalArena />
       <div className="spacer-large" />
       

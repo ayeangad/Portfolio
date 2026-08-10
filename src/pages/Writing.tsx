@@ -7,6 +7,7 @@ import { easeLuxury } from '../utils/animations';
 import { SEO } from '../components/SEO';
 
 import retrievalArenaRaw from './writing/RetrievalArena?raw';
+import contextOsRaw from './writing/ContextOS?raw';
 
 function getReadingTimeFromRaw(rawString: string) {
   let content = rawString.split('<div className="article-content"')[1] || '';
@@ -20,6 +21,7 @@ function getReadingTimeFromRaw(rawString: string) {
 }
 
 const retrievalArenaReadingTime = getReadingTimeFromRaw(retrievalArenaRaw);
+const contextOsReadingTime = getReadingTimeFromRaw(contextOsRaw);
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
@@ -62,6 +64,15 @@ export const Writing: React.FC = () => {
             >
               <div className="editorial-section">Research Notes</div>
               
+              <Link to="/writing/context-os" className="editorial-entry">
+                <div className="editorial-content">
+                  <h3>ContextOS</h3>
+                  <p>Building a hybrid retrieval and planning pipeline to actually understand context engineering.</p>
+                  <span className="editorial-meta">August 2026 • {contextOsReadingTime} min read</span>
+                </div>
+                <div className="editorial-arrow">→</div>
+              </Link>
+
               <Link to="/writing/retrieval-arena" className="editorial-entry">
                 <div className="editorial-content">
                   <h3>Retrieval Arena</h3>

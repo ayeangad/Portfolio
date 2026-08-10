@@ -9,6 +9,7 @@ import { Archive } from './pages/Archive';
 import { Resume } from './pages/Resume';
 import { Writing } from './pages/Writing';
 import { RetrievalArena } from './pages/writing/RetrievalArena';
+import { ContextOS } from './pages/writing/ContextOS';
 import { NotFound } from './pages/NotFound';
 
 import { ThemeProvider } from './components/ThemeContext';
@@ -30,6 +31,7 @@ const AnimatedRoutes = () => {
         <Route path="/archive" element={<Archive />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/writing" element={<Writing />} />
+        <Route path="/writing/context-os" element={<ContextOS />} />
         <Route path="/writing/retrieval-arena" element={<RetrievalArena />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
