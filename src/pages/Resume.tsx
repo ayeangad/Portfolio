@@ -81,6 +81,7 @@ const skillGroups = [
   {
     title: "Evaluation & Observability",
     skills: [
+      { name: "Trajectory Evaluation", desc: "Built an agent trajectory evaluation framework combining deterministic evaluation with an LLM-based judge for measuring task correctness and trajectory quality." },
       { name: "Evaluation Harnesses", desc: "Built deterministic evaluation harnesses supporting repeated large-scale retrieval benchmarking." },
       { name: "Retrieval Metrics", desc: "Evaluated retrieval using Recall, Precision, MRR, NDCG and latency distributions (p50/p95/mean/std)." },
       { name: "Execution Tracing", desc: "Built observability for retrieval, planning, embedding latency, and token consumption." }
@@ -171,11 +172,23 @@ export const Resume: React.FC = () => {
                 </ul>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">Trace Eval</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Built an agent trajectory evaluation framework to measure both task correctness and trajectory quality.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Combined deterministic evaluation with an LLM-based trajectory judge to evaluate an agent on both what it achieved and how it got there.</li>
+                  <li>Evaluated whether agents recovered from incorrect decisions, took unnecessary actions, retried failed operations, or violated safety constraints.</li>
+                </ul>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">Centralised Exchange</span>
                   <span className="meta-tiny">2026</span>
                 </div>
                 <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
-                  <li>Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Built a spot and perpetual futures market.</li>
+                  <li>Load tested to ~2600 orders/sec.</li>
                 </ul>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>

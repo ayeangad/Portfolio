@@ -5,6 +5,7 @@ import { SEO } from '../components/SEO';
 const archiveProjects = [
   { name: 'ContextOS', desc: 'Token-budget-aware context orchestration and retrieval for long-horizon LLM agents.', year: '2026', link: 'https://github.com/ayeangad/ContextOS' },
   { name: 'Retrieval Arena', desc: 'Evaluation framework for measuring and comparing RAG retrieval pipelines.', year: '2026', link: 'https://github.com/ayeangad/Retrieval-Arena' },
+  { name: 'Trace Eval', desc: 'Agent trajectory evaluation framework combining deterministic evaluation with an LLM-based trajectory judge.', year: '2026', link: 'https://github.com/ayeangad/Trace-Eval' },
   { name: 'Centralised Exchange', desc: 'Spot and perpetual futures matching engine exploring exchange architecture.', year: '2026', link: 'https://github.com/ayeangad/Centralised-Exchange' },
   { name: 'Coding Harness', desc: 'CLI coding agent built around iterative reasoning, tool use, and execution loops.', year: '2026', link: 'https://github.com/ayeangad/Coding-Harness' },
   { name: 'Movie Explorer', desc: 'Movie discovery interface with real-time search, debouncing, and trending content.', year: '2026', link: 'https://github.com/ayeangad/Movie-Explorer' },
