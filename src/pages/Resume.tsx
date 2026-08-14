@@ -67,7 +67,8 @@ const skillGroups = [
     skills: [
       { name: "Context Orchestration", desc: "Built end-to-end context orchestration for LLM conversations, managing retrieval and memory selection." },
       { name: "Token Budgeting", desc: "Implemented greedy token-budget allocation with explainable selection decisions for LLM execution." },
-      { name: "Agentic Systems", desc: "Developed a CLI coding agent built around iterative reasoning and tool use." }
+      { name: "Agentic Systems", desc: "Developed a CLI coding agent built around iterative reasoning and tool use." },
+      { name: "Inference Optimization", desc: "Evaluated cache-aware streaming approaches for FastConformer models, measuring encoder computation reduction and runtime speedup." }
     ]
   },
   {
@@ -150,6 +151,16 @@ export const Resume: React.FC = () => {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}>
               <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Projects</h2>
               <div style={{ marginBottom: '4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">CacheSpeech</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>An empirical study of cache-aware streaming inference for FastConformer ASR.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Investigated redundant computation elimination by reusing encoder state across streaming chunks.</li>
+                  <li>Measured runtime speedup and encoded-frame reduction, identifying lookahead Pareto trade-offs.</li>
+                </ul>
+
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">ContextOS</span>
                   <span className="meta-tiny">2026</span>
