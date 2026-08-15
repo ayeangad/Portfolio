@@ -15,10 +15,10 @@ const SkillRow = ({ skill, desc }: { skill: string, desc: string }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div 
+    <div
       onClick={() => setIsOpen(!isOpen)}
-      style={{ 
-        borderBottom: '1px solid var(--text-tertiary)', 
+      style={{
+        borderBottom: '1px solid var(--text-tertiary)',
         padding: '1.25rem 0',
         cursor: 'pointer',
         display: 'flex',
@@ -27,15 +27,15 @@ const SkillRow = ({ skill, desc }: { skill: string, desc: string }) => {
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span className="text-body-dense">{skill}</span>
-        <motion.span 
-          animate={{ rotate: isOpen ? 45 : 0 }} 
+        <motion.span
+          animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.4, ease: easeLuxury }}
           style={{ color: 'var(--text-tertiary)', fontSize: '1.25rem', fontWeight: 300, lineHeight: 1 }}
         >
           +
         </motion.span>
       </div>
-      
+
       <motion.div
         initial={{ height: 0, opacity: 0 }}
         animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
@@ -50,7 +50,7 @@ const SkillRow = ({ skill, desc }: { skill: string, desc: string }) => {
   );
 };
 
-const SkillGroup = ({ title, skills }: { title: string, skills: {name: string, desc: string}[] }) => (
+const SkillGroup = ({ title, skills }: { title: string, skills: { name: string, desc: string }[] }) => (
   <div style={{ marginBottom: '3rem' }}>
     <h3 className="meta-tiny" style={{ marginBottom: '1rem', color: 'var(--text-secondary)' }}>{title}</h3>
     <div style={{ borderTop: '1px solid var(--text-tertiary)' }}>
@@ -101,15 +101,15 @@ const skillGroups = [
 
 export const Resume: React.FC = () => {
   return (
-    <motion.main 
+    <motion.main
       style={{ paddingBottom: '20vh', minHeight: '100vh', paddingTop: '15vh' }}
       variants={pageVariants}
       initial="initial"
       animate="animate"
       exit="exit"
     >
-      <SEO 
-        title="Resume | Angad Sankhla" 
+      <SEO
+        title="Resume | Angad Sankhla"
         description="Applied AI Engineer and systems developer. View my experience, technical skills, and projects."
         url="https://ayeangad.xyz/resume"
       />
@@ -124,13 +124,13 @@ export const Resume: React.FC = () => {
             style={{ marginBottom: '6rem', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}
           >
             <h1 className="text-display" style={{ fontSize: '2rem' }}>Resume</h1>
-            <a 
-              href="/resume/Angad_Sankhla_Resume.pdf" 
-              target="_blank" 
+            <a
+              href="/resume/Angad_Sankhla_Resume.pdf"
+              target="_blank"
               rel="noopener noreferrer"
-              className="meta-tiny" 
-              style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} 
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} 
+              className="meta-tiny"
+              style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
             >
               Print Resume
