@@ -7,6 +7,7 @@ import { SEO } from '../components/SEO';
 import { Hero } from '../components/Hero';
 import { Bio } from '../components/Bio';
 import { ContextOS } from '../components/projects/ContextOS';
+import { CacheSpeech } from '../components/projects/CacheSpeech';
 import { RetrievalArena } from '../components/projects/RetrievalArena';
 import { CentralisedExchange } from '../components/projects/CentralisedExchange';
 import { Contact } from '../components/Contact';
@@ -70,6 +71,9 @@ export const Home: React.FC = () => {
       </section>
 
       <ContextOS />
+      <div className="spacer-large" />
+      
+      <CacheSpeech />
       <div className="spacer-large" />
       
       <RetrievalArena />

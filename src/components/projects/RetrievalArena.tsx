@@ -53,7 +53,7 @@ export const RetrievalArena: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: easeLuxury }}
       >
-        <span className="meta-tiny">002</span>
+        <span className="meta-tiny">003</span>
       </motion.div>
 
       <div className="grid-container">
@@ -70,7 +70,7 @@ export const RetrievalArena: React.FC = () => {
               className="meta-tiny"
               style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
             >
-              002
+              003
             </motion.p>
             <div style={{ marginBottom: '0.5rem' }}>
               <motion.a
@@ -338,7 +338,7 @@ export const RetrievalArena: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}
           >
-            <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>FIG. 2</p>
+            <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>FIG. 3</p>
             <p className="meta-label">Evaluation Pipeline / 2026</p>
           </motion.div>
 
