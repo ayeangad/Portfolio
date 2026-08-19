@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
 
 interface Candidate {
@@ -109,6 +109,13 @@ export const ContextOS: React.FC = () => {
   }, []);
 
   const svgRef = useRef<HTMLDivElement>(null);
+  const isSvgInView = useInView(svgRef, { once: true });
+
+  useEffect(() => {
+    // We only set this once to match the side-card so it remains static
+    const defaultSelected = [...CANDIDATES].sort((a, b) => b.combinedScore - a.combinedScore)[1];
+    setHoveredCandidate(defaultSelected);
+  }, []);
 
 
   // Calculate allocation under current budget limit
@@ -243,7 +250,7 @@ export const ContextOS: React.FC = () => {
             }}
           >
             {/* The Hero: Context Window Stack */}
-            <div style={{ position: 'relative', width: '100%', maxWidth: isMobile ? 'calc(100vw - 32px)' : '380px' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: isMobile ? '325px' : '380px', margin: '0 auto' }}>
               
               {/* Header */}
               <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
@@ -296,7 +303,8 @@ export const ContextOS: React.FC = () => {
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   {allocatedItems.map(({ candidate }, index) => {
-                    const heightPx = (candidate.tokens / budgetLimit) * 600;
+                    const heightMultiplier = isMobile ? 510 : 600;
+                    const heightPx = (candidate.tokens / budgetLimit) * heightMultiplier;
                     const isHovered = hoveredCandidate?.id === candidate.id;
                     const blockDelay = 0.7 + (index * 0.18);
                     
@@ -307,15 +315,13 @@ export const ContextOS: React.FC = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 'some' }}
                         transition={{ duration: 0.6, delay: blockDelay, ease: easeLuxury }}
-                        onHoverStart={() => setHoveredCandidate(candidate)}
-                        onHoverEnd={() => setHoveredCandidate(null)}
                         style={{
                           height: `${heightPx}px`,
                           border: '1px solid var(--text-tertiary)',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          padding: '0 1.25rem',
+                          padding: isMobile ? '0 1rem' : '0 1.25rem',
                           cursor: 'default',
                           position: 'relative',
                           overflow: 'hidden',
@@ -324,17 +330,6 @@ export const ContextOS: React.FC = () => {
                           transition: 'background-color 0.2s, border-color 0.2s'
                         }}
                       >
-                        {/* Subtle background fill based on score */}
-                        <div style={{
-                          position: 'absolute',
-                          left: 0,
-                          top: 0,
-                          bottom: 0,
-                          width: `${candidate.combinedScore * 100}%`,
-                          backgroundColor: 'rgba(255,255,255,0.02)',
-                          zIndex: 0
-                        }} />
-
                         <span className="text-body-dense" style={{ fontSize: '0.85rem', zIndex: 1, letterSpacing: '0.02em', color: isHovered ? 'var(--text-primary)' : 'inherit' }}>
                           {candidate.label.toUpperCase()}
                         </span>
@@ -352,7 +347,7 @@ export const ContextOS: React.FC = () => {
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.6, delay: 2.3, ease: "easeOut" }}
                     style={{
-                      height: `${((budgetLimit - currentUsage) / budgetLimit) * 600}px`,
+                      height: `${((budgetLimit - currentUsage) / budgetLimit) * (isMobile ? 510 : 600)}px`,
                       minHeight: '40px',
                       border: '1px dashed var(--text-tertiary)',
                       display: 'flex',
@@ -389,13 +384,11 @@ export const ContextOS: React.FC = () => {
                     whileInView={isMobile ? { opacity: 1, y: 0 } : { opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.6, delay: 1.6, ease: easeLuxury }}
-                    onHoverStart={() => setHoveredCandidate(allocatedItems[1].candidate)}
-                    onHoverEnd={() => setHoveredCandidate(null)}
                     style={isMobile ? {
                       position: 'relative',
                       width: '100%',
                       border: '1px solid var(--text-primary)',
-                      padding: '1.25rem',
+                      padding: '1rem',
                       backgroundColor: 'var(--bg-color)',
                       marginBottom: '1rem'
                     } : {
@@ -466,13 +459,11 @@ export const ContextOS: React.FC = () => {
                     whileInView={isMobile ? { opacity: 0.5, y: 0 } : { opacity: 0.4, x: 0 }}
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.6, delay: 1.9, ease: easeLuxury }}
-                    onHoverStart={() => setHoveredCandidate(evictedItems[0])}
-                    onHoverEnd={() => setHoveredCandidate(null)}
                     style={isMobile ? {
                       position: 'relative',
                       width: '100%',
                       border: '1px solid var(--text-tertiary)',
-                      padding: '1.25rem',
+                      padding: '1rem',
                       backgroundColor: 'var(--bg-color)'
                     } : {
                       position: 'absolute',

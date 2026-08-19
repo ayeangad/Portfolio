@@ -349,31 +349,54 @@ const DesktopVisualization = ({ isInView }: { isInView: boolean }) => {
 };
 
 const MobileVisualization = ({ isInView }: { isInView: boolean }) => {
-  // Mobile sequence variants
-  const chunkSequence: Variants = {
-    hidden: { y: 45, opacity: 0 },
-    visible: { 
-      y: [45, 75, 110], 
-      opacity: [0, 1, 0],
-      transition: { duration: 3.5, repeat: Infinity, ease: "linear" }
+  // Mobile single authoritative sequence - 4 second deterministic cycle
+
+  const masterSequence: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      x: [191, 191, 191, 191.5, 191.5, 191.5, 191.5, 191.5, 206.5, 211.5, 206.5, 191.5, 191.5],
+      y: [55, 65, 120, 186.5, 266.5, 266.5, 266.5, 266.5, 246.5, 226.5, 206.5, 186.5, 186.5],
+      width: [8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
+      height: [14, 14, 14, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
+      rx: [2, 2, 2, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5],
+      fill: [
+        "var(--text-primary)", 
+        "var(--text-primary)", 
+        "var(--text-primary)", 
+        "var(--text-secondary)", 
+        "var(--text-secondary)", 
+        "var(--text-secondary)", 
+        "var(--text-secondary)",
+        "var(--text-secondary)",
+        "var(--text-secondary)",
+        "var(--text-secondary)",
+        "var(--text-secondary)",
+        "var(--text-secondary)",
+        "var(--text-secondary)"
+      ],
+      opacity: [0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0],
+      transition: { 
+        duration: 4, 
+        repeat: Infinity, 
+        times: [0, 0.05, 0.2, 0.25, 0.5, 0.501, 0.624, 0.625, 0.72, 0.81, 0.9, 0.99, 1], 
+        ease: "linear" 
+      }
     }
   };
 
-  const stateReuseSequence: Variants = {
-    hidden: { pathLength: 0, opacity: 0 },
+  const newLabelSequence: Variants = {
+    hidden: { opacity: 0 },
     visible: {
-      pathLength: [0, 1, 1],
-      opacity: [0, 0.4, 0],
-      transition: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1 }
+      opacity: [0, 0, 1, 1, 0, 0],
+      transition: { duration: 4, repeat: Infinity, times: [0, 0.24, 0.25, 0.5, 0.51, 1], ease: "linear" }
     }
   };
 
-  const newStateSequence: Variants = {
-    hidden: { y: 200, opacity: 0 },
+  const reusedLabelSequence: Variants = {
+    hidden: { opacity: 0 },
     visible: {
-      y: [200, 290, 290],
-      opacity: [0, 1, 0],
-      transition: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }
+      opacity: [0, 0, 1, 1, 0, 0],
+      transition: { duration: 4, repeat: Infinity, times: [0, 0.624, 0.625, 0.99, 1, 1], ease: "linear" }
     }
   };
 
@@ -382,72 +405,45 @@ const MobileVisualization = ({ isInView }: { isInView: boolean }) => {
     pulse: { 
       scale: [1, 1.02, 1],
       borderColor: ["var(--text-tertiary)", "var(--text-primary)", "var(--text-tertiary)"],
-      transition: { duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }
+      transition: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.8 }
     }
   };
 
   return (
-    <div style={{ position: 'relative', width: '100%', maxWidth: '400px', margin: '0 auto' }}>
-      <svg viewBox="0 0 400 440" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
+    <div style={{ position: 'relative', width: '100%', maxWidth: '390px', margin: '0 auto' }}>
+      <svg viewBox="0 0 390 420" style={{ overflow: 'visible', width: '100%', height: 'auto' }}>
         
         {/* Stream line */}
         <motion.path 
-          d="M 200 45 L 200 110" 
-          stroke="var(--text-tertiary)" strokeWidth="1" strokeDasharray="4 4"
+          d="M 195 55 L 195 120" 
+          stroke="var(--text-tertiary)" strokeWidth="1" strokeDasharray="2 4"
           initial={{ pathLength: 0, opacity: 0 }}
-          animate={isInView ? { pathLength: 1, opacity: 0.4 } : { pathLength: 0, opacity: 0 }}
-          transition={{ duration: 2, ease: "easeInOut" }} 
+          animate={isInView ? { pathLength: 1, opacity: 0.3 } : { pathLength: 0, opacity: 0 }}
+          transition={{ duration: 1.5, ease: "easeInOut" }} 
         />
 
-        {/* State connections (Broken for labels) */}
+        {/* State downward connection */}
         <motion.path 
-          d="M 200 200 L 200 220 L 130 220 L 130 230 M 130 250 L 130 290" 
-          stroke="var(--text-tertiary)" strokeWidth="1" strokeDasharray="4 4"
+          d="M 195 190 L 195 270" 
+          stroke="var(--text-tertiary)" strokeWidth="1" strokeDasharray="2 4"
           initial={{ pathLength: 0, opacity: 0 }}
-          animate={isInView ? { pathLength: 1, opacity: 0.4 } : { pathLength: 0, opacity: 0 }}
+          animate={isInView ? { pathLength: 1, opacity: 0.3 } : { pathLength: 0, opacity: 0 }}
           transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }} 
         />
 
+        {/* State reuse connection (subtle curve) */}
         <motion.path 
-          d="M 200 200 L 200 220 L 270 220 L 270 230 M 270 250 L 270 290" 
-          stroke="var(--text-tertiary)" strokeWidth="1" strokeDasharray="4 4"
+          d="M 195 270 Q 235 230 195 190" 
+          fill="none" stroke="var(--text-tertiary)" strokeWidth="1" strokeDasharray="2 4"
           initial={{ pathLength: 0, opacity: 0 }}
-          animate={isInView ? { pathLength: 1, opacity: 0.4 } : { pathLength: 0, opacity: 0 }}
+          animate={isInView ? { pathLength: 1, opacity: 0.3 } : { pathLength: 0, opacity: 0 }}
           transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }} 
         />
 
-        {/* Subtle reuse loop */}
-        <motion.path 
-          d="M 100 330 C 40 330, 40 155, 80 155" 
-          fill="none" stroke="var(--text-secondary)" strokeWidth="1" strokeDasharray="4 4"
-          variants={stateReuseSequence}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        />
-        {/* Subtle arrowhead for the reuse loop */}
-        <motion.path
-          d="M 75 150 L 80 155 L 75 160"
-          fill="none" stroke="var(--text-secondary)" strokeWidth="1"
-          variants={stateReuseSequence}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        />
-
-        {/* Animated Audio Chunk */}
+        {/* Master Animated Loop Object */}
         {isInView && (
           <motion.rect 
-            x="195" width="10" height="20" rx="2" fill="var(--text-primary)"
-            variants={chunkSequence}
-            initial="hidden"
-            animate="visible"
-          />
-        )}
-
-        {/* New State Generation */}
-        {isInView && (
-          <motion.circle 
-            cx="270" r="4" fill="var(--text-secondary)"
-            variants={newStateSequence}
+            variants={masterSequence}
             initial="hidden"
             animate="visible"
           />
@@ -455,53 +451,54 @@ const MobileVisualization = ({ isInView }: { isInView: boolean }) => {
 
         {/* Encoder Box */}
         <motion.rect 
-          x="80" y="110" width="240" height="90" fill="var(--bg-color)" 
+          x="105" y="120" width="180" height="70" fill="var(--bg-color)" 
           stroke="var(--text-tertiary)"
           strokeWidth="1.5"
           variants={encoderPulse}
           initial="rest"
           animate={isInView ? "pulse" : "rest"}
-          style={{ transformOrigin: '200px 155px' }}
+          style={{ transformOrigin: '195px 155px' }}
         />
 
         {/* Cache Box */}
         <motion.rect 
-          x="80" y="290" width="240" height="80" fill="transparent" stroke="var(--text-secondary)" strokeWidth="1" strokeDasharray="2 4"
+          x="115" y="270" width="160" height="60" fill="transparent" 
+          stroke="var(--text-secondary)" strokeWidth="1" strokeDasharray="2 4"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 1, delay: 1.5 }}
+          transition={{ duration: 1, delay: 0.5 }}
         />
 
-        {/* Label Layer */}
-        <motion.text x="200" y="30" fill="var(--text-secondary)" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 0.5 }}>
+        {/* Static Labels */}
+        <motion.text x="195" y="35" fill="var(--text-secondary)" fontSize="11" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
+          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 0.2 }}>
           AUDIO CHUNKS
         </motion.text>
 
-        <motion.text x="200" y="149" fill="var(--text-primary)" fontSize="16" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 1 }}>
-          ENCODER
-        </motion.text>
-        
-        <motion.text x="200" y="173" fill="var(--text-secondary)" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 1.1 }}>
+        <motion.text x="195" y="160" fill="var(--text-primary)" fontSize="14" fontFamily="var(--font-mono)" letterSpacing="0.06em" textAnchor="middle"
+          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 0.5 }}>
           FASTCONFORMER
         </motion.text>
-
-        <motion.text x="130" y="244" fill="var(--text-secondary)" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 1.5 }}>
-          REUSED STATE
-        </motion.text>
         
-        <motion.text x="270" y="244" fill="var(--text-secondary)" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 1.5 }}>
-          NEW STATE
-        </motion.text>
-
-        <motion.text x="200" y="335" fill="var(--text-secondary)" fontSize="14" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
-          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 1.6 }}>
+        <motion.text x="195" y="305" fill="var(--text-secondary)" fontSize="12" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="middle"
+          initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 1, delay: 0.8 }}>
           PERSISTENT CACHE
         </motion.text>
+
+        {/* Animated State Labels */}
+        {isInView && (
+          <>
+            <motion.text x="150" y="234" fill="var(--text-secondary)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="end"
+              variants={newLabelSequence} initial="hidden" animate="visible">
+              NEW STATE
+            </motion.text>
+            
+            <motion.text x="240" y="234" fill="var(--text-secondary)" fontSize="10" fontFamily="var(--font-mono)" letterSpacing="0.04em" textAnchor="start"
+              variants={reusedLabelSequence} initial="hidden" animate="visible">
+              REUSED STATE
+            </motion.text>
+          </>
+        )}
 
       </svg>
     </div>
