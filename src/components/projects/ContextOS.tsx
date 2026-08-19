@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
 
 interface Candidate {
@@ -108,8 +108,7 @@ export const ContextOS: React.FC = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const svgRef = useRef<HTMLDivElement>(null);
-  const isSvgInView = useInView(svgRef, { once: true });
+
 
   useEffect(() => {
     // We only set this once to match the side-card so it remains static
@@ -233,7 +232,6 @@ export const ContextOS: React.FC = () => {
       <div
         className="grid-container"
         style={{ marginTop: isMobile ? '3rem' : 'clamp(8vh, 15vh, 20vh)' }}
-        ref={svgRef}
       >
         <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', width: '100%' }}>
           <motion.div
