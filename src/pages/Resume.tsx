@@ -110,7 +110,7 @@ export const Resume: React.FC = () => {
     >
       <SEO
         title="Resume | Angad Sankhla"
-        description="Applied AI Engineer and systems developer. View my experience, technical skills, and projects."
+        description="Engineer and systems developer. View my experience, technical skills, and projects."
         url="https://ayeangad.xyz/resume"
       />
 
@@ -149,6 +149,34 @@ export const Resume: React.FC = () => {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}>
+              <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Experience</h2>
+              <div style={{ marginBottom: '4rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    <span className="text-body-dense" style={{ fontWeight: 500 }}>
+                      GenAI Software Engineer Intern
+                    </span>
+                    <a 
+                      href="https://urumi.ai/" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      style={{ fontSize: '0.95rem', fontWeight: 400, color: 'var(--text-primary)', transition: 'color 0.3s' }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                    >
+                      Urumi AI
+                    </a>
+                  </div>
+                  <span className="meta-tiny" style={{ marginTop: '0.25rem' }}>Sep 2026 - Present</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Contributing to the core development of the Otta.sh open-source repository.</li>
+                  <li>Designing and building AI systems and intelligent features.</li>
+                </ul>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: easeLuxury }}>
               <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Projects</h2>
               <div style={{ marginBottom: '4rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
@@ -212,7 +240,7 @@ export const Resume: React.FC = () => {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: easeLuxury }}>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: easeLuxury }}>
               <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Technical Skills</h2>
               <div style={{ marginBottom: '4rem' }}>
                 {skillGroups.map((group, i) => (
@@ -221,7 +249,7 @@ export const Resume: React.FC = () => {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: easeLuxury }}>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: easeLuxury }}>
               <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Open Source & Achievements</h2>
               <div style={{ marginBottom: '4rem' }}>
                 <p className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6 }}>

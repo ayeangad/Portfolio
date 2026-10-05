@@ -49,8 +49,8 @@ export const SEO: React.FC<SEOProps> = ({
     "alternateName": "Ayeangad",
     "url": "https://ayeangad.xyz/",
     "image": "https://ayeangad.xyz/og-image.png",
-    "jobTitle": "Applied AI Engineer",
-    "description": "Applied AI Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation.",
+    "jobTitle": "Engineer",
+    "description": "Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation.",
     "sameAs": [
       "https://github.com/ayeangad",
       "https://linkedin.com/in/angad-sankhla",

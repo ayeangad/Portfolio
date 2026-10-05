@@ -28,10 +28,10 @@ export const Home: React.FC = () => {
       exit="exit"
     >
       <SEO 
-        title="Angad Sankhla — Applied AI Engineer" 
-        description="Applied AI Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation. Explore my portfolio, projects, writing, and resume."
+        title="Angad Sankhla — Engineer" 
+        description="Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation. Explore my portfolio, projects, writing, and resume."
         url="https://ayeangad.xyz/" 
-        keywords={['Angad Sankhla', 'Applied AI Engineer', 'Retrieval Systems', 'LLM Evaluation', 'AI Infrastructure']}
+        keywords={['Angad Sankhla', 'Engineer', 'Retrieval Systems', 'LLM Evaluation', 'AI Infrastructure']}
         includePersonSchema={true}
       />
 
