@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Angad Sankhla — Resume</title>
+<!--
+  Source for public/resume/Angad_Sankhla_Resume.pdf. Edit this file, then run `npm run resume`.
+-->
+<style>
+  @page { size: Letter; margin: 0.38in 0.48in 0.34in; }
+  :root { --blue: #2E5AAC; --ink: #111; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Liberation Serif", "Times New Roman", Times, serif;
+    font-size: 9.25pt;
+    line-height: 1.19;
+    color: var(--ink);
+  }
+  a { color: var(--blue); }
+  header { text-align: center; margin-bottom: 4pt; }
+  h1 { font-size: 17pt; letter-spacing: 0.02em; margin: 0; font-weight: 700; }
+  .role { color: var(--blue); font-size: 10.5pt; margin-top: 1pt; }
+  .contact { margin-top: 2pt; font-size: 9pt; }
+  .contact a { text-decoration: underline; }
+  h2 {
+    color: var(--blue);
+    font-size: 10.5pt;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    margin: 5.5pt 0 2.5pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.8pt solid var(--blue);
+  }
+  .item { margin-bottom: 3pt; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .title { font-weight: 700; }
+  .date { font-style: italic; white-space: nowrap; }
+  .tech { font-style: italic; color: var(--blue); font-size: 9pt; }
+  ul { margin: 1pt 0 0; padding-left: 15pt; }
+  li { margin: 0.3pt 0; padding-left: 2pt; }
+  li::marker { font-size: 8pt; }
+  .skills p { margin: 0.5pt 0; }
+  .skills b { font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ANGAD SANKHLA</h1>
+  <div class="role">Software Engineer</div>
+  <div class="contact">
+    <a href="mailto:contact.angadsankhla@gmail.com">contact.angadsankhla@gmail.com</a> |
+    <a href="https://ayeangad.xyz">ayeangad.xyz</a> |
+    <a href="https://github.com/ayeangad">github.com/ayeangad</a> |
+    <a href="https://linkedin.com/in/angad-sankhla">linkedin.com/in/angad-sankhla</a>
+  </div>
+</header>
+
+<h2>EXPERIENCE</h2>
+<div class="item">
+  <div class="head"><span class="title">Urumi AI, GenAI Software Engineer Intern</span><span class="date">Sep 2026 – Present</span></div>
+  <div class="tech">TypeScript, Hono, PostgreSQL, Cloudflare Workers</div>
+  <ul>
+    <li>Second-largest contributor to <a href="https://github.com/UrumiAI/otta.sh">Otta</a>, an open-source commerce layer for EmDash (Cloudflare's CMS), with 179 merged PRs: checkout, Stripe payments and refunds, cash on delivery, and one-click deploy.</li>
+    <li>Cut one order expiry from 22 to 13 storage calls and added a hard per-tick query ceiling to the cron sweep (30 on Workers Free; a tick had hit 334), so in a 50-order backlog simulation no job waited more than 6 ticks, down from 180.</li>
+    <li>Built error, latency, and drop detectors for Otta; the drop detector flags requests and purchases that deviate from the average.</li>
+  </ul>
+</div>
+
+<h2>PROJECTS</h2>
+<div class="item">
+  <div class="head"><span class="title">Tacit Routes: A Small Model vs. Claude Opus 5.5 on Delivery Routes</span><span class="date">2026</span></div>
+  <div class="tech">Python, PyTorch, OR-Tools</div>
+  <ul>
+    <li>Trained a 147k-weight pointer network on 5,762 Amazon Last Mile routes to predict the stop order drivers actually choose, using beam search over zones and exact Held–Karp within them.</li>
+    <li>In a pre-registered, hash-locked test scored once, beat Opus 5.5 used as the model on 500 unseen routes (−0.0023, 95% CI −0.0042 to −0.0005) at about 8,000× lower cost; reported the loss to Opus-written programs and traced the gap to zone ordering.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span class="title">basediff: Auditing What a New Base Model Breaks in a Fine-Tuned Specialist</span><span class="date">2026</span></div>
+  <div class="tech">Python, PyTorch, Qwen2.5, Qwen3</div>
+  <ul>
+    <li>Rebuilt a payment-ticket specialist six ways on a new base (Qwen2.5-0.5B to Qwen3-0.6B) and showed accuracy hides breaks: the full relabel gained 11 points but broke 13% of previously correct tickets, six times the 2% seed noise.</li>
+    <li>Built a CLI that diffs two prediction files against gold labels on CPU, reports fixed, broken and repeated mistakes per slice against seed noise, and returns SHIP, REVIEW or BLOCK using limits pre-registered before any result.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span class="title">Trace-to-Specialist: Routing and Specializing Small Models from Usage Traces</span><span class="date">2026</span></div>
+  <div class="tech">Python, PyTorch, TRL, LoRA, SFT, GRPO</div>
+  <ul>
+    <li>Mined usage traces into tasks, routed each to the cheapest model clearing 90%, and trained 0.8B–3B models with SFT and GRPO to extract financial metrics from SEC filings of unseen companies (3B: 50% to 96% success; 1.5B: 0% to 88%).</li>
+    <li>Found a capacity floor between 0.8B and 3B parameters, showed SFT teaches format rather than grounding (a 40-demo run scored 0.0, its twin 5.45), and recorded GRPO going 0 for 4 across the regimes tested.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span class="title">Check and Retry: Self-Checking Agents for ComfyUI Image Workflows</span><span class="date">2026</span></div>
+  <div class="tech">Python, ComfyUI, DeepSeek V4.1 Flash</div>
+  <ul>
+    <li>Measured self-checking on real ComfyUI over 111 runs per approach: briefs met rose from 9% with validation only to 27% when checking the output, and to 88% when the check said how to fix the problem.</li>
+    <li>Built a static brief-contract checker on the workflow graph that matched output checking at half the image renders and caught 94% of violations with zero false alarms; showed writing the logo size into the brief alone reached 89%.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span class="title">CacheSpeech — Cache-Aware Streaming Inference for FastConformer ASR</span><span class="date">2026</span></div>
+  <div class="tech">Python, NVIDIA NeMo, CUDA, PyTorch</div>
+  <ul>
+    <li>Benchmarked cache-aware vs. repeated-prefix streaming inference for NVIDIA NeMo's FastConformer ASR across 4 lookahead configurations with a CUDA-aware timing harness, isolating redundant-computation savings from wall-clock speedup.</li>
+    <li>Measured a 75–98% cut in encoder computation but only a 1.07–1.25× real speedup, surfacing decoder, memory, and framework overhead as the dominant bottleneck.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><span class="title">Centralised Exchange — Spot &amp; Perpetual Futures Market</span><span class="date">May 2026 – Jun 2026</span></div>
+  <div class="tech">TypeScript, Bun, Redis, PostgreSQL, Prisma, WebSocket</div>
+  <ul>
+    <li>Built a centralised exchange for spot and perpetual futures with a decoupled in-memory matching engine over Redis Streams, isolated margin accounting, real-time PnL, and an L2 orderbook streamed over WebSocket.</li>
+    <li>Stress-tested the matching engine to 20,000 concurrent orders with zero failures and sub-15ms latency.</li>
+  </ul>
+</div>
+
+<h2>TECHNICAL SKILLS</h2>
+<div class="skills">
+  <p><b>Model Training:</b> LoRA Fine-Tuning (own trainer, TRL), SFT, RL (PPO, REINFORCE, GRPO), Distillation, Low-VRAM Training (4 GB GPU), PyTorch</p>
+  <p><b>Evaluation:</b> Pre-Registered Tests, Per-Example Comparison, Seed-Twin Noise Floors, Bootstrap CIs, McNemar, LLM-as-a-Judge, Negative-Result Reporting</p>
+  <p><b>Agents &amp; Retrieval:</b> Tool-Using Agents, Gym RL Environments, Model Routing, RAG, Hybrid Search (BM25 + RRF), pgvector, Cross-Encoder Reranking</p>
+  <p><b>Systems &amp; Optimization:</b> Streaming ASR Inference (NeMo), CUDA-Aware Benchmarking, Beam Search, Held–Karp, OR-Tools, Matching Engines</p>
+  <p><b>Backend &amp; Infrastructure:</b> TypeScript, Python, Node.js, Bun, Hono, PostgreSQL, Redis, Docker, Cloudflare Workers, WebSockets, Git</p>
+</div>
+
+<h2>EDUCATION</h2>
+<div class="item">
+  <div class="head"><span class="title">Symbiosis College of Arts &amp; Commerce — Business Analytics</span><span class="date">Jul 2024 – Mar 2027</span></div>
+</div>
+</body>
+</html>

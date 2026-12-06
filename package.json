@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "resume": "google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/resume/Angad_Sankhla_Resume.pdf file://$PWD/resume/resume.html"
   },
   "dependencies": {
     "clsx": "^2.1.1",
