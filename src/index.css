@@ -578,3 +578,82 @@ html {
   color: var(--text-tertiary);
   font-size: 1.25rem;
 }
+/* ------------------------------------------------------------------
+   Holidays. <html data-occasion="christmas"> is set from the date in App.
+   A refined Christmas palette: holly, pine and candle, used sparingly.
+   ------------------------------------------------------------------ */
+:root {
+  --candle: #B8893F;
+  --holly: #A8463B;
+  --pine: #4F6B57;
+}
+
+[data-theme='dark'] {
+  --candle: #E2C27E;
+  --holly: #C9655A;
+  --pine: #86A28D;
+}
+
+[data-occasion='christmas'] ::selection {
+  background: color-mix(in srgb, var(--holly) 35%, var(--bg-color));
+  color: var(--text-primary);
+}
+
+[data-occasion='christmas'] :focus-visible {
+  outline-color: var(--holly);
+}
+
+.logo-hat {
+  display: none;
+}
+
+[data-occasion='christmas'] .logo-hat {
+  display: inline;
+}
+
+/* Lets the snow storm canvas sit above the page background but below the text. */
+body {
+  isolation: isolate;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* New Year: champagne gold for selection and focus, a party hat on the logo. */
+:root {
+  --silver: #A7AAB1;
+}
+
+[data-theme='dark'] {
+  --silver: #D6D9E0;
+}
+
+[data-occasion='newyear'] ::selection {
+  background: color-mix(in srgb, var(--candle) 40%, var(--bg-color));
+  color: var(--text-primary);
+}
+
+[data-occasion='newyear'] :focus-visible {
+  outline-color: var(--candle);
+}
+
+.logo-party {
+  display: none;
+}
+
+[data-occasion='newyear'] .logo-party {
+  display: inline;
+}
+
+@keyframes spark-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes bubble-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(-15px); opacity: 0; }
+}

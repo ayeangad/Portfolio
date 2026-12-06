@@ -97,23 +97,20 @@ const CANDIDATES: Candidate[] = [
 export const ContextOS: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const [budgetLimit] = useState<number>(4096);
-  const [hoveredCandidate, setHoveredCandidate] = useState<Candidate | null>(null);
+  // Set once (on first render, not after mount) to match the side-card so it remains static
+  const [hoveredCandidate] = useState<Candidate | null>(
+    () => [...CANDIDATES].sort((a, b) => b.combinedScore - a.combinedScore)[1]
+  );
 
-  const [isMobile, setIsMobile] = useState<boolean>(false);
+  // Initialise from the real viewport so mobile doesn't render desktop layout first and then jump
+  const [isMobile, setIsMobile] = useState<boolean>(
+    () => typeof window !== 'undefined' && window.innerWidth <= 768
+  );
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-
-
-  useEffect(() => {
-    // We only set this once to match the side-card so it remains static
-    const defaultSelected = [...CANDIDATES].sort((a, b) => b.combinedScore - a.combinedScore)[1];
-    setHoveredCandidate(defaultSelected);
   }, []);
 
 
@@ -441,8 +438,7 @@ export const ContextOS: React.FC = () => {
                         height: '1px',
                         backgroundColor: 'var(--text-primary)',
                         transformOrigin: 'left center',
-                        zIndex: 1,
-                        transition: 'opacity 0.2s'
+                        zIndex: 1
                       }}
                     />
                   )}
@@ -472,9 +468,7 @@ export const ContextOS: React.FC = () => {
                       padding: '1.25rem',
                       backgroundColor: 'var(--bg-color)',
                       zIndex: 2,
-                      cursor: 'default',
-                      opacity: hoveredCandidate?.id === evictedItems[0].id ? 0.7 : 0.4,
-                      transition: 'opacity 0.2s'
+                      cursor: 'default'
                     }}
                   >
                     <div className="meta-tiny" style={{ marginBottom: '0.5rem', fontWeight: 600, fontSize: '0.7rem' }}>
@@ -515,8 +509,7 @@ export const ContextOS: React.FC = () => {
                         height: '1px',
                         borderBottom: '1px dashed var(--text-tertiary)',
                         transformOrigin: 'right center',
-                        zIndex: 1,
-                        transition: 'opacity 0.2s'
+                        zIndex: 1
                       }}
                     />
                   )}

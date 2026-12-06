@@ -6,16 +6,19 @@ import type { Variants } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { Hero } from '../components/Hero';
 import { Bio } from '../components/Bio';
-import { ContextOS } from '../components/projects/ContextOS';
+import { TacitRoutes } from '../components/projects/TacitRoutes';
+import { Basediff } from '../components/projects/Basediff';
+import { TraceToSpecialist } from '../components/projects/TraceToSpecialist';
 import { CacheSpeech } from '../components/projects/CacheSpeech';
-import { RetrievalArena } from '../components/projects/RetrievalArena';
 import { CentralisedExchange } from '../components/projects/CentralisedExchange';
 import { Contact } from '../components/Contact';
+import { WorkDivider } from '../components/projects/WorkDivider';
+import { CheckAndRetry } from '../components/projects/CheckAndRetry';
 import { easeLuxury } from '../utils/animations';
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 1.2, ease: easeLuxury, staggerChildren: 0.1 } },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' }, transition: { duration: 1.2, ease: easeLuxury, staggerChildren: 0.1 } },
   exit: { opacity: 0, y: -20, filter: 'blur(4px)', transition: { duration: 0.8, ease: easeLuxury } }
 };
 
@@ -70,15 +73,21 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      <ContextOS />
-      <div className="spacer-large" />
+      <TacitRoutes />
+      <WorkDivider />
       
+      <Basediff />
+      <WorkDivider />
+
+      <TraceToSpecialist />
+      <WorkDivider />
+
+      <CheckAndRetry />
+      <WorkDivider />
+
       <CacheSpeech />
-      <div className="spacer-large" />
-      
-      <RetrievalArena />
-      <div className="spacer-large" />
-      
+      <WorkDivider />
+
       <CentralisedExchange />
       <div className="spacer-large" />
 

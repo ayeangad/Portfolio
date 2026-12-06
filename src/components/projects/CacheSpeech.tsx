@@ -32,7 +32,7 @@ export const CacheSpeech: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 1, ease: easeLuxury }}
       >
-        <span className="meta-tiny">002</span>
+        <span className="meta-tiny">005</span>
       </motion.div>
 
       <div className="grid-container">
@@ -49,7 +49,7 @@ export const CacheSpeech: React.FC = () => {
               className="meta-tiny" 
               style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
             >
-              002
+              005
             </motion.p>
             <div style={{ marginBottom: '0.5rem' }}>
               <motion.a 
@@ -159,7 +159,7 @@ export const CacheSpeech: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}
           >
-            <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>FIG. 2</p>
+            <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>FIG. 5</p>
             <p className="meta-label">Cache-Aware State Reuse Loop / 2026</p>
           </motion.div>
 

@@ -41,6 +41,17 @@ const LogoLink = ({ to }: { to: string }) => {
           </defs>
           <polygon fill="currentColor" points="-8,64 18,10 52,64" mask="url(#gap-nav)" />
           <polygon fill="currentColor" points="12,64 42,18 72,64" />
+          {/* Christmas: a Santa hat on the left peak */}
+          <g className="logo-hat">
+            <path d="M11.6 21.6 Q14.4 13.2 18.4 9.4 Q26.2 10.2 30.8 14.6 Q26.4 16.8 25.8 21.6 Z" fill="var(--holly)" />
+            <rect x="11.2" y="20.4" width="15.4" height="3.6" rx="1.8" fill="#fbf7f0" />
+            <circle cx="31" cy="14.8" r="2.3" fill="#fbf7f0" />
+          </g>
+          {/* New Year: two gold sparkles in the sky above the peaks */}
+          <g className="logo-party">
+            <path d="M55 10.0 Q55.88 14.62 60.5 15.5 Q55.88 16.38 55 21.0 Q54.12 16.38 49.5 15.5 Q54.12 14.62 55 10.0 Z" fill="var(--candle)" />
+            <path d="M30.5 10.3 Q31.012 12.988 33.7 13.5 Q31.012 14.012 30.5 16.7 Q29.988 14.012 27.3 13.5 Q29.988 12.988 30.5 10.3 Z" fill="var(--candle)" />
+          </g>
         </svg>
       </motion.span>
     </Link>

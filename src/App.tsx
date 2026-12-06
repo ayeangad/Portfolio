@@ -13,6 +13,9 @@ import { ContextOS } from './pages/writing/ContextOS';
 import { NotFound } from './pages/NotFound';
 
 import { ThemeProvider } from './components/ThemeContext';
+import { PetalStorm } from './components/PetalStorm';
+import { printConsoleNote } from './utils/consoleNote';
+import { currentOccasion } from './components/particles';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -40,12 +43,19 @@ const AnimatedRoutes = () => {
 };
 
 const App: React.FC = () => {
+  useEffect(() => {
+    printConsoleNote();
+    const occasion = currentOccasion();
+    if (occasion) document.documentElement.dataset.occasion = occasion;
+  }, []);
+
   return (
     <ThemeProvider>
       <Router>
         <ScrollToTop />
         <div className="noise-overlay" />
         <Navigation />
+        <PetalStorm />
         <main>
           <AnimatedRoutes />
         </main>

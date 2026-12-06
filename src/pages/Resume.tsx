@@ -63,38 +63,40 @@ const SkillGroup = ({ title, skills }: { title: string, skills: { name: string, 
 
 const skillGroups = [
   {
+    title: "Evaluation & Experiment Design",
+    skills: [
+      { name: "Pre-registered Evaluation", desc: "Locked arms, win rules and scorers by hash before opening answers; scored once and logged every deviation." },
+      { name: "Paired Statistics", desc: "Paired bootstrap intervals, McNemar and sign tests, Holm correction and seed-noise floors for model comparisons." },
+      { name: "Regression Gating", desc: "Item-level old-vs-new model diffs with failure attribution and SHIP / REVIEW / BLOCK release gates." },
+      { name: "Agent Verification", desc: "Static plan checks and output checks for agents, measured against independent evaluators." },
+      { name: "Retrieval Metrics", desc: "Recall, Precision, MRR, NDCG and latency distributions (p50/p95/mean/std)." }
+    ]
+  },
+  {
+    title: "Model Training & Specialization",
+    skills: [
+      { name: "Small Specialist Models", desc: "Trained a 147k-weight PyTorch pointer network that beats a frontier model on a structured prediction task at a fraction of the cost." },
+      { name: "SFT & GRPO", desc: "Fine-tuned Qwen models with LoRA SFT and environment-based GRPO using Transformers, TRL and PEFT." },
+      { name: "RL Environments", desc: "Gymnasium and TRL-compatible environments with deterministic, verifiable rewards; PPO and REINFORCE baselines." },
+      { name: "Model Routing", desc: "Routed tasks to the cheapest adequate model from per-task benchmarks over mined usage traces." }
+    ]
+  },
+  {
     title: "Applied AI & LLM Systems",
     skills: [
-      { name: "Context Orchestration", desc: "Built end-to-end context orchestration for LLM conversations, managing retrieval and memory selection." },
-      { name: "Token Budgeting", desc: "Implemented greedy token-budget allocation with explainable selection decisions for LLM execution." },
-      { name: "Agentic Systems", desc: "Developed a CLI coding agent built around iterative reasoning and tool use." },
-      { name: "Inference Optimization", desc: "Evaluated cache-aware streaming approaches for FastConformer models, measuring encoder computation reduction and runtime speedup." }
+      { name: "Context Orchestration", desc: "Token-budgeted context selection and bounded conversation windows for long-horizon agents." },
+      { name: "Hybrid Retrieval", desc: "Dense vector search, BM25 and reciprocal rank fusion over pgvector and pgcontext backends." },
+      { name: "Trace Intelligence", desc: "Turned raw agent traces into current state with provenance: decisions, superseded choices, blockers and next actions." },
+      { name: "Inference Optimization", desc: "Cache-aware streaming inference for FastConformer ASR, separating compute saved from wall-clock speedup." }
     ]
   },
   {
-    title: "Retrieval Systems",
+    title: "Optimization & Systems",
     skills: [
-      { name: "Semantic & Hybrid Retrieval", desc: "Implemented semantic and recency memory scoring, combining vector search with lexical ranking." },
-      { name: "pgvector & pgcontext", desc: "Implemented and benchmarked pgvector and pgcontext retrieval backends." },
-      { name: "Embeddings", desc: "Integrated OpenAI text-embedding-3-small and local BAAI/bge-small-en-v1.5 embedding providers." }
-    ]
-  },
-  {
-    title: "Evaluation & Observability",
-    skills: [
-      { name: "Trajectory Evaluation", desc: "Built an agent trajectory evaluation framework combining deterministic evaluation with an LLM-based judge for measuring task correctness and trajectory quality." },
-      { name: "Evaluation Harnesses", desc: "Built deterministic evaluation harnesses supporting repeated large-scale retrieval benchmarking." },
-      { name: "Retrieval Metrics", desc: "Evaluated retrieval using Recall, Precision, MRR, NDCG and latency distributions (p50/p95/mean/std)." },
-      { name: "Execution Tracing", desc: "Built observability for retrieval, planning, embedding latency, and token consumption." }
-    ]
-  },
-  {
-    title: "Backend & Infrastructure",
-    skills: [
-      { name: "Python & FastAPI", desc: "Built modular orchestration backends, observability pipelines, and evaluation servers." },
-      { name: "PostgreSQL & SQLAlchemy", desc: "Designed reliable persistence layers and schema migrations using Alembic." },
-      { name: "TypeScript & Node.js", desc: "Developed CLI tooling and rich interactive web interfaces for benchmarking." },
-      { name: "Docker", desc: "Containerized data stores and microservices for reproducible deployment." }
+      { name: "Combinatorial Optimization", desc: "Beam search, exact Held–Karp and OR-Tools guided local search for routing problems." },
+      { name: "Python & PyTorch", desc: "Research pipelines, models, evaluation harnesses and stdlib-only CLIs." },
+      { name: "TypeScript & Node.js", desc: "CLI tooling, matching engines and interactive web interfaces." },
+      { name: "PostgreSQL, FastAPI & Docker", desc: "Persistence layers, Alembic migrations, services and reproducible deployments." }
     ]
   }
 ];
@@ -180,6 +182,42 @@ export const Resume: React.FC = () => {
               <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Projects</h2>
               <div style={{ marginBottom: '4rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">Tacit Routes</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Trained a 147k-weight pointer network on 5,762 Amazon Last Mile routes to predict the stop order drivers actually choose, using beam search over zones and exact Held–Karp within them.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Beat Claude Opus 5.5 used as the model on 500 unseen routes (−0.0023, 95% CI −0.0042 to −0.0005) at roughly 8,000× lower inference cost.</li>
+                  <li>Pre-registered every comparison, hash-locked predictions and scored once; reported the loss to Opus-written programs and traced the gap to zone ordering.</li>
+                </ul>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">Check and Retry</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Measured what self-checking and retrying does for image-workflow agents on real ComfyUI, across 111 paired runs per condition.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Showed a static brief-contract check on the workflow graph matches checking the rendered output (88% vs 88% briefs met) at half the image generations.</li>
+                  <li>Found ComfyUI's validator passed 142 of 142 brief-violating workflows; the plan checker caught 94% of violations with no false alarms.</li>
+                </ul>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">basediff</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Built a dependency-free CLI that pairs old and new model outputs item by item to find what a model swap breaks and fixes.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Gates releases against a seed-noise floor with McNemar tests, bootstrap intervals and Holm-corrected slice analysis, returning SHIP / REVIEW / BLOCK.</li>
+                  <li>Explains each regression (wrong tool, missing call, wrong argument) and renders a standalone HTML report.</li>
+                </ul>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                  <span className="text-body-dense">Trace-to-Specialist</span>
+                  <span className="meta-tiny">2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Mined AI usage traces into a task distribution, benchmarked models per task and routed each to the cheapest adequate model.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Trained LoRA SFT and GRPO specialists (Qwen 0.8B–3B) in a tool-using financial extraction environment; the 3B specialist reached 96% success on unseen companies.</li>
+                  <li>Identified a capacity floor below which neither SFT nor RL helped.</li>
+                </ul>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">CacheSpeech</span>
                   <span className="meta-tiny">2026</span>
                 </div>
@@ -188,7 +226,6 @@ export const Resume: React.FC = () => {
                   <li style={{ marginBottom: '0.5rem' }}>Investigated redundant computation elimination by reusing encoder state across streaming chunks.</li>
                   <li>Measured runtime speedup and encoded-frame reduction, identifying lookahead Pareto trade-offs.</li>
                 </ul>
-
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">ContextOS</span>
                   <span className="meta-tiny">2026</span>
@@ -196,46 +233,23 @@ export const Resume: React.FC = () => {
                 <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>Built an end-to-end context orchestration pipeline for LLM conversations, managing semantic retrieval, token-budget planning, and execution.</li>
                   <li style={{ marginBottom: '0.5rem' }}>Implemented semantic and recency memory scoring alongside greedy token-budget allocation with explainable decisions.</li>
-                  <li style={{ marginBottom: '0.5rem' }}>Integrated and benchmarked pgvector and pgcontext retrieval backends using local BGE and OpenAI embedding providers.</li>
-                  <li>Built observability tracing for retrieval, planning, embedding, token consumption, and latency metrics.</li>
+                  <li>Integrated and benchmarked pgvector and pgcontext retrieval backends using local BGE and OpenAI embedding providers.</li>
                 </ul>
-
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">Retrieval Arena</span>
                   <span className="meta-tiny">2026</span>
                 </div>
                 <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
                   <li style={{ marginBottom: '0.5rem' }}>An experimental framework for comparing retrieval pipelines under identical conditions.</li>
-                  <li style={{ marginBottom: '0.5rem' }}>Evaluated retrieval using Recall, Precision, MRR, NDCG and latency distributions.</li>
-                  <li>Built a deterministic evaluation harness supporting repeated retrieval benchmarking at scale.</li>
+                  <li>Evaluated retrieval using Recall, Precision, MRR, NDCG and latency distributions.</li>
                 </ul>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                  <span className="text-body-dense">Trace Eval</span>
-                  <span className="meta-tiny">2026</span>
-                </div>
-                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>Built an agent trajectory evaluation framework to measure both task correctness and trajectory quality.</li>
-                  <li style={{ marginBottom: '0.5rem' }}>Combined deterministic evaluation with an LLM-based trajectory judge to evaluate an agent on both what it achieved and how it got there.</li>
-                  <li>Evaluated whether agents recovered from incorrect decisions, took unnecessary actions, retried failed operations, or violated safety constraints.</li>
-                </ul>
-
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                   <span className="text-body-dense">Centralised Exchange</span>
                   <span className="meta-tiny">2026</span>
                 </div>
-                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, marginBottom: '2rem', paddingLeft: '1.25rem' }}>
-                  <li style={{ marginBottom: '0.5rem' }}>Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.</li>
-                  <li style={{ marginBottom: '0.5rem' }}>Built a spot and perpetual futures market.</li>
-                  <li>Load tested to ~2600 orders/sec.</li>
-                </ul>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                  <span className="text-body-dense">Coding Harness</span>
-                  <span className="meta-tiny">2026</span>
-                </div>
                 <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, paddingLeft: '1.25rem' }}>
-                  <li>CLI coding agent built around iterative reasoning, tool use, and execution loops.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Built a spot and perpetual futures matching engine exploring the architecture behind modern exchanges.</li>
+                  <li>Load tested to ~2600 orders/sec.</li>
                 </ul>
               </div>
             </motion.div>
@@ -250,11 +264,29 @@ export const Resume: React.FC = () => {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: easeLuxury }}>
-              <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Open Source & Achievements</h2>
+              <h2 className="meta-tiny" style={{ marginBottom: '2rem' }}>Open Source</h2>
               <div style={{ marginBottom: '4rem' }}>
-                <p className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6 }}>
-                  Ongoing contributions to systems architecture and RAG evaluation tooling. Focused on high-fidelity information design and open infrastructure.
-                </p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', gap: '1rem' }}>
+                  <a
+                    href="https://github.com/UrumiAI/otta.sh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-body-dense"
+                    style={{ color: 'var(--text-primary)', transition: 'color 0.3s' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                  >
+                    Otta.sh ↗
+                  </a>
+                  <span className="meta-tiny" style={{ marginTop: '0.25rem', whiteSpace: 'nowrap' }}>179 merged PRs · Sep – Dec 2026</span>
+                </div>
+                <ul className="meta-label" style={{ maxWidth: '600px', lineHeight: 1.6, paddingLeft: '1.25rem' }}>
+                  <li style={{ marginBottom: '0.5rem' }}>Second-largest contributor to Otta, an MIT-licensed, open-source commerce layer (the WooCommerce equivalent) for Cloudflare's EmDash CMS, written in TypeScript.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Built payments and order safety: cash on delivery as an offline payment method, an every-minute sweep that prevents late charges and issues refunds, and a checkout that survives double clicks, bad input and abandoned claims.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Shipped one-click Cloudflare deploy by packaging the store as an Astro integration (<code style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9em' }}>@urumi.ai/otta-store</code>), and Otta Core, a sandboxed EmDash plugin edition for the registry.</li>
+                  <li style={{ marginBottom: '0.5rem' }}>Built the storefront theme registry with six runtime-selected themes, and a Themes screen with admin-only live preview in the React console.</li>
+                  <li>Added WooCommerce-style tax settings, money handling for 49 currencies (including Stripe zero-decimal), paid downloads from a private R2 bucket, and monthly and per-product reports that stay within Workers query budgets.</li>
+                </ul>
               </div>
             </motion.div>
 

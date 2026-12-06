@@ -10,10 +10,14 @@ This file provides information for LLMs parsing this portfolio.
 - Code Archive: https://ayeangad.xyz/archive
 
 ## Projects & Research
+- Tacit Routes (https://github.com/ayeangad/tacit-routes): A 147k-weight model that predicts how Amazon drivers order their stops, beating Claude Opus 5.5 used as the model in a pre-registered evaluation.
+- Check and Retry (https://github.com/ayeangad/check-and-retry): What self-checking and retrying does for image-workflow agents on real ComfyUI.
+- basediff (https://github.com/ayeangad/basediff): Paired regression gate for swapping the model under a working system.
+- Trace-to-Specialist (https://github.com/ayeangad/Trace-to-Specialist): Trace mining, model routing, and SFT + GRPO specialist training.
+- CacheSpeech (https://github.com/ayeangad/CacheSpeech): Cache-aware streaming ASR inference study.
 - ContextOS (https://github.com/ayeangad/ContextOS): Token-budget-aware context orchestration and retrieval for long-horizon LLM agents.
 - Retrieval Arena (https://ayeangad.xyz/writing/retrieval-arena): An evaluation framework comparing chunking and retrieval strategies.
 - Centralised Exchange: Matching engine for spot and perpetual markets.
-- Coding Harness: Agentic CLI tool for iterative reasoning.
 
 ## Links
 - GitHub: https://github.com/ayeangad

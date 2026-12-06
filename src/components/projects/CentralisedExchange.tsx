@@ -29,7 +29,7 @@ export const CentralisedExchange: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 1, ease: easeLuxury }}
       >
-        <span className="meta-tiny">004</span>
+        <span className="meta-tiny">006</span>
       </motion.div>
 
       <div className="grid-container">
@@ -46,7 +46,7 @@ export const CentralisedExchange: React.FC = () => {
               className="meta-tiny" 
               style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
             >
-              004
+              006
             </motion.p>
             <div style={{ marginBottom: '0.5rem' }}>
               <motion.a 
@@ -262,7 +262,7 @@ export const CentralisedExchange: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}
           >
-            <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>FIG. 4</p>
+            <p className="meta-tiny" style={{ marginBottom: '0.5rem' }}>FIG. 6</p>
             <p className="meta-label">Continuous Execution / 2026</p>
           </motion.div>
 

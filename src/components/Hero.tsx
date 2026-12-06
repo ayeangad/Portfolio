@@ -1,38 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Landscape } from './Landscape';
 import { easeLuxury } from '../utils/animations';
 
 export const Hero: React.FC = () => {
-  const [ticker, setTicker] = useState('001');
-
-  useEffect(() => {
-    const sequence = ['001', '002', '003', '005', '008', '000 — INIT ...'];
-    let index = 0;
-    
-    const interval = setInterval(() => {
-      index++;
-      if (index < sequence.length) {
-        setTicker(sequence[index]);
-      } else {
-        clearInterval(interval);
-      }
-    }, 120); // Fast tick
-
-    return () => clearInterval(interval);
-  }, []);
-
   const name = "Angad Sankhla".split("");
   return (
     <section style={{ minHeight: '100vh', position: 'relative' }}>
       
-      {/* Ticking Metadata */}
-      <div style={{ position: 'fixed', top: '2.5rem', left: '5vw', zIndex: 110 }}>
-        <span className="meta-tiny" style={{ color: ticker.includes('INIT') ? 'var(--text-tertiary)' : 'var(--text-secondary)' }}>
-          {ticker}
-        </span>
-      </div>
-
       <div className="grid-container hero-container" style={{ height: '100vh', alignContent: 'center', paddingBottom: '15vh', transform: 'translateY(50px)' }}>
         
         {/* Typography */}

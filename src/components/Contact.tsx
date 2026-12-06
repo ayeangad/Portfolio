@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { PeekingElf, ChristmasSignoff } from './christmas/ChristmasBits';
+import { ChampagneToast, NewYearSignoff } from './christmas/NewYearBits';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -25,13 +27,11 @@ export const Contact: React.FC = () => {
             style={{ textAlign: 'center', width: '100%' }}
           >
             {/* Subtle editorial divider */}
-            <div style={{ 
-              width: '100%', 
-              height: '1px', 
-              backgroundColor: 'var(--text-tertiary)', 
-              opacity: 0.2, 
-              marginBottom: '5rem' 
-            }} />
+            <div style={{ position: 'relative', marginBottom: '5rem' }}>
+              <PeekingElf />
+              <ChampagneToast />
+              <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--text-tertiary)', opacity: 0.2 }} />
+            </div>
 
             <p className="meta-label" style={{ marginBottom: '2.5rem', fontSize: '1rem' }}>
               Let's build something meaningful.
@@ -65,6 +65,9 @@ export const Contact: React.FC = () => {
               <span className="meta-tiny" style={{ color: 'var(--text-tertiary)' }}>·</span>
               <a href="https://x.com/ayeangad" target="_blank" rel="noopener noreferrer" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>X</a>
             </div>
+
+            <ChristmasSignoff />
+            <NewYearSignoff />
             
           </motion.div>
 
