@@ -23,7 +23,7 @@ export const TraceToSpecialist: React.FC = () => {
   const inView = useInView(figRef, { once: true, margin: '-20%' });
 
   return (
-    <section style={{ position: 'relative', paddingBottom: '25vh' }}>
+    <section className="work-section" style={{ position: 'relative' }}>
       <ProjectHeader
         index="003"
         title="Trace-to-Specialist"
@@ -38,7 +38,7 @@ export const TraceToSpecialist: React.FC = () => {
         model that clears the bar, and train a small specialist where volume justifies it. A 3B specialist clears it.
       </ProjectHeader>
 
-      <div className="grid-container" style={{ marginTop: isMobile ? '4rem' : 'clamp(8vh, 15vh, 20vh)' }}>
+      <div className="grid-container work-figure" style={{ marginTop: isMobile ? '2.75rem' : 'clamp(8vh, 15vh, 20vh)' }}>
         <div ref={figRef} style={{ gridColumn: '2 / span 10', width: '100%', maxWidth: isMobile ? 320 : 560, margin: '0 auto' }}>
           {!isMobile && (
             /* The loop, as one line of type */

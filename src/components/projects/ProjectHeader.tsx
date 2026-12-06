@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
+import { ArrowUpRight } from '../ArrowUpRight';
 
 const reveal = (delay: number) => ({
   initial: { opacity: 0, y: 6 },
@@ -25,7 +26,66 @@ interface ProjectHeaderProps {
 }
 
 /** Title block shared by the Selected Work sections: index, linked title, kicker, blurb and two figures. */
-export const ProjectHeader: React.FC<ProjectHeaderProps> = ({ index, title, href, kicker, year = '2026', children, metrics }) => (
+export const ProjectHeader: React.FC<ProjectHeaderProps> = (props) => {
+  const isMobile = useIsMobile();
+  return isMobile ? <MobileProjectHeader {...props} /> : <DesktopProjectHeader {...props} />;
+};
+
+/*
+ * Phone: one compact block. Title with its number at the right edge, subtitle and year on one quiet
+ * line, the blurb at a comfortable reading size, and the two figures side by side as a pair.
+ */
+const MobileProjectHeader: React.FC<ProjectHeaderProps> = ({ index, title, href, kicker, year = '2026', children, metrics }) => (
+  <div className="grid-container">
+    <div>
+      <motion.div {...reveal(0)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem' }}>
+        <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>
+          <h2 className="text-display" style={{ fontSize: '1.7rem', margin: 0, lineHeight: 1.15 }}>
+            {title}
+            <ArrowUpRight size="0.5em" style={{ marginLeft: '0.45rem', color: 'var(--text-tertiary)', verticalAlign: '0.12em' }} />
+          </h2>
+        </a>
+        <span className="meta-tiny" style={{ flexShrink: 0 }}>{index}</span>
+      </motion.div>
+      <motion.p {...reveal(0.05)} className="meta-label" style={{ marginTop: '0.45rem' }}>
+        {kicker} <span style={{ color: 'var(--text-tertiary)' }}>· {year}</span>
+      </motion.p>
+
+      <motion.p
+        {...reveal(0.1)}
+        className="text-body-dense"
+        style={{ color: 'var(--text-secondary)', fontSize: '0.97rem', lineHeight: 1.62, marginTop: '1.35rem' }}
+      >
+        {children}
+      </motion.p>
+
+      {metrics && (
+        <motion.div
+          {...reveal(0.15)}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '1.25rem',
+            marginTop: '1.75rem',
+            paddingTop: '1.1rem',
+            borderTop: '1px solid color-mix(in srgb, var(--text-tertiary) 45%, transparent)',
+          }}
+        >
+          {metrics.map((m, i) => (
+            <div key={m.label} style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+              <span className="text-display" style={{ fontSize: '1.55rem', lineHeight: 1.05, color: i === 0 ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
+                {m.value}
+              </span>
+              <span className="meta-tiny" style={{ letterSpacing: '0.05em', lineHeight: 1.45 }}>{m.label}</span>
+            </div>
+          ))}
+        </motion.div>
+      )}
+    </div>
+  </div>
+);
+
+const DesktopProjectHeader: React.FC<ProjectHeaderProps> = ({ index, title, href, kicker, year = '2026', children, metrics }) => (
   <>
     <motion.div
       style={{ position: 'absolute', top: 0, right: '5vw' }}
@@ -62,9 +122,9 @@ export const ProjectHeader: React.FC<ProjectHeaderProps> = ({ index, title, href
               <motion.span
                 variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
                 transition={{ duration: 0.2, ease: easeLuxury }}
-                style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
+                style={{ fontSize: '1.25rem', marginLeft: '0.5rem', y: -2, display: 'inline-flex' }}
               >
-                ↗
+                <ArrowUpRight size="0.75em" />
               </motion.span>
             </motion.a>
           </div>

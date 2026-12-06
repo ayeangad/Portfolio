@@ -65,7 +65,7 @@ export const Home: React.FC = () => {
               gap: '1rem' 
             }}
           >
-            <h2 className="text-display" style={{ fontSize: '2.5rem' }}>Selected Work</h2>
+            <h2 className="text-display selected-work-title" style={{ fontSize: '2.5rem' }}>Selected Work</h2>
             <Link to="/archive" className="meta-tiny" style={{ transition: 'color 0.3s', color: 'var(--text-secondary)' }} onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')} onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}>
               View Archive →
             </Link>

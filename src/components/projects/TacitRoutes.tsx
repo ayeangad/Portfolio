@@ -36,7 +36,7 @@ export const TacitRoutes: React.FC = () => {
   const [start, end] = TACIT_ROUTE.ends[active];
 
   return (
-    <section style={{ position: 'relative', paddingBottom: '25vh' }}>
+    <section className="work-section" style={{ position: 'relative' }}>
       <ProjectHeader
         index="001"
         title="Tacit Routes"
@@ -52,7 +52,7 @@ export const TacitRoutes: React.FC = () => {
         it won. Pre-registered, hash-locked, scored once.
       </ProjectHeader>
 
-      <div className="grid-container" style={{ marginTop: isMobile ? '4rem' : 'clamp(8vh, 15vh, 20vh)' }}>
+      <div className="grid-container work-figure" style={{ marginTop: isMobile ? '2.75rem' : 'clamp(8vh, 15vh, 20vh)' }}>
         <div ref={mapRef} style={{ gridColumn: '2 / span 10', width: '100%', maxWidth: 860, margin: '0 auto' }}>
           {isMobile ? (
             <MobileRoutes inView={inView} />
@@ -215,7 +215,7 @@ const MobileRoutes = ({ inView }: { inView: boolean }) => {
   };
 
   return (
-    <div onClick={next} style={{ maxWidth: 300, margin: '0 auto', cursor: 'pointer' }} role="button" aria-label="Show the next stop order">
+    <div onClick={next} style={{ maxWidth: 236, margin: '0 auto', cursor: 'pointer' }} role="button" aria-label="Show the next stop order">
       <svg viewBox="0 0 400 560" style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }} aria-hidden>
         <path
           d={TACIT_ROUTE_PORTRAIT.routes.driver}

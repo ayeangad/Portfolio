@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
+import { ArrowUpRight } from '../ArrowUpRight';
 
 export const RetrievalArena: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -105,7 +106,7 @@ export const RetrievalArena: React.FC = () => {
                   transition={{ duration: 0.2, ease: easeLuxury }}
                   style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
                 >
-                  ↗
+                  <ArrowUpRight size="0.75em" />
                 </motion.span>
               </motion.a>
             </div>

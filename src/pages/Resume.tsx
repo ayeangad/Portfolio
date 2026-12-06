@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { easeLuxury } from '../utils/animations';
 import { SEO } from '../components/SEO';
+import { ArrowUpRight } from '../components/ArrowUpRight';
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
@@ -276,7 +277,7 @@ export const Resume: React.FC = () => {
                     onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                     onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
                   >
-                    Otta.sh ↗
+                    Otta.sh <ArrowUpRight size="0.6em" style={{ marginLeft: '0.2em' }} />
                   </a>
                   <span className="meta-tiny" style={{ marginTop: '0.25rem', whiteSpace: 'nowrap' }}>179 merged PRs · Sep – Dec 2026</span>
                 </div>

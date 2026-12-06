@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
+import { ProjectHeader } from './ProjectHeader';
 
 export const CacheSpeech: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -21,127 +22,26 @@ export const CacheSpeech: React.FC = () => {
   return (
     <section 
       ref={containerRef}
-      style={{ position: 'relative', paddingBottom: '25vh' }}
+      className="work-section" style={{ position: 'relative' }}
     >
       
-      {/* Tiny page number metadata */}
-      <motion.div 
-        style={{ position: 'absolute', top: 0, right: '5vw' }}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: easeLuxury }}
+      <ProjectHeader
+        index="005"
+        title="CacheSpeech"
+        href="https://github.com/ayeangad/CacheSpeech"
+        kicker="Cache-Aware Streaming ASR"
+        metrics={[
+          { value: '75–98%', label: 'ENCODED-FRAME REDUCTION' },
+          { value: '1.07–1.25×', label: 'MEASURED SPEEDUP' },
+        ]}
       >
-        <span className="meta-tiny">005</span>
-      </motion.div>
-
-      <div className="grid-container">
-        
-        <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.8, delay: 0, ease: easeLuxury }}
-          >
-            <motion.p 
-              className="meta-tiny" 
-              style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
-            >
-              005
-            </motion.p>
-            <div style={{ marginBottom: '0.5rem' }}>
-              <motion.a 
-                href="https://github.com/ayeangad/CacheSpeech" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                style={{ 
-                  textDecoration: 'none', 
-                  color: 'var(--text-primary)',
-                  display: 'inline-flex',
-                  alignItems: 'baseline',
-                  position: 'relative',
-                  cursor: 'pointer'
-                }}
-                whileHover="hover"
-                initial="rest"
-                animate="rest"
-              >
-                <motion.h2 
-                  className="text-display" 
-                  style={{ fontSize: '2rem', margin: 0 }}
-                  variants={{ 
-                    rest: { y: 0, filter: "brightness(1)" }, 
-                    hover: { y: -1, filter: "brightness(1.15)" } 
-                  }}
-                  transition={{ duration: 0.2, ease: easeLuxury }}
-                >
-                  CacheSpeech
-                </motion.h2>
-                <motion.span 
-                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }} 
-                  transition={{ duration: 0.2, ease: easeLuxury }}
-                  style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
-                >
-                  ↗
-                </motion.span>
-              </motion.a>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.8, delay: 0.05, ease: easeLuxury }}
-          >
-            <p className="meta-label">Cache-Aware Streaming ASR</p>
-            <p className="meta-tiny" style={{ marginTop: '2.5rem', color: 'var(--text-tertiary)' }}>2026</p>
-          </motion.div>
-
-        </div>
-
-        <div style={{ gridColumn: '7 / span 5' }}>
-          <motion.p 
-            className="text-body-dense" 
-            style={{ color: 'var(--text-secondary)' }}
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: easeLuxury }}
-          >
-            An empirical study of cache-aware streaming inference for FastConformer ASR. Investigates how much redundant computation can be eliminated by reusing encoder state across streaming chunks, and how much of that reduction translates into real-world inference speedup.
-          </motion.p>
-        </div>
-
-      </div>
-
-      {/* Metrics Section */}
-      <div className="grid-container" style={{ marginTop: '4rem' }}>
-        <div style={{ gridColumn: '7 / span 5' }}>
-          <motion.div
-             initial={{ opacity: 0, y: 6 }}
-             whileInView={{ opacity: 1, y: 0 }}
-             viewport={{ once: true, margin: "-20%" }}
-             transition={{ duration: 0.8, delay: 0.2, ease: easeLuxury }}
-             style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap' }}
-          >
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span className="text-display" style={{ fontSize: '2.5rem', color: 'var(--text-primary)' }}>75–98%</span>
-              <span className="meta-tiny" style={{ letterSpacing: '0.05em' }}>ENCODED-FRAME REDUCTION</span>
-            </div>
-            
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span className="text-display" style={{ fontSize: '2.5rem', color: 'var(--text-secondary)' }}>1.07–1.25×</span>
-              <span className="meta-tiny" style={{ letterSpacing: '0.05em', color: 'var(--text-tertiary)' }}>MEASURED SPEEDUP</span>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+        An empirical study of cache-aware streaming inference for FastConformer ASR. Investigates how much redundant computation can be
+        eliminated by reusing encoder state across streaming chunks, and how much of that reduction translates into real-world inference
+        speedup.
+      </ProjectHeader>
 
       {/* Dynamic Information Architecture */}
-      <div className="grid-container" style={{ marginTop: 'clamp(8vh, 15vh, 20vh)' }} ref={svgRef}>
+      <div className="grid-container work-figure" style={{ marginTop: 'clamp(8vh, 15vh, 20vh)' }} ref={svgRef}>
         <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           
           

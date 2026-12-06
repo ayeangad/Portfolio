@@ -33,7 +33,7 @@ export const CheckAndRetry: React.FC = () => {
   const inView = useInView(figRef, { once: true, margin: '-20%' });
 
   return (
-    <section style={{ position: 'relative', paddingBottom: '25vh' }}>
+    <section className="work-section" style={{ position: 'relative' }}>
       <ProjectHeader
         index="004"
         title="Check and Retry"
@@ -49,7 +49,7 @@ export const CheckAndRetry: React.FC = () => {
         the image generations, and simply writing the logo's size into the brief reached 89% with no checking at all.
       </ProjectHeader>
 
-      <div className="grid-container" style={{ marginTop: isMobile ? '4rem' : 'clamp(8vh, 15vh, 20vh)' }}>
+      <div className="grid-container work-figure" style={{ marginTop: isMobile ? '2.75rem' : 'clamp(8vh, 15vh, 20vh)' }}>
         <div ref={figRef} style={{ gridColumn: '2 / span 10', width: '100%', maxWidth: isMobile ? 300 : 640, margin: '0 auto' }}>
           <DotFields inView={inView} isMobile={isMobile} />
           <FigCaption n={4}>

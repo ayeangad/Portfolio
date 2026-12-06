@@ -100,7 +100,7 @@ export const Landscape: React.FC = () => {
   const [phase, setPhase] = useState<Phase>('off');
   const phaseRef = useRef<Phase>('off');
   phaseRef.current = phase;
-  const [inset, setInset] = useState('inset(0px 0px 0px 0px)');
+  const [inset, setInset] = useState('inset(0px 0px 0px 0px round 0px)');
   const frameRef = useRef<HTMLDivElement>(null);
   const cinema = useRef<{ start: number; dir: 'in' | 'out' } | null>(null);
   const returning = useRef(false);
@@ -112,8 +112,8 @@ export const Landscape: React.FC = () => {
     let timer = 0;
     const frameInset = () => {
       const r = frameRef.current?.getBoundingClientRect();
-      if (!r) return 'inset(0px 0px 0px 0px)';
-      return `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px)`;
+      if (!r) return 'inset(0px 0px 0px 0px round 0px)';
+      return `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px round 14px)`;
     };
     const onChange = () => {
       window.clearTimeout(timer);
@@ -173,6 +173,71 @@ export const Landscape: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
+  // Postcards: print the current panorama with a border and caption, then share it.
+  const seedRef = useRef(seedFromUrl());
+  const momentRef = useRef('');
+  const [flashKey, setFlashKey] = useState(0);
+  const [printUrl, setPrintUrl] = useState<string | null>(null);
+  const takePostcard = async () => {
+    const c = canvasRef.current;
+    if (!c) return;
+    setFlashKey((k) => k + 1);
+    const W = c.width;
+    const H = c.height;
+    const pad = Math.round(Math.max(W, H) * 0.035);
+    const band = Math.round(Math.max(W, H) * 0.065);
+    const out = document.createElement('canvas');
+    out.width = W + pad * 2;
+    out.height = H + pad * 2 + band;
+    const o = out.getContext('2d');
+    if (!o) return;
+    o.fillStyle = '#fbf8f2';
+    o.fillRect(0, 0, out.width, out.height);
+    o.fillStyle = getComputedStyle(document.body).backgroundColor || '#f1efe9';
+    o.fillRect(pad, pad, W, H);
+    o.drawImage(c, pad, pad);
+    const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase();
+    o.fillStyle = '#5c5751';
+    o.font = `${Math.round(band * 0.3)}px "IBM Plex Mono", Menlo, monospace`;
+    o.textBaseline = 'middle';
+    const moment = momentRef.current ? `   ·   ${momentRef.current}` : '';
+    o.fillText(`RANGE ${seedRef.current}${moment}   ·   ${date}`, pad, H + pad + band * 0.55);
+    o.textAlign = 'right';
+    o.fillText('AYEANGAD.XYZ', W + pad, H + pad + band * 0.55);
+    const blob: Blob | null = await new Promise((res) => out.toBlob(res, 'image/png'));
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    setPrintUrl(url);
+    const file = new File([blob], `range-${seedRef.current}.png`, { type: 'image/png' });
+    const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+    if (nav.canShare?.({ files: [file] })) {
+      try {
+        await nav.share({ files: [file], title: `Range ${seedRef.current}`, text: 'A mountain range from ayeangad.xyz' });
+      } catch {
+        /* dismissed */
+      }
+    } else {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      a.click();
+    }
+  };
+
+  // iPhone needs a tap to allow motion before the panorama can follow the phone.
+  const needsMotionPermission =
+    typeof window !== 'undefined' &&
+    typeof (window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> })?.requestPermission === 'function';
+  const [motionGranted, setMotionGranted] = useState(false);
+  const askMotion = async () => {
+    try {
+      const r = await (window.DeviceOrientationEvent as unknown as { requestPermission: () => Promise<string> }).requestPermission();
+      if (r === 'granted') setMotionGranted(true);
+    } catch {
+      /* stays on drag */
+    }
+  };
+
   // Shown in the corner whenever the range isn't the signature one.
   const [seedLabel, setSeedLabel] = useState<number | null>(() => {
     const s = seedFromUrl();
@@ -188,7 +253,20 @@ export const Landscape: React.FC = () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let seed = seedFromUrl();
+    seedRef.current = seed;
     let noise = createNoise(new PRNG(seed));
+
+    // Panorama: the range is built three screens wide and a camera looks around it.
+    const inPanorama = panorama;
+    const cam = { x: 0, y: 0, tx: 0, ty: 0 }; // x: px from centre (±w); y: eye-line, 0 level … 1 looking up
+    let yaw0: number | null = null;
+    let pitch0: number | null = null;
+    let drag: { x: number; camStart: number; moved: boolean } | null = null;
+    // Time of day in the panorama: hold to move the sun around a full day, let go to pause.
+    // 0 = now (day), ~0.33 sunset, ~0.65 night, ~0.88 dawn, 1 = day again.
+    let tod = 0;
+    let todVel = 0;
+    let lastFrame = performance.now();
     // Reseeding: the range sinks into the mist, the ridges are rebuilt, then it rises again.
     let pendingSeed: number | null = null;
     let riseRate = 0.005;
@@ -208,7 +286,7 @@ export const Landscape: React.FC = () => {
       ridgeCache = [];
       for (let i = 0; i < 6; i++) {
         const layerOffset = i * 250;
-        const points = new Float32Array(Math.floor((w + 100) / 2) + 1);
+        const points = new Float32Array(Math.floor(((inPanorama ? w * 3 : w) + 100) / 2) + 1);
         for (let k = 0, x = -50; k < points.length; k++, x += 2) {
           points[k] = ridgedMF((x + layerOffset) * 0.0015, noise, 6);
         }
@@ -413,6 +491,7 @@ export const Landscape: React.FC = () => {
         if (entryProgress.current <= 0) {
           entryProgress.current = 0;
           seed = pendingSeed;
+          seedRef.current = seed;
           pendingSeed = null;
           noise = createNoise(new PRNG(seed));
           buildRidges();
@@ -460,7 +539,7 @@ export const Landscape: React.FC = () => {
       let dolly = 0;
       const cin = cinema.current;
       if (cin && !reduceMotion) {
-        const t = Math.max(0, (now - cin.start) / (cin.dir === 'in' ? 2000 : 650));
+        const t = Math.max(0, (now - cin.start) / (cin.dir === 'in' ? 2300 : 650));
         if (cin.dir === 'in') {
           dolly = t >= 1 ? 0 : 1 - (1 - Math.pow(1 - t, 3));
           if (t >= 1) cinema.current = null;
@@ -472,10 +551,84 @@ export const Landscape: React.FC = () => {
       }
       const ambientTime = now * 0.001;
 
-      // Stars, only on dark nights, drawn first so the ranges sit in front of them.
-      if (night && themeProgress.current > 0.05 && !reduceMotion) {
+      // Panorama camera and time of day.
+      const fdt = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+      const worldW = inPanorama ? w * 3 : w;
+      if (inPanorama) {
+        cam.x += (cam.tx - cam.x) * 0.1;
+        cam.y += (cam.ty - cam.y) * 0.08;
+        // Holding eases the sun into motion; letting go eases it to a stop and leaves it there.
+        const holding = !!hold && now - hold.start > 300;
+        todVel += ((holding ? 0.16 : 0) - todVel) * Math.min(1, fdt * (holding ? 2.6 : 3.2));
+        if (todVel < 0.0005 && !holding) todVel = 0;
+        tod = (tod + todVel * fdt) % 1;
+      }
+      const bump = (t: number, a: number, b: number) => (t > a && t < b ? Math.sin(((t - a) / (b - a)) * Math.PI) : 0);
+      const ss = (a: number, b: number, t: number) => {
+        const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
+        return x * x * (3 - 2 * x);
+      };
+      const sunset = bump(tod, 0.06, 0.58);
+      const nightfall = ss(0.44, 0.56, tod) * (1 - ss(0.78, 0.9, tod));
+      const dawn = bump(tod, 0.74, 1) * 0.9;
+      momentRef.current = nightfall > 0.5 ? 'NIGHT' : dawn > 0.45 ? 'DAWN' : sunset > 0.45 && tod < 0.5 ? 'SUNSET' : '';
+
+      if (sunset + nightfall + dawn > 0.003) {
+        // One sky, blended from the moments' palettes (premultiplied), so in-betweens stay clean.
+        const day = Math.max(0, 1 - sunset - nightfall - dawn);
+        const blend = (stops: number[][]) => {
+          const weights = [day, sunset, nightfall, dawn];
+          let r = 0;
+          let g = 0;
+          let bl = 0;
+          let al = 0;
+          stops.forEach((c, k) => {
+            const wa = weights[k] * c[3];
+            r += c[0] * wa;
+            g += c[1] * wa;
+            bl += c[2] * wa;
+            al += wa;
+          });
+          return al > 0 ? `rgba(${Math.round(r / al)}, ${Math.round(g / al)}, ${Math.round(bl / al)}, ${Math.min(1, al)})` : 'rgba(0,0,0,0)';
+        };
+        //            day                 sunset                 night                 dawn
+        const top = blend([[0, 0, 0, 0], [132, 104, 168, 0.28], [12, 16, 32, 0.9], [150, 168, 212, 0.24]]);
+        const mid = blend([[0, 0, 0, 0], [240, 150, 112, 0.44], [18, 22, 42, 0.88], [238, 186, 192, 0.32]]);
+        const low = blend([[0, 0, 0, 0], [252, 188, 120, 0.5], [40, 46, 72, 0.82], [255, 214, 170, 0.38]]);
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, top);
+        sky.addColorStop(0.62, mid);
+        sky.addColorStop(1, low);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // The sun sets on the right and rises on the left, behind the ridges.
+        const drawSun = (x: number, y: number, a: number) => {
+          if (a < 0.01) return;
+          const r = h * 0.045;
+          const gl = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
+          gl.addColorStop(0, `rgba(255, 210, 150, ${0.5 * a})`);
+          gl.addColorStop(1, 'rgba(255, 190, 130, 0)');
+          ctx.fillStyle = gl;
+          ctx.beginPath();
+          ctx.arc(x, y, r * 4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(255, 228, 180, ${0.95 * a})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        };
+        const setP = ss(0, 0.5, tod);
+        drawSun(w * 0.62, h * (0.16 + 0.66 * setP * setP), (1 - nightfall) * (tod < 0.6 ? 1 : 0));
+        const riseP = ss(0.8, 1, tod);
+        drawSun(w * 0.34, h * (0.82 - 0.66 * riseP * (2 - riseP)), (1 - nightfall) * (tod > 0.75 ? 1 : 0));
+      }
+
+      // Stars, only on dark nights (or at the end of a time-lapse), drawn first so the ranges sit in front.
+      if (((night && themeProgress.current > 0.05) || nightfall > 0.02) && !reduceMotion) {
         if (now - twinkle.start > 5000 + (twinkle.star % 4) * 1500) twinkle = { star: Math.floor(Math.random() * stars.length), start: now };
-        const starIn = themeProgress.current * easeEntry;
+        const starIn = Math.max(night ? themeProgress.current * easeEntry : 0, nightfall);
         for (let s = 0; s < stars.length; s++) {
           const st = stars[s];
           let a = st.a * (0.75 + 0.25 * Math.sin(ambientTime * st.speed + st.phase)) * starIn;
@@ -581,16 +734,23 @@ export const Landscape: React.FC = () => {
         const parallaxX = mouse.current.x * parallaxAmp;
         const parallaxY = mouse.current.y * parallaxAmp;
 
-        const totalShiftX = ambientX + parallaxX;
-        const totalShiftY = ambientY + parallaxY;
+        // In the panorama, near ranges slide past faster than far ones as the camera turns,
+        // and looking up lowers them (more so the nearer they are).
+        const viewStart = inPanorama ? w + cam.x : 0;
+        const camF = 0.4 + depth * 0.6;
+        const lookUp = inPanorama ? cam.y * h * (0.12 + depth * 0.22) : 0;
+        const totalShiftX = ambientX + parallaxX - viewStart * camF;
+        const totalShiftY = ambientY + parallaxY + lookUp;
 
         const emergeOffset = (1 - easeEntry) * h + dolly * h * (0.04 + depth * 0.26);
         const baseHeight = h * 0.6 + (depth * h * 0.4) + emergeOffset;
         const amplitude = h * 0.5 + (depth * h * 0.2);
 
         const ridge = ridgeCache[i];
-        for (let k = 0, x = -50; k < ridge.length; k++, x += 2) {
-          ctx.lineTo(x + totalShiftX, baseHeight - ridge[k] * amplitude + totalShiftY);
+        const kFrom = Math.max(0, Math.floor((-10 - totalShiftX) / 2));
+        const kTo = Math.min(ridge.length - 1, Math.ceil((w + 110 - totalShiftX) / 2));
+        for (let k = kFrom; k <= kTo; k++) {
+          ctx.lineTo(-50 + k * 2 + totalShiftX, baseHeight - ridge[k] * amplitude + totalShiftY);
         }
 
         ctx.lineTo(w + 50, h + 50);
@@ -602,6 +762,44 @@ export const Landscape: React.FC = () => {
         ctx.fillStyle = color;
         ctx.fill();
 
+        // The secret: a tiny cabin far to the right of the wide range, only there in the panorama.
+        if (inPanorama && i === 3) {
+          const k = Math.max(2, Math.min(ridge.length - 3, Math.round((worldW * 0.74 + 50) / 2)));
+          const cx = -50 + k * 2 + totalShiftX;
+          if (cx > -60 && cx < w + 60) {
+            const gy = baseHeight - Math.max(ridge[k - 2], ridge[k], ridge[k + 2]) * amplitude + totalShiftY + 2;
+            const s = Math.max(7, h * 0.028);
+            ctx.fillStyle = `rgba(${mountainColorBase[0]}, ${mountainColorBase[1]}, ${mountainColorBase[2]}, ${Math.min(1, alpha + 0.25)})`;
+            ctx.fillRect(cx - s * 0.8, gy - s, s * 1.6, s * 1.6); // walls run down into the slope
+            ctx.beginPath();
+            ctx.moveTo(cx - s * 1.05, gy - s + 0.5);
+            ctx.lineTo(cx, gy - s * 1.85);
+            ctx.lineTo(cx + s * 1.05, gy - s + 0.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillRect(cx + s * 0.35, gy - s * 1.75, s * 0.28, s * 0.6);
+            // the one warm window
+            const glowA = 0.55 + 0.35 * nightfall + 0.08 * Math.sin(ambientTime * 2.3);
+            const wx = cx - s * 0.32;
+            const wy = gy - s * 0.62;
+            const wg = ctx.createRadialGradient(wx, wy, 0, wx, wy, s * 1.6);
+            wg.addColorStop(0, `rgba(250, 200, 120, ${0.45 * glowA})`);
+            wg.addColorStop(1, 'rgba(250, 200, 120, 0)');
+            ctx.fillStyle = wg;
+            ctx.fillRect(wx - s * 1.6, wy - s * 1.6, s * 3.2, s * 3.2);
+            ctx.fillStyle = `rgba(252, 214, 140, ${glowA})`;
+            ctx.fillRect(wx - s * 0.16, wy - s * 0.16, s * 0.34, s * 0.34);
+            // a curl of chimney smoke
+            for (let j = 0; j < 3; j++) {
+              const ph = (ambientTime * 0.3 + j / 3) % 1;
+              ctx.fillStyle = `rgba(${mountainColorBase[0]}, ${mountainColorBase[1]}, ${mountainColorBase[2]}, ${(1 - ph) * 0.22})`;
+              ctx.beginPath();
+              ctx.arc(cx + s * 0.49 + Math.sin(ph * 6 + j) * s * 0.25 + ph * s * 0.9, gy - s * 1.85 - ph * s * 2.4, s * (0.14 + ph * 0.32), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
         // Christmas: one warm star above the tallest far peak, and small lit trees on a near ridge.
         if (occasion === 'christmas') {
           // One warm star above the tallest far peak.
@@ -609,7 +807,7 @@ export const Landscape: React.FC = () => {
             let best = 0;
             for (let k = 0; k < ridge.length; k++) {
               const x = -50 + k * 2;
-              if (x > w * 0.15 && x < w * 0.85 && ridge[k] > ridge[best]) best = k;
+              if (x > worldW * 0.15 && x < worldW * 0.85 && ridge[k] > ridge[best]) best = k;
             }
             const sx = -50 + best * 2 + totalShiftX;
             const peakY = baseHeight - ridge[best] * amplitude + totalShiftY;
@@ -640,7 +838,7 @@ export const Landscape: React.FC = () => {
           // A few pines along the second-nearest ridge, each strung with tiny warm lights.
           if (i === layers - 2) {
             for (const [fx, size] of TREES) {
-              const k = Math.max(1, Math.min(ridge.length - 2, Math.round((fx * w + 50) / 2)));
+              const k = Math.max(1, Math.min(ridge.length - 2, Math.round((fx * worldW + 50) / 2)));
               const tx = -50 + k * 2 + totalShiftX;
               const ty = baseHeight - ridge[k] * amplitude + totalShiftY + 2;
               const th = size * (0.6 + 0.4 * easeEntry);
@@ -728,6 +926,16 @@ export const Landscape: React.FC = () => {
         }
       }
 
+      // The light on the ranges themselves: warm at sunset, rosy at dawn, dim at night.
+      if (sunset + nightfall + dawn > 0.003) {
+        const wa = sunset * 0.11 + dawn * 0.07 + nightfall * 0.38;
+        const r = (255 * sunset * 0.11 + 246 * dawn * 0.07 + 10 * nightfall * 0.38) / Math.max(wa, 1e-6);
+        const g = (140 * sunset * 0.11 + 176 * dawn * 0.07 + 12 * nightfall * 0.38) / Math.max(wa, 1e-6);
+        const bl = (80 * sunset * 0.11 + 160 * dawn * 0.07 + 24 * nightfall * 0.38) / Math.max(wa, 1e-6);
+        ctx.fillStyle = `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(bl)}, ${wa})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
       // Seasonal particles, in front of the ranges.
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
@@ -740,7 +948,7 @@ export const Landscape: React.FC = () => {
         const gusting = pointer.inside && speed > 350 && now - pointer.t < 120;
 
         // Holding: pull particles toward the finger and slow their fall, stronger the longer the hold.
-        const holdStrength = hold ? Math.min(1, (now - hold.start) / HOLD_MS) : 0;
+        const holdStrength = hold && !inPanorama ? Math.min(1, (now - hold.start) / HOLD_MS) : 0;
         if (hold && holdStrength >= 1 && !hold.buzzed) {
           hold.buzzed = true;
           navigator.vibrate?.(8);
@@ -782,7 +990,7 @@ export const Landscape: React.FC = () => {
       }
 
       // A faint ring fills around the finger while holding (after a beat, so taps never flash it).
-      if (hold && now - hold.start > 250) {
+      if (hold && !inPanorama && now - hold.start > 250) {
         const prog = Math.min(1, (now - hold.start) / HOLD_MS);
         ctx.strokeStyle = `rgba(${mountainColorBase[0]}, ${mountainColorBase[1]}, ${mountainColorBase[2]}, ${0.18 + prog * 0.3})`;
         ctx.lineWidth = 1;
@@ -881,15 +1089,41 @@ export const Landscape: React.FC = () => {
       if (reduceMotion || e.button > 0) return;
       const { x, y } = local(e);
       hold = { start: performance.now(), x, y, cx: e.clientX, cy: e.clientY, id: e.pointerId, buzzed: false };
+      if (inPanorama) {
+        drag = { x: e.clientX, camStart: cam.tx, moved: false };
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch {
+          /* ignore */
+        }
+      }
     };
     const handlePointerMove = (e: PointerEvent) => {
+      if (drag) {
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 8) {
+          drag.moved = true;
+          hold = null;
+        }
+        if (drag.moved) cam.tx = Math.max(-w, Math.min(w, drag.camStart - dx * 1.4));
+      }
       if (!hold || e.pointerId !== hold.id) return;
       const { x, y } = local(e);
       if (Math.hypot(x - hold.x, y - hold.y) > 12) hold = null; // it's a swipe or a scroll, not a hold
     };
     const handlePointerUp = (e: PointerEvent) => {
+      if (drag) {
+        if (drag.moved) suppressClick = true;
+        drag = null;
+      }
       if (!hold || e.pointerId !== hold.id) return;
       const held = performance.now() - hold.start;
+      if (inPanorama) {
+        // In the panorama a hold moves the sun; letting go leaves it where it is.
+        if (held > 300) suppressClick = true;
+        hold = null;
+        return;
+      }
       if (held >= HOLD_MS) {
         suppressClick = true;
         // Throw the gathered particles outward, then hand off to the page-wide storm.
@@ -908,6 +1142,7 @@ export const Landscape: React.FC = () => {
     };
     const handlePointerCancel = () => {
       hold = null;
+      drag = null;
     };
     const handleContextMenu = (e: Event) => e.preventDefault();
 
@@ -950,6 +1185,19 @@ export const Landscape: React.FC = () => {
 
     const handleDeviceOrientation = (e: DeviceOrientationEvent) => {
       if (e.gamma === null || e.beta === null) return;
+      if (inPanorama) {
+        // Turning the phone looks around the range; leaning it back raises the eye-line.
+        if (e.alpha !== null) {
+          if (yaw0 === null) yaw0 = e.alpha;
+          const d = ((e.alpha - yaw0 + 540) % 360) - 180;
+          cam.tx = Math.max(-w, Math.min(w, (-d / 55) * w));
+        }
+        const angle = (screen.orientation && screen.orientation.angle) || 90;
+        const pitch = angle === 270 ? -e.gamma : e.gamma;
+        if (pitch0 === null) pitch0 = pitch;
+        cam.ty = Math.max(-0.25, Math.min(1, -(pitch - pitch0) / 35));
+        return;
+      }
       const clamp = (val: number, min: number, max: number) => Math.min(Math.max(val, min), max);
       mouse.current.targetX = clamp(e.gamma, -30, 30) / 30;
       mouse.current.targetY = clamp(e.beta - 45, -30, 30) / 30;
@@ -1010,7 +1258,7 @@ export const Landscape: React.FC = () => {
           width: '100%',
           height: '100%',
           opacity: 0.9,
-          touchAction: 'pan-y',
+          touchAction: panorama ? 'none' : 'pan-y',
           userSelect: 'none',
           WebkitUserSelect: 'none',
           WebkitTouchCallout: 'none',
@@ -1056,9 +1304,10 @@ export const Landscape: React.FC = () => {
     justifyContent: 'flex-start'
   };
 
-  const ease = [0.65, 0, 0.35, 1] as const; // slow in, slow out: a camera move, not a UI snap
-  const enterDur = reduceMotionUI ? 0 : 1.3;
-  const exitDur = reduceMotionUI ? 0 : 1.0;
+  const ease = [0.76, 0, 0.24, 1] as const; // slow in, slow out: a camera move, not a UI snap
+  const settle = [0.22, 1, 0.36, 1] as const; // long, soft landing
+  const enterDur = reduceMotionUI ? 0 : 1.5;
+  const exitDur = reduceMotionUI ? 0 : 1.15;
 
   if (panorama) {
     // Rendered into <body>: the hero's transformed wrappers would otherwise trap position: fixed.
@@ -1072,13 +1321,13 @@ export const Landscape: React.FC = () => {
               aria-hidden
               initial={{ opacity: 0 }}
               animate={{ opacity: phase === 'exit' ? 0 : 1 }}
-              transition={{ duration: phase === 'exit' ? exitDur * 0.8 : enterDur * 0.55, ease, delay: phase === 'exit' ? exitDur * 0.2 : 0 }}
+              transition={{ duration: phase === 'exit' ? exitDur * 0.7 : enterDur * 0.6, ease, delay: phase === 'exit' ? exitDur * 0.3 : 0 }}
               style={{ position: 'fixed', inset: 0, zIndex: 104, background: 'var(--bg-color)' }}
             />
             {/* The window opens from the frame's exact position to the whole screen. */}
             <motion.div
               initial={{ clipPath: inset }}
-              animate={{ clipPath: phase === 'exit' ? inset : 'inset(0px 0px 0px 0px)' }}
+              animate={{ clipPath: phase === 'exit' ? inset : 'inset(0px 0px 0px 0px round 0px)' }}
               transition={{ duration: phase === 'exit' ? exitDur : enterDur, ease }}
               onAnimationComplete={() => {
                 if (phaseRef.current === 'enter') setPhase('on');
@@ -1090,18 +1339,130 @@ export const Landscape: React.FC = () => {
               }}
               style={{ position: 'fixed', inset: 0, zIndex: 105, display: 'flex', willChange: 'clip-path' }}
             >
+              {/* Focus pull: the scene is there from the first frame, soft and slightly close, then settles sharp. */}
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: phase === 'exit' ? 0 : 1 }}
+                initial={reduceMotionUI ? false : { filter: 'blur(10px)', scale: 1.07, opacity: 1 }}
+                animate={
+                  phase === 'exit'
+                    ? { filter: 'blur(7px)', scale: 1.035, opacity: [1, 1, 0.6] }
+                    : { filter: 'blur(0px)', scale: 1, opacity: 1 }
+                }
                 transition={
                   phase === 'exit'
-                    ? { duration: exitDur * 0.35, delay: exitDur * 0.65, ease: 'easeIn' }
-                    : { duration: enterDur * 0.45, ease: 'easeOut' }
+                    ? { duration: exitDur, ease, opacity: { duration: exitDur, times: [0, 0.8, 1] } }
+                    : { duration: enterDur * 1.05, ease: settle, filter: { duration: enterDur * 0.9, ease: settle, delay: enterDur * 0.1 } }
                 }
-                style={{ position: 'absolute', inset: 0, display: 'flex' }}
+                style={{ position: 'absolute', inset: 0, display: 'flex', willChange: 'filter, transform' }}
               >
                 {inner}
               </motion.div>
+
+              {/* Postcard: shutter, flash, and the print sliding away */}
+              {phase === 'on' && (
+                <motion.button
+                  aria-label="Print a postcard of this range"
+                  onClick={takePostcard}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, delay: 0.8 }}
+                  whileTap={{ scale: 0.9 }}
+                  style={{
+                    position: 'absolute',
+                    right: '1.25rem',
+                    bottom: '1.1rem',
+                    width: 46,
+                    height: 46,
+                    borderRadius: '50%',
+                    border: '1.5px solid var(--text-primary)',
+                    background: 'color-mix(in srgb, var(--bg-color) 55%, transparent)',
+                    backdropFilter: 'blur(6px)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  <span style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--text-primary)', opacity: 0.85 }} />
+                </motion.button>
+              )}
+              <AnimatePresence>
+                {flashKey > 0 && (
+                  <motion.div
+                    key={`flash-${flashKey}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 0.85, 0] }}
+                    transition={{ duration: 0.5, times: [0, 0.15, 1] }}
+                    style={{ position: 'absolute', inset: 0, background: '#fff', pointerEvents: 'none' }}
+                  />
+                )}
+              </AnimatePresence>
+              {printUrl && (
+                <motion.img
+                  key={printUrl}
+                  src={printUrl}
+                  alt=""
+                  initial={{ opacity: 0, scale: 0.7, rotate: 0, y: 0 }}
+                  animate={{ opacity: [0, 1, 1, 0], scale: [0.7, 0.5, 0.5, 0.46], rotate: [0, -4, -4, -7], y: ['0%', '0%', '0%', '70%'] }}
+                  transition={{ duration: 2.6, times: [0, 0.2, 0.72, 1], ease: 'easeInOut' }}
+                  onAnimationComplete={() => {
+                    const u = printUrl;
+                    setPrintUrl(null);
+                    setTimeout(() => URL.revokeObjectURL(u), 30000);
+                  }}
+                  style={{
+                    position: 'absolute',
+                    left: '50%',
+                    top: '50%',
+                    width: '100%',
+                    marginLeft: '-50%',
+                    marginTop: '-28%',
+                    pointerEvents: 'none',
+                    borderRadius: 3,
+                    boxShadow: '0 18px 40px rgba(0,0,0,0.28)',
+                  }}
+                />
+              )}
+
+              {/* iPhone: one tap to let the panorama follow the phone */}
+              {phase === 'on' && needsMotionPermission && !motionGranted && (
+                <motion.button
+                  onClick={askMotion}
+                  className="meta-tiny"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.8, delay: 1.2 }}
+                  style={{
+                    position: 'absolute',
+                    left: '50%',
+                    bottom: '1.4rem',
+                    transform: 'translateX(-50%)',
+                    border: '1px solid var(--text-tertiary)',
+                    borderRadius: 999,
+                    padding: '0.55rem 1rem',
+                    background: 'color-mix(in srgb, var(--bg-color) 60%, transparent)',
+                    backdropFilter: 'blur(6px)',
+                    color: 'var(--text-primary)',
+                    letterSpacing: '0.12em',
+                    cursor: 'pointer',
+                  }}
+                >
+                  TAP TO LOOK AROUND
+                </motion.button>
+              )}
+
+              {/* A quiet hint, after the title card */}
+              {phase === 'on' && (
+                <motion.span
+                  className="meta-tiny"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 1, 1, 0] }}
+                  transition={{ duration: 5, times: [0, 0.15, 0.8, 1], delay: 4.8 }}
+                  style={{ position: 'absolute', left: '1.5rem', top: '1.25rem', letterSpacing: '0.14em', pointerEvents: 'none', textTransform: 'none' }}
+                >
+                  turn or drag to look around · hold to move the sun
+                </motion.span>
+              )}
 
               {/* A title card, like the end of an opening shot. */}
               {phase === 'on' && (
@@ -1130,7 +1491,7 @@ export const Landscape: React.FC = () => {
       style={frameBox}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={back ? { duration: 0.6, ease: 'easeOut' } : { duration: 1.5, delay: 0.2 }}
+      transition={back ? { duration: 0.45, ease: 'easeOut' } : { duration: 1.5, delay: 0.2 }}
       onAnimationComplete={() => (returning.current = false)}
     >
       {inner}

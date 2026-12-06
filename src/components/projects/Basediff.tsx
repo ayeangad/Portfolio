@@ -107,7 +107,7 @@ export const Basediff: React.FC = () => {
   const isDiff = view === 'diff';
 
   return (
-    <section style={{ position: 'relative', paddingBottom: '25vh' }}>
+    <section className="work-section" style={{ position: 'relative' }}>
       <ProjectHeader
         index="002"
         title="basediff"
@@ -123,7 +123,7 @@ export const Basediff: React.FC = () => {
         gained 11 points and broke 13% of tickets, six times the noise. Net accuracy hid it.
       </ProjectHeader>
 
-      <div className="grid-container" style={{ marginTop: isMobile ? '4rem' : 'clamp(8vh, 15vh, 20vh)' }}>
+      <div className="grid-container work-figure" style={{ marginTop: isMobile ? '2.75rem' : 'clamp(8vh, 15vh, 20vh)' }}>
         <div ref={figRef} style={{ gridColumn: '2 / span 10', width: '100%', maxWidth: 820, margin: '0 auto' }}>
           {isMobile ? (
             <MobileDiff view={view} inView={inView} onNext={() => pick(view === 'old' ? 'new' : view === 'new' ? 'diff' : 'old')} />

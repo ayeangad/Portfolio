@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
+import { ProjectHeader } from './ProjectHeader';
 
 export const CentralisedExchange: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -18,104 +19,20 @@ export const CentralisedExchange: React.FC = () => {
   return (
     <section 
       ref={containerRef}
-      style={{ position: 'relative', paddingBottom: '25vh' }}
+      className="work-section" style={{ position: 'relative' }}
     >
       
-      {/* Tiny page number metadata */}
-      <motion.div 
-        style={{ position: 'absolute', top: 0, right: '5vw' }}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: easeLuxury }}
+      <ProjectHeader
+        index="006"
+        title="Centralised Exchange"
+        href="https://github.com/ayeangad/Centralised-Exchange"
+        kicker="Matching Engine"
       >
-        <span className="meta-tiny">006</span>
-      </motion.div>
-
-      <div className="grid-container">
-        
-        <div style={{ gridColumn: '2 / span 4', position: 'relative' }}>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.8, delay: 0, ease: easeLuxury }}
-          >
-            <motion.p 
-              className="meta-tiny" 
-              style={{ position: 'absolute', left: '-3rem', top: '0.5rem' }}
-            >
-              006
-            </motion.p>
-            <div style={{ marginBottom: '0.5rem' }}>
-              <motion.a 
-                href="https://github.com/ayeangad/Centralised-Exchange" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                style={{ 
-                  textDecoration: 'none', 
-                  color: 'var(--text-primary)',
-                  display: 'inline-flex',
-                  alignItems: 'baseline',
-                  position: 'relative',
-                  cursor: 'pointer'
-                }}
-                whileHover="hover"
-                initial="rest"
-                animate="rest"
-              >
-                <motion.h2 
-                  className="text-display" 
-                  style={{ fontSize: '2rem', margin: 0 }}
-                  variants={{ 
-                    rest: { y: 0, filter: "brightness(1)" }, 
-                    hover: { y: -1, filter: "brightness(1.15)" } 
-                  }}
-                  transition={{ duration: 0.2, ease: easeLuxury }}
-                >
-                  Centralised Exchange
-                </motion.h2>
-                <motion.span 
-                  variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }} 
-                  transition={{ duration: 0.2, ease: easeLuxury }}
-                  style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
-                >
-                  ↗
-                </motion.span>
-              </motion.a>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.8, delay: 0.05, ease: easeLuxury }}
-          >
-            <p className="meta-label">Matching Engine</p>
-            <p className="meta-tiny" style={{ marginTop: '2.5rem', color: 'var(--text-tertiary)' }}>2026</p>
-          </motion.div>
-
-        </div>
-
-        <div style={{ gridColumn: '7 / span 5' }}>
-          <motion.p 
-            className="text-body-dense" 
-            style={{ color: 'var(--text-secondary)' }}
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: easeLuxury }}
-          >
-            Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.
-          </motion.p>
-        </div>
-
-      </div>
+        Exploring the architecture behind modern exchanges through a spot and perpetual matching engine.
+      </ProjectHeader>
 
       {/* Dynamic Information Architecture */}
-      <div className="grid-container" style={{ marginTop: 'clamp(10vh, 20vh, 25vh)' }} ref={svgRef}>
+      <div className="grid-container work-figure" style={{ marginTop: 'clamp(10vh, 20vh, 25vh)' }} ref={svgRef}>
         <div style={{ gridColumn: '2 / span 10', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           
           {!isMobile ? (

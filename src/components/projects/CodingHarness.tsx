@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { easeLuxury } from '../../utils/animations';
+import { ArrowUpRight } from '../ArrowUpRight';
 
 export const CodingHarness: React.FC = () => {
   return (
@@ -59,7 +60,7 @@ export const CodingHarness: React.FC = () => {
                   transition={{ duration: 0.2, ease: easeLuxury }}
                   style={{ fontSize: '1.25rem', marginLeft: '0.5rem', fontWeight: 300, y: -2 }}
                 >
-                  ↗
+                  <ArrowUpRight size="0.75em" />
                 </motion.span>
               </motion.a>
             </div>

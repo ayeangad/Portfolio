@@ -657,3 +657,32 @@ body {
   20% { opacity: 0.9; }
   100% { transform: translateY(-15px); opacity: 0; }
 }
+
+/* Selected Work rhythm: space after each project, and the divider between them. */
+.work-section {
+  padding-bottom: 25vh;
+}
+
+.work-divider {
+  height: clamp(10vh, 20vh, 200px);
+}
+
+@media (max-width: 768px) {
+  .work-section {
+    padding-bottom: 13vh;
+  }
+
+  .work-divider {
+    height: 16vh;
+  }
+
+  .selected-work-title {
+    font-size: 1.9rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .work-figure {
+    margin-top: 2.75rem !important;
+  }
+}

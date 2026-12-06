@@ -13,7 +13,7 @@ let dividerCount = 0;
 export const WorkDivider: React.FC = () => {
   const [seed] = React.useState(() => ++dividerCount);
   return (
-  <div className="grid-container" aria-hidden style={{ height: 'clamp(10vh, 20vh, 200px)' }}>
+  <div className="grid-container work-divider" aria-hidden>
     <div style={{ gridColumn: '2 / span 10', position: 'relative', alignSelf: 'start' }}>
       <ChristmasLights seed={seed} />
       <NewYearFuse />
