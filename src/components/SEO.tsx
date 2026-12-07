@@ -45,11 +45,14 @@ export const SEO: React.FC<SEOProps> = ({
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://ayeangad.xyz/#person",
     "name": "Angad Sankhla",
     "alternateName": "Ayeangad",
     "url": "https://ayeangad.xyz/",
     "image": "https://ayeangad.xyz/og-image.png",
-    "jobTitle": "Engineer",
+    "jobTitle": "Applied AI Engineer",
+    "worksFor": { "@type": "Organization", "name": "Urumi AI", "url": "https://urumi.ai/" },
+    "knowsAbout": ["Retrieval systems", "AI infrastructure", "LLM evaluation", "Context engineering", "Distributed systems"],
     "description": "Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation.",
     "sameAs": [
       "https://github.com/ayeangad",

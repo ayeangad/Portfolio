@@ -1,25 +1,40 @@
 # Angad Sankhla
 
-> Applied AI Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation.
+> Angad Sankhla is an Applied AI Engineer working on retrieval systems, AI infrastructure, and LLM evaluation. This site (ayeangad.xyz) is his portfolio: selected projects, technical writing, a code archive, and his resume.
 
-This file provides information for LLMs parsing this portfolio.
+Angad currently works on applied AI at Urumi AI. His work centres on measuring whether AI systems actually work: pre-registered evaluations, paired regression gates for model swaps, retrieval benchmarks, and specialist models trained from production traces. He is the second-largest contributor to [Otta](https://github.com/UrumiAI/otta.sh), an open-source commerce layer for Cloudflare's EmDash CMS.
 
-## Navigation
-- Resume: https://ayeangad.xyz/resume
-- Writing: https://ayeangad.xyz/writing
-- Code Archive: https://ayeangad.xyz/archive
+## Pages
 
-## Projects & Research
-- Tacit Routes (https://github.com/ayeangad/tacit-routes): A 147k-weight model that predicts how Amazon drivers order their stops, beating Claude Opus 5.5 used as the model in a pre-registered evaluation.
-- Check and Retry (https://github.com/ayeangad/check-and-retry): What self-checking and retrying does for image-workflow agents on real ComfyUI.
-- basediff (https://github.com/ayeangad/basediff): Paired regression gate for swapping the model under a working system.
-- Trace-to-Specialist (https://github.com/ayeangad/Trace-to-Specialist): Trace mining, model routing, and SFT + GRPO specialist training.
-- CacheSpeech (https://github.com/ayeangad/CacheSpeech): Cache-aware streaming ASR inference study.
-- ContextOS (https://github.com/ayeangad/ContextOS): Token-budget-aware context orchestration and retrieval for long-horizon LLM agents.
-- Retrieval Arena (https://ayeangad.xyz/writing/retrieval-arena): An evaluation framework comparing chunking and retrieval strategies.
-- Centralised Exchange: Matching engine for spot and perpetual markets.
+- [Home](https://ayeangad.xyz/): Overview, bio, and selected work.
+- [Resume](https://ayeangad.xyz/resume): Experience, skills, and projects.
+- [Resume (PDF)](https://ayeangad.xyz/resume/Angad_Sankhla_Resume.pdf): Downloadable one-page resume.
+- [Writing](https://ayeangad.xyz/writing): Technical articles on retrieval, agents, and AI engineering.
+- [Code Archive](https://ayeangad.xyz/archive): Open-source projects, experiments, and explorations.
 
-## Links
-- GitHub: https://github.com/ayeangad
-- LinkedIn: https://linkedin.com/in/angad-sankhla
-- Twitter: https://twitter.com/ayeangad
+## Writing
+
+- [What Actually Deserves to Be in the Context Window](https://ayeangad.xyz/writing/context-os): Lessons from building ContextOS, a hybrid retrieval and planning pipeline for context engineering and agent memory.
+- [What I Learned Building an Evaluation Framework for RAG](https://ayeangad.xyz/writing/retrieval-arena): Comparing BM25, vector search, hybrid retrieval, and LLM-as-a-judge under identical conditions.
+
+## Projects
+
+- [Tacit Routes](https://github.com/ayeangad/tacit-routes): A 147k-weight model that predicts how Amazon drivers order their stops, beating Claude Opus 5.5 in a pre-registered evaluation.
+- [Check and Retry](https://github.com/ayeangad/check-and-retry): What self-checking and retrying does for image-workflow agents on real ComfyUI.
+- [basediff](https://github.com/ayeangad/basediff): Paired regression gate for swapping the model under a working system.
+- [Trace-to-Specialist](https://github.com/ayeangad/Trace-to-Specialist): Trace mining, model routing, and SFT + GRPO specialist training.
+- [CacheSpeech](https://github.com/ayeangad/CacheSpeech): Cache-aware streaming ASR inference study.
+- [ContextOS](https://github.com/ayeangad/ContextOS): Token-budget-aware context orchestration and retrieval for long-horizon LLM agents.
+- [Retrieval Arena](https://ayeangad.xyz/writing/retrieval-arena): An evaluation framework comparing chunking and retrieval strategies.
+
+## Contact
+
+- [GitHub](https://github.com/ayeangad): Source code for all projects.
+- [LinkedIn](https://linkedin.com/in/angad-sankhla): Professional profile.
+- [X / Twitter](https://twitter.com/ayeangad): @ayeangad
+
+## Optional
+
+- [RSS feed](https://ayeangad.xyz/rss.xml): Feed of new writing.
+- [Sitemap](https://ayeangad.xyz/sitemap.xml): All indexable pages.
+- [humans.txt](https://ayeangad.xyz/humans.txt): Site credits.

@@ -11,9 +11,52 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Dynamic SEO metadata is injected via react-helmet-async -->
+    <title data-static-seo>Angad Sankhla — Engineer</title>
+    <!-- Static fallback metadata for crawlers, link-preview scrapers and AI agents that don't run JS.
+         Tagged data-static-seo and removed in main.tsx so react-helmet-async owns per-page tags at runtime. -->
+    <meta data-static-seo name="description" content="Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation. Explore my portfolio, projects, writing, and resume." />
+    <link data-static-seo rel="canonical" href="https://ayeangad.xyz/" />
+    <meta data-static-seo property="og:title" content="Angad Sankhla — Engineer" />
+    <meta data-static-seo property="og:description" content="Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation." />
+    <meta data-static-seo property="og:url" content="https://ayeangad.xyz/" />
+    <meta data-static-seo property="og:type" content="website" />
+    <meta data-static-seo property="og:image" content="https://ayeangad.xyz/og-image.png" />
+    <meta data-static-seo property="og:site_name" content="Angad Sankhla" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
+    <meta data-static-seo name="twitter:site" content="@ayeangad" />
+    <meta data-static-seo name="twitter:title" content="Angad Sankhla — Engineer" />
+    <meta data-static-seo name="twitter:description" content="Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation." />
+    <meta data-static-seo name="twitter:image" content="https://ayeangad.xyz/og-image.png" />
+    <meta name="author" content="Angad Sankhla" />
+    <link rel="author" href="/humans.txt" />
+    <!-- Machine-readable site summary for LLMs and agents (https://llmstxt.org) -->
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
+    <script data-static-seo type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://ayeangad.xyz/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://ayeangad.xyz/#person",
+          "name": "Angad Sankhla",
+          "alternateName": "Ayeangad",
+          "url": "https://ayeangad.xyz/",
+          "image": "https://ayeangad.xyz/og-image.png",
+          "jobTitle": "Applied AI Engineer",
+          "worksFor": { "@type": "Organization", "name": "Urumi AI", "url": "https://urumi.ai/" },
+          "knowsAbout": ["Retrieval systems", "AI infrastructure", "LLM evaluation", "Context engineering", "Distributed systems"],
+          "sameAs": [
+            "https://github.com/ayeangad",
+            "https://linkedin.com/in/angad-sankhla",
+            "https://twitter.com/ayeangad"
+          ]
+        }
+      }
+    </script>
     <script>
       (function() {
         try {
@@ -33,6 +76,34 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Angad Sankhla — Applied AI Engineer</h1>
+        <p>Engineer specializing in retrieval systems, AI infrastructure, and LLM evaluation. Currently at <a href="https://urumi.ai/">Urumi AI</a>.</p>
+        <nav aria-label="Site">
+          <ul>
+            <li><a href="/resume">Resume</a> (<a href="/resume/Angad_Sankhla_Resume.pdf">PDF</a>)</li>
+            <li><a href="/writing">Writing</a></li>
+            <li><a href="/archive">Code archive</a></li>
+            <li><a href="/llms.txt">llms.txt — machine-readable summary</a></li>
+          </ul>
+        </nav>
+        <h2>Writing</h2>
+        <ul>
+          <li><a href="/writing/context-os">What Actually Deserves to Be in the Context Window</a></li>
+          <li><a href="/writing/retrieval-arena">What I Learned Building an Evaluation Framework for RAG</a></li>
+        </ul>
+        <h2>Selected projects</h2>
+        <ul>
+          <li><a href="https://github.com/ayeangad/tacit-routes">Tacit Routes</a> — a 147k-weight model predicting how delivery drivers order their stops.</li>
+          <li><a href="https://github.com/ayeangad/basediff">basediff</a> — paired regression gate for swapping the model under a working system.</li>
+          <li><a href="https://github.com/ayeangad/check-and-retry">Check and Retry</a> — self-checking and retrying for image-workflow agents.</li>
+          <li><a href="https://github.com/ayeangad/Trace-to-Specialist">Trace-to-Specialist</a> — trace mining, model routing, SFT + GRPO specialists.</li>
+          <li><a href="https://github.com/ayeangad/ContextOS">ContextOS</a> — token-budget-aware context orchestration for LLM agents.</li>
+        </ul>
+        <p><a href="https://github.com/ayeangad">GitHub</a> · <a href="https://linkedin.com/in/angad-sankhla">LinkedIn</a> · <a href="https://twitter.com/ayeangad">X / Twitter</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
