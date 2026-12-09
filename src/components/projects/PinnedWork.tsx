@@ -35,7 +35,13 @@ const SAME_DIR_COOLDOWN_MS = 250;
  */
 const EDGE_HOLD_MS = 700;
 /** How far onto the screen the stage must be before a scroll toward it docks the page. */
-const DOCK_ZONE = 0.6;
+const DOCK_ZONE = 0.3;
+/*
+ * How far a trackpad gesture must travel (px) before it counts as a deliberate scroll: a step, the
+ * glide into the stage, or the glide out. Below this, a brush of the trackpad does nothing. Mouse
+ * wheel notches (and keys) count at once.
+ */
+const INTENT_PX = 64;
 const DOCK_MS = 950;
 
 /*
@@ -49,10 +55,12 @@ const makeGestureDetector = () => {
   let acc = 0;
   let fired = false;
   let decaying = false;
+  let lastWasDiscrete = false;
   const detect = (delta: number, t: number, discrete: boolean) => {
     if (!Number.isFinite(delta) || delta === 0) return 0;
     const dir = Math.sign(delta);
     const mag = Math.abs(delta);
+    lastWasDiscrete = discrete;
     const wheelClick = mag >= 40 && mag === lastMag && t - lastT >= 32;
     const newPush = decaying && mag >= 12 && mag > 1.6 * lastMag;
     if (discrete || wheelClick || t - lastT > 100 || dir !== lastDir || newPush) {
@@ -66,12 +74,14 @@ const makeGestureDetector = () => {
     lastT = t;
     lastMag = mag;
     acc += delta;
-    if (!fired && (discrete || Math.abs(acc) > 22)) {
+    if (!fired && (discrete || Math.abs(acc) > INTENT_PX)) {
       fired = true;
       return dir;
     }
     return 0;
   };
+  /** How far the current gesture has travelled, or Infinity for wheel notches. */
+  const travel = () => (lastWasDiscrete ? Infinity : Math.abs(acc));
   /** Mark the current gesture as used, so its momentum can't also take a step. */
   const consume = () => {
     fired = true;
@@ -80,7 +90,7 @@ const makeGestureDetector = () => {
   const release = () => {
     fired = false;
   };
-  return { detect, consume, release };
+  return { detect, consume, release, travel };
 };
 
 // Docking starts at speed (it continues a scroll already in motion) and settles softly.
@@ -201,7 +211,7 @@ export const PinnedWork: React.FC = () => {
 
   useEffect(() => {
     if (!WHEEL_STEPPING) return;
-    const { detect, consume, release } = makeGestureDetector();
+    const { detect, consume, release, travel } = makeGestureDetector();
     let lastStepT = -Infinity;
     let lastStepDir = 0;
     const rect = () => trackRef.current!.getBoundingClientRect();
@@ -237,6 +247,8 @@ export const PinnedWork: React.FC = () => {
       const dock = dockTarget(dir);
       if (dock !== null) {
         e.preventDefault();
+        // Glide in only on a deliberate scroll; a brush of the trackpad near the stage does nothing.
+        if (travel() < INTENT_PX) return;
         consume();
         lastStepT = e.timeStamp;
         lastStepDir = dir;
@@ -383,7 +395,7 @@ export const PinnedWork: React.FC = () => {
                       <Overview onPick={(j) => goTo(FIRST_BEAT[j])} shared={pi === 0 && calm} away={pi} arriving={handoff && pi === 0 ? handoffProject.current : null} />
                     ) : (
                       p.Figure && (
-                        <FitBox>
+                        <FitBox top>
                           <p.Figure step={stepFor.current[i]} />
                         </FitBox>
                       )

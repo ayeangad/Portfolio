@@ -658,7 +658,7 @@ body {
 
 /* ---- left column ---- */
 .pw-copy-col {
-  grid-column: 2 / span 5;
+  grid-column: 1 / span 4;
   grid-row: 2;
   position: relative;
   display: grid;
@@ -670,7 +670,7 @@ body {
   position: relative;
   display: grid;
   /* clips the titles sliding in and out, but leaves room on the left for the hanging number */
-  clip-path: inset(-0.3rem -0.3rem -0.3rem -4.5rem);
+  clip-path: inset(-0.3rem -0.3rem -0.3rem -3.2rem);
 }
 
 /* every title sits in the same cell, so the box is as tall as the tallest one: nothing is cut off */
@@ -694,7 +694,7 @@ body {
 }
 
 .pw-kicker {
-  margin: 0 0 1.1rem -3.6rem;
+  margin: 0 0 1.1rem -2.5rem;
 }
 
 .pw-kicker-intro {
@@ -794,18 +794,17 @@ body {
 
 /* ---- right column ---- */
 .pw-figures {
-  grid-column: 7 / span 6;
-  grid-row: 1 / span 2;
+  /* the full width to the right edge (aligned with the navigation, like the text on the left),
+   * with an empty column between text and figure for breathing room */
+  grid-column: 6 / span 7;
+  /* hangs from the same line as the project name, and stops well clear of the progress line,
+   * so every step is the same composed spread */
+  grid-row: 2;
   position: relative;
-  margin-top: max(13vh, 120px); /* clear of the navigation's fade, even on short screens */
+  margin-top: 0.35rem;
+  margin-bottom: 6vh;
 }
 
-/* 7. wide screens: the figure column reaches into the page margin, so figures can grow */
-@media (min-width: 1600px) {
-  .pw-figures {
-    margin-right: calc((1400px - 100vw) / 2 + 2vw);
-  }
-}
 
 .pw-figure {
   position: absolute;
@@ -836,7 +835,7 @@ body {
 
 /* ---- bottom index ---- */
 .pw-index {
-  grid-column: 2 / span 11;
+  grid-column: 1 / span 12;
   grid-row: 3;
   align-self: center;
   display: grid;
@@ -924,6 +923,17 @@ body {
 }
 
 /* ---- stage figures (StageFigures.tsx) ---- */
+/* desktop: the smallest chart labels a touch larger, so they stay readable in the figure column */
+.pw-figure .sf-svg text[font-size='10'],
+.pw-figure .sf-svg text[font-size='10.5'] {
+  font-size: 12px;
+}
+
+.pw-figure .sf-svg text[font-size='9'],
+.pw-figure .sf-svg text[font-size='8.5'] {
+  font-size: 11px;
+}
+
 .sf {
   display: grid;
   gap: 1.6rem;
@@ -1247,12 +1257,12 @@ body {
 .pw-name {
   display: inline-flex;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.8rem;
   white-space: nowrap;
 }
 
 .pw-name em {
-  width: 2.6rem;
+  width: 1.7rem;
   flex-shrink: 0;
   font-style: normal;
   font-family: var(--font-mono);

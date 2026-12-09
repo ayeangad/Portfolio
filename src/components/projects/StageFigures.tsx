@@ -288,7 +288,7 @@ export const TraceFigure: React.FC<StageFigureProps> = ({ step, narrow }) => {
   // phones: a tighter grid, so the whole drawing (and its type) renders larger
   const LABEL_W = narrow ? 46 : 64;
   const CELL_W = narrow ? 108 : 150;
-  const CELL_H = narrow ? 98 : 122;
+  const CELL_H = narrow ? 98 : 104;
   const HEAD = 36;
   const R = 27;
   const W = LABEL_W + CELL_W * 3;
@@ -509,9 +509,9 @@ export const CacheFigure: React.FC<StageFigureProps> = ({ step }) => {
   const s = Math.min(step, 2);
   const frames = useTween(s === 0 ? 0 : s === 1 ? 394 : 98);
   const BW = 54;
-  const BH = 22;
+  const BH = 19;
   const GX = 12;
-  const GY = 5;
+  const GY = 4;
   const X0 = 70;
   const baseY = 300;
   const W = X0 + CHUNKS * (BW + GX);
@@ -528,7 +528,7 @@ export const CacheFigure: React.FC<StageFigureProps> = ({ step }) => {
   return (
     <div className="sf">
       <StepLabels id="cache" labels={['AUDIO IN CHUNKS', 'RE-ENCODE EVERYTHING', 'REUSE THE CACHE']} active={s} />
-      <svg viewBox={`0 0 ${W} 380`} className="sf-svg" aria-label="Encoder work per streaming update, with and without a cache">
+      <svg viewBox={`0 110 ${W} 270`} className="sf-svg" aria-label="Encoder work per streaming update, with and without a cache">
         {/* the audio, split into chunks */}
         {wave.map((w, i) => (
           <line key={i} x1={w.x} x2={w.x} y1={344 - w.a} y2={344 + w.a} stroke="var(--text-secondary)" strokeWidth={1} strokeOpacity={0.7} />
