@@ -1,8 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from './ThemeContext';
+import { scrollToTop } from '../utils/scrollToTop';
 
 const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) => {
   return (
@@ -20,8 +21,15 @@ const NavLink = ({ to, children }: { to: string, children: React.ReactNode }) =>
 };
 
 const LogoLink = ({ to }: { to: string }) => {
+  const { pathname } = useLocation();
+  // Already home: the logo takes you back to the top instead of reloading the page.
+  const onClick = (e: React.MouseEvent) => {
+    if (pathname !== to || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    scrollToTop();
+  };
   return (
-    <Link to={to} className="nav-link" aria-label="Home" style={{ display: 'flex', alignItems: 'center' }}>
+    <Link to={to} onClick={onClick} className="nav-link" aria-label="Home" style={{ display: 'flex', alignItems: 'center' }}>
       <motion.span
         style={{ color: 'var(--text-primary)', display: 'inline-block', opacity: 0.5 }}
         whileHover={{ opacity: 1, y: -1 }}
@@ -134,7 +142,6 @@ export const Navigation: React.FC = () => {
               background: 'none',
               border: 'none',
               cursor: 'pointer',
-              outline: 'none',
               color: 'var(--text-primary)',
               position: 'relative',
               width: '24px',

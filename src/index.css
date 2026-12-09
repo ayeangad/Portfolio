@@ -6,7 +6,7 @@
   --bg-color: var(--bg-edge);
   --text-primary: #1A1816;
   --text-secondary: #78736E;
-  --text-tertiary: #A6A19C;
+  --text-tertiary: #97928C;
 
   /* Typography Scale */
   --font-sans: "Suisse Int'l", "Neue Haas Grotesk Display Pro", "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -27,7 +27,7 @@
   /* Soft off-white */
   --text-secondary: #8A8A88;
   /* Muted grey */
-  --text-tertiary: #525250;
+  --text-tertiary: #6C6C69;
   /* Deeper grey */
 }
 
@@ -90,8 +90,6 @@ a {
   color: inherit;
   text-decoration: none;
 }
-
-
 
 /* Typography Utilities */
 .text-display {
@@ -207,27 +205,6 @@ a {
     max-width: 100%;
   }
 
-  /* Order overriding for Hero */
-  .mobile-order-first {
-    order: -1 !important;
-    justify-content: center !important;
-    align-items: center !important;
-  }
-
-  .mobile-text-center {
-    align-items: center !important;
-    text-align: center !important;
-  }
-
-  .mobile-divider {
-    display: block;
-    width: 100%;
-    height: 1px;
-    background-color: var(--text-tertiary);
-    opacity: 0.2;
-    margin: 3rem 0;
-  }
-
   .email-break {
     word-break: break-word;
     font-size: clamp(1.2rem, 8vw, 2rem) !important;
@@ -239,7 +216,7 @@ a {
   }
 
   .contact-links a {
-    padding: 0.5rem;
+    padding: 0.7rem 0.5rem;
     /* Larger tap targets */
   }
 
@@ -285,18 +262,10 @@ a {
   }
 }
 
-/* Hide divider on desktop */
+/* Phone-only line breaks stay off on desktop */
 @media (min-width: 769px) {
-  .mobile-divider {
-    display: none;
-  }
-
   .mobile-break {
     display: none;
-  }
-
-  .mobile-only {
-    display: none !important;
   }
 }
 
@@ -329,16 +298,8 @@ textarea {
   height: clamp(25vh, 40vh, 350px);
 }
 
-.spacer-huge {
-  height: clamp(15vh, 30vh, 250px);
-}
-
 .spacer-large {
   height: clamp(10vh, 20vh, 200px);
-}
-
-.spacer-medium {
-  height: clamp(5vh, 10vh, 100px);
 }
 
 .logo-svg {
@@ -371,10 +332,6 @@ textarea {
   color: var(--text-secondary);
   max-width: 65ch;
   /* Ensure good line length universally */
-}
-
-.archive-row:hover .archive-details {
-  opacity: 1 !important;
 }
 
 /* Hide scrollbar for extreme minimalism */
@@ -657,31 +614,1214 @@ body {
   100% { transform: translateY(-15px); opacity: 0; }
 }
 
-/* Selected Work rhythm: space after each project, and the divider between them. */
-.work-section {
-  padding-bottom: 25vh;
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.work-divider {
-  height: clamp(10vh, 20vh, 200px);
+/* ------------------------------------------------------------------
+ * Pinned Selected Work (preview: ?work=pinned)
+ * A 100vh stage sticks inside a tall section; one scroll gesture = one beat.
+ * No background of its own: the page's paper runs straight through it.
+ * ------------------------------------------------------------------ */
+.pw {
+  position: relative;
+  --pw-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --pw-ease-media: cubic-bezier(0.457, -0.002, 0.761, 1.011);
+  --pw-accent: var(--candle, #b8893f);
+}
+
+.pw-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* Same 12 columns as the hero and Bio, so the name, 001 — THESIS and this all share column 2. */
+.pw-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 22vh minmax(0, 1fr) 14vh;
+  column-gap: 2rem;
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 5vw;
+}
+
+/* ---- left column ---- */
+.pw-copy-col {
+  grid-column: 2 / span 5;
+  grid-row: 2;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.pw-titles {
+  position: relative;
+  display: grid;
+  /* clips the titles sliding in and out, but leaves room on the left for the hanging number */
+  clip-path: inset(-0.3rem -0.3rem -0.3rem -4.5rem);
+}
+
+/* every title sits in the same cell, so the box is as tall as the tallest one: nothing is cut off */
+.pw-title {
+  grid-area: 1 / 1;
+  align-self: stretch; /* every title is as tall as the box, so each slide clears it completely */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, calc(var(--pw-offset, 0) * 105%), 0);
+  /* the leaving title fades as it goes, the arriving one firms up as it lands: they never mix */
+  transition: transform 0.9s var(--pw-ease), opacity 0.3s ease, visibility 0s linear 0.9s;
+}
+
+.pw-title.is-current {
+  visibility: visible;
+  opacity: 1;
+  transition: transform 0.9s var(--pw-ease), opacity 0.5s ease 0.38s, visibility 0s linear 0s;
+}
+
+.pw-kicker {
+  margin: 0 0 1.1rem -3.6rem;
+}
+
+.pw-kicker-intro {
+  display: inline-block;
+  margin-left: 3.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.pw-title h3 {
+  font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+  color: var(--text-primary);
+  max-width: 15.5em;
+  text-wrap: balance;
+}
+
+.pw-title--intro {
+  justify-content: flex-end;
+}
+
+.pw-title--intro h3 {
+  font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.pw-copies {
+  position: relative;
+  margin-top: 2.4rem;
+  margin-bottom: 1.5rem;
+  overflow: clip;
+  overflow-clip-margin: 0.4rem;
+}
+
+.pw-statement {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  font-size: clamp(1.02rem, 1.2vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  max-width: 28em;
+  opacity: 0;
+  transform: translate3d(0, calc(var(--pw-offset, 0) * 62vh), 0);
+  transition: transform 0.9s var(--pw-ease), opacity 0.3s ease, visibility 0s linear 0.9s;
+}
+
+.pw-statement.is-current {
+  visibility: visible;
+  opacity: 1;
+  transition: transform 0.9s var(--pw-ease), opacity 0.5s ease 0.38s, visibility 0s linear 0s;
+}
+
+.pw-foot {
+  position: relative;
+  height: 3.6rem;
+}
+
+.pw-foot-item {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.pw-foot-item.is-current {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.8s ease 0.45s;
+}
+
+.pw-foot a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.pw-foot a:hover {
+  color: var(--text-primary);
+}
+
+/* ---- right column ---- */
+.pw-figures {
+  grid-column: 7 / span 6;
+  grid-row: 1 / span 2;
+  position: relative;
+  margin-top: max(13vh, 120px); /* clear of the navigation's fade, even on short screens */
+}
+
+/* 7. wide screens: the figure column reaches into the page margin, so figures can grow */
+@media (min-width: 1600px) {
+  .pw-figures {
+    margin-right: calc((1400px - 100vw) / 2 + 2vw);
+  }
+}
+
+.pw-figure {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0);
+  transition: clip-path 0.6s var(--pw-ease-media) 0.1s;
+}
+
+.pw-figure.is-past {
+  clip-path: inset(0 0 100% 0);
+}
+
+.pw-figure.is-future {
+  clip-path: inset(100% 0 0 0);
+}
+
+.pw-fit {
+  position: absolute;
+  inset: 0;
+}
+
+.pw-fit-inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+
+/* ---- bottom index ---- */
+.pw-index {
+  grid-column: 2 / span 11;
+  grid-row: 3;
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 1.25rem;
+}
+
+.pw-index button {
+  display: grid;
+  gap: 0.8rem;
+  text-align: left;
+  font: inherit;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+
+.pw-index-segs {
+  display: flex;
+  gap: 4px;
+}
+
+.pw-index-segs i {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.pw-index-segs i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--text-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--pw-ease);
+}
+
+.pw-index-segs i.is-done::after {
+  transform: scaleX(1);
+}
+
+/* the one accent: the segment you're on glows like the landscape's sun */
+.pw-index button.is-current .pw-index-segs i.is-done:last-of-type::after,
+.pw-index button.is-current .pw-index-segs i.is-done:has(+ i:not(.is-done))::after {
+  background: var(--pw-accent);
+}
+
+.pw-index-name {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+  color: var(--text-tertiary);
+  transition: color 0.5s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pw-index-name em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+.pw-index button:hover .pw-index-name,
+.pw-index button.is-past .pw-index-name {
+  color: var(--text-secondary);
+}
+
+.pw-index button.is-current .pw-index-name {
+  color: var(--text-primary);
+}
+
+.pw-index button:focus-visible {
+  outline: 1px solid var(--text-secondary);
+  outline-offset: 4px;
+}
+
+/* ---- stage figures (StageFigures.tsx) ---- */
+.sf {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.sf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sf-labels {
+  display: flex;
+  justify-content: center;
+  gap: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+}
+
+.sf-labels span {
+  position: relative;
+  padding-bottom: 0.45rem;
+  color: var(--text-tertiary);
+  opacity: 1;
+  transition: color 0.6s ease 0.1s, opacity 0.6s ease 0.1s;
+}
+
+.sf-labels span.is-past {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.sf-labels span.is-on {
+  color: var(--text-primary);
+  opacity: 1;
+}
+
+.sf-labels i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--text-primary);
+}
+
+.sf-readouts {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.sf-readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.sf-readout span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.sf-readout b {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* basediff */
+.sf-diff-foot {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2rem;
+  align-items: end;
+}
+
+.sf-diff-numbers {
+  position: relative;
+  height: 3rem;
+}
+
+.sf-diff-numbers > div {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.sf-big {
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-big.sf-muted {
+  color: var(--text-secondary);
+  margin-left: 0.6rem;
+}
+
+.sf-small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.sf-bars {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sf-bar {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+}
+
+.sf-bar i {
+  height: 5px;
+  position: relative;
+}
+
+.sf-bar em {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+}
+
+.sf-bar b {
+  font-weight: 400;
+  text-align: right;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-verdict {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  border-top: 1px solid color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.sf-verdict b {
+  color: var(--text-primary);
+  letter-spacing: 0.18em;
+  font-weight: 600;
+}
+
+/* Check and Retry */
+.sf-arms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.sf-arm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sf-arm-value {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-arm-label {
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.sf-renders {
+  height: 1.1rem;
+  margin-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sf-renders i {
+  width: 7px;
+  height: 5px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 1px;
+}
+
+.sf-renders span {
+  margin-left: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-tertiary);
+}
+
+.sf-bracket {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 1.1rem;
+  margin-top: -0.6rem;
+}
+
+.sf-bracket i {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+  margin: 0 12%;
+  height: 6px;
+  border: 1px solid var(--text-tertiary);
+  border-top: 0;
+}
+
+.sf-bracket span {
+  grid-column: 3 / span 2;
+  grid-row: 2;
+  margin-top: 0.55rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-primary);
+}
+
+.pw-copies {
+  min-height: 7rem;
+}
+
+/* ---- the opening card: a contents list ---- */
+.pw-contents {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 6vh;
+}
+
+.pw-contents li {
+  border-top: 1px solid color-mix(in srgb, var(--text-tertiary) 40%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.pw-contents li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--text-tertiary) 40%, transparent);
+}
+
+.pw-stage.is-intro .pw-contents li {
+  opacity: 1;
+  animation: pw-fade 0.9s ease calc(0.25s + var(--i) * 0.07s) both;
+}
+
+/* leaving the opening card, the rows fade where they are */
+.pw-stage:not(.is-intro) .pw-contents li {
+  animation: pw-fade-out 0.35s ease both;
+}
+
+@keyframes pw-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* the row the name is flying back into is there from the start, so the name is never hidden */
+.pw-stage.is-intro .pw-contents li.is-arriving {
+  animation: none;
+}
+
+@keyframes pw-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pw-contents button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* the shared number + name: identical in the list and at the top of a project */
+.pw-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.pw-name em {
+  width: 2.6rem;
+  flex-shrink: 0;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.pw-name span {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.pw-contents-main {
+  display: inline-flex;
+  align-items: baseline;
+  transition: transform 0.5s var(--ease-slow);
+}
+
+.pw-contents-main i {
+  font-style: normal;
+  margin-left: 0.6rem;
+  color: var(--text-tertiary);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pw-contents-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  transition: color 0.4s ease;
+}
+
+.pw-contents button:hover .pw-contents-main {
+  transform: translateX(6px);
+}
+
+.pw-contents button:hover .pw-contents-main i {
+  opacity: 1;
+}
+
+.pw-contents button:hover .pw-contents-tag {
+  color: var(--text-secondary);
+}
+
+.pw-contents button:focus-visible {
+  outline: 1px solid var(--text-secondary);
+  outline-offset: 2px;
+}
+
+.pw-stage.is-intro .pw-index {
+  opacity: 0.55;
+}
+
+.pw-index {
+  transition: opacity 0.8s ease;
+}
+
+/* ---- quieter stage: one idea at a time ---- */
+
+.pw-foot {
+  /* "Code ↗" sits at the end of the project's name line, as on phones */
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: auto;
+}
+
+.pw-foot-item {
+  inset: 0.3rem 0 auto auto;
+  justify-content: flex-end;
+}
+
+/* the index: just the hairlines and numbers; a name appears only when you reach for it */
+.pw-index-title {
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.pw-index button:hover .pw-index-title,
+.pw-index button:focus-visible .pw-index-title {
+  opacity: 1;
+  transform: none;
+}
+
+.pw-index-name {
+  overflow: visible;
+}
+
+.sf {
+  gap: 2rem;
+}
+
+.sf-note {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* ---- the handoff: opening card <-> a project's first beat ----
+ * The name travels (framer-motion); everything else crossfades in place, arriving with a short,
+ * soft rise instead of the full-screen slide. Keyframes, not transitions, so arrivals always start
+ * from the same small offset no matter where the element was. */
+@keyframes pw-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pw-stage.is-handoff .pw-titles {
+  overflow: visible;
+  clip-path: none;
+}
+
+.pw-stage.is-handoff .pw-title {
+  transform: none;
+  opacity: 1;
+  transition: visibility 0s linear 0.9s;
+}
+
+.pw-stage.is-handoff .pw-title.is-current {
+  transition: none;
+}
+
+.pw-stage.is-handoff .pw-title:not(.is-current) .pw-kicker {
+  visibility: hidden;
+}
+
+.pw-stage.is-handoff .pw-title h3 {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pw-stage.is-handoff .pw-title.is-current h3 {
+  opacity: 1;
+  animation: pw-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.pw-stage.is-handoff .pw-title.is-current .pw-kicker-intro {
+  animation: pw-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+/* figures crossfade instead of wiping, so nothing crops the travelling name */
+.pw-stage.is-handoff .pw-figure {
+  clip-path: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pw-stage.is-handoff .pw-figure.is-current {
+  opacity: 1;
+  transition: none;
+  animation: pw-fade 0.9s ease 0.35s both;
+}
+
+/* the contents list doesn't fade as a whole: its rows do, and the travelling name must stay visible */
+.pw-stage.is-handoff .pw-figure--intro.is-current {
+  animation: none;
+}
+
+.pw-stage.is-handoff .pw-statement {
+  transform: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.9s;
+}
+
+.pw-stage.is-handoff .pw-statement.is-current {
+  transition: none;
+  animation: pw-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-stage.is-intro .pw-contents li,
+  .pw-stage.is-handoff .pw-figure.is-current,
+  .pw-stage.is-handoff .pw-title.is-current h3,
+  .pw-stage.is-handoff .pw-statement.is-current,
+  .pw-stage.is-handoff .pw-title.is-current .pw-kicker-intro {
+    animation: none;
+  }
+
+  .pw-contents li,
+  .pw-statement,
+  .pw-title,
+  .pw-figure,
+  .pw-foot-item,
+  .pw-foot-item.is-current,
+  .pw-index-segs i::after,
+  .sf * {
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Thesis (shown with ?work=pinned): one line, set like an epigraph
+ * ------------------------------------------------------------------ */
+.thesis {
+  align-items: baseline;
+  padding: 22vh 5vw 34vh;
+}
+
+.thesis-label {
+  grid-column: 2 / span 3;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.thesis-line {
+  grid-column: 5 / span 6;
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 @media (max-width: 768px) {
-  .work-section {
-    padding-bottom: 13vh;
-  }
-
-  .work-divider {
-    height: 16vh;
-  }
-
-  .selected-work-title {
-    font-size: 1.9rem !important;
+  .thesis {
+    padding: 14vh 2.5rem 20vh;
+    row-gap: 1.5rem;
   }
 }
 
+/* ------------------------------------------------------------------
+ * Selected Work on phones (PhoneWork.tsx): free scrolling chapters.
+ * The figure sticks near the top while the sentences scroll past beneath.
+ * ------------------------------------------------------------------ */
+.ph {
+  max-width: 600px; /* tablets keep phone proportions: figures at full size, comfortable lines */
+  margin-inline: auto;
+  /* the page's background around the chapters, measured: close to its lighter centre colour */
+  --ph-paper: color-mix(in srgb, var(--bg-center) 78%, var(--bg-edge));
+  --ph-top: 84px; /* clears the navigation */
+  --ph-hang: 12.5rem; /* the longest last sentence plus the figure's fade */
+  padding: 0 24px;
+}
+
+/* the opening */
+.ph-intro {
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10svh 0 6svh;
+}
+
+.ph-label,
+.ph-name em,
+.ph-contents em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.ph-intro h2 {
+  margin-top: 1rem;
+  font-size: 2.55rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--text-primary);
+}
+
+.ph-lede {
+  margin-top: 1.1rem;
+  max-width: 22em;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.ph-contents {
+  list-style: none;
+  margin-top: 3.2rem;
+}
+
+.ph-contents li {
+  border-top: 1px solid color-mix(in srgb, var(--text-tertiary) 40%, transparent);
+}
+
+.ph-contents li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--text-tertiary) 40%, transparent);
+}
+
+.ph-contents button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  font: inherit;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  text-align: left;
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ph-contents em {
+  width: 1.6rem;
+}
+
+/* a chapter */
+.ph-chapter {
+  padding-top: 24svh;
+}
+
+.ph-name {
+  scroll-margin-top: 104px;
+}
+
+.ph-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.ph-name > span {
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.ph-name a {
+  margin: -0.8rem 0 -0.8rem auto;
+  padding: 0.8rem 0 0.8rem 1rem; /* a thumb-sized target around a small label */
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ph-headline {
+  margin-top: 1.1rem;
+  font-size: 1.72rem;
+  font-weight: 400;
+  line-height: 1.17;
+  letter-spacing: -0.033em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.ph-story {
+  position: relative;
+  display: flow-root; /* keeps the steps' negative margin inside, so it shortens the sticky range */
+  margin-top: 2.8rem;
+  margin-bottom: var(--ph-hang);
+}
+
+/* the figure: stuck below the navigation while its sentences pass; opaque, so text slips under it */
+.ph-figure {
+  position: sticky;
+  top: var(--ph-top);
+  z-index: 1;
+  height: 46svh;
+  margin: 0 -24px; /* full-bleed, so the paper has no side edges to show */
+  background: var(--ph-paper);
+}
+
+[data-theme='dark'] .ph {
+  --ph-paper: var(--bg-edge);
+}
+
+.ph-figure::before,
+.ph-figure::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.ph-figure::before {
+  bottom: 100%;
+  height: var(--ph-top);
+  background: var(--ph-paper);
+  opacity: 0;
+}
+
+/* only once stuck: never over the headline above it */
+.ph-figure.is-stuck::before {
+  opacity: 1;
+}
+
+.ph-figure::after {
+  top: 100%;
+  height: 4rem;
+  background: linear-gradient(to bottom, var(--ph-paper), transparent);
+}
+
+.ph-figure .pw-fit {
+  inset: 0.9rem 24px 0.8rem;
+}
+
+/* the upright route is tall: cap the drawing, not the whole figure, so its labels stay full size */
+.ph-figure .sf-svg--tall {
+  height: 30svh;
+}
+
+/* the sentences: one in focus at a time */
+.ph-steps {
+  /*
+   * The last sentence hangs past the end of the story, so the figure lets go (a sticky element
+   * releases when its container ends) while that sentence is still fully in view beneath it.
+   */
+  padding-top: 3.5svh;
+  margin-bottom: calc(-1 * var(--ph-hang));
+}
+
+.ph-step {
+  min-height: 26svh;
+  max-width: 24em;
+  font-size: 1.06rem;
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+  color: var(--text-tertiary);
+  transition: color 0.6s ease;
+}
+
+.ph-step.is-current {
+  color: var(--text-primary);
+}
+
+.ph-step.is-past {
+  opacity: 0;
+  transition: opacity 0.35s ease, color 0.6s ease;
+}
+
+.ph-step:last-child {
+  min-height: 0;
+}
+
+/* figures at phone size: true-size type, a little more of it, tighter spacing */
+.ph-figure .sf {
+  gap: 1rem;
+}
+
+.ph-figure .sf-labels {
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.ph-figure .sf-readouts {
+  gap: 1.5rem;
+}
+
+.ph-figure .sf-svg text[font-size='10'],
+.ph-figure .sf-svg text[font-size='10.5'] {
+  font-size: 15px;
+}
+
+.ph-figure .sf-svg text[font-size='9'],
+.ph-figure .sf-svg text[font-size='8.5'] {
+  font-size: 13.5px;
+}
+
+.ph-figure .sf-diff-foot {
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+.ph-figure .sf-arms,
+.ph-figure .sf-bracket {
+  column-gap: 0.55rem;
+}
+
+.ph-figure .sf-arm-value {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.ph-figure .sf-arm-label {
+  font-size: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-step,
+  .ph-step.is-past,
+  .ph-step.is-current {
+    transition: none;
+  }
+}
+
+/* the thesis on phones: label above the line, not squeezed beside it */
 @media (max-width: 768px) {
-  .work-figure {
-    margin-top: 2.75rem !important;
+  .thesis-label,
+  .thesis-line {
+    grid-column: 1 / -1;
+  }
+
+  .thesis-line {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+}
+
+/* "Back to top" at the very end of the homepage: as quiet as the links above it */
+.back-to-top {
+  /* pinned near the bottom edge of the contact screen; type comes from .meta-tiny like the links */
+  position: absolute;
+  left: 50%;
+  bottom: max(1.5rem, 4vh);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 0.6rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  transition: color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-to-top span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-slow);
+}
+
+.back-to-top:hover {
+  color: var(--text-primary);
+}
+
+.back-to-top:hover span {
+  transform: translateY(-2px);
+}
+
+.back-to-top:focus-visible {
+  outline: 1px solid var(--text-secondary);
+  outline-offset: 4px;
+}
+
+/* keyboard focus, for controls that had none */
+.theme-toggle:focus-visible,
+.email-break:focus-visible {
+  outline: 1px solid var(--text-secondary);
+  outline-offset: 4px;
+}
+
+.theme-toggle:focus:not(:focus-visible),
+.email-break:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* the smallest phones: the email's first half stays on one line */
+@media (max-width: 380px) {
+  .email-break {
+    font-size: clamp(1.2rem, 6.6vw, 1.6rem) !important;
   }
 }

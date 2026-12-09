@@ -32,7 +32,7 @@ export const Hero: React.FC = () => {
             }}
           >
             <p className="text-body-dense" style={{ color: 'var(--text-secondary)' }}>
-              Software Engineer.
+              Engineer.
             </p>
           </motion.div>
         </div>

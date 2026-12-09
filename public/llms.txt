@@ -1,12 +1,12 @@
 # Angad Sankhla
 
-> Angad Sankhla is an Applied AI Engineer working on retrieval systems, AI infrastructure, and LLM evaluation. This site (ayeangad.xyz) is his portfolio: selected projects, technical writing, a code archive, and his resume.
+> Angad Sankhla is an engineer working on retrieval systems, AI infrastructure, and LLM evaluation. This site (ayeangad.xyz) is his portfolio: selected projects, technical writing, a code archive, and his resume.
 
 Angad currently works on applied AI at Urumi AI. His work centres on measuring whether AI systems actually work: pre-registered evaluations, paired regression gates for model swaps, retrieval benchmarks, and specialist models trained from production traces. He is the second-largest contributor to [Otta](https://github.com/UrumiAI/otta.sh), an open-source commerce layer for Cloudflare's EmDash CMS.
 
 ## Pages
 
-- [Home](https://ayeangad.xyz/): Overview, bio, and selected work.
+- [Home](https://ayeangad.xyz/): Overview, thesis, and selected work.
 - [Resume](https://ayeangad.xyz/resume): Experience, skills, and projects.
 - [Resume (PDF)](https://ayeangad.xyz/resume/Angad_Sankhla_Resume.pdf): Downloadable one-page resume.
 - [Writing](https://ayeangad.xyz/writing): Technical articles on retrieval, agents, and AI engineering.
@@ -17,15 +17,19 @@ Angad currently works on applied AI at Urumi AI. His work centres on measuring w
 - [What Actually Deserves to Be in the Context Window](https://ayeangad.xyz/writing/context-os): Lessons from building ContextOS, a hybrid retrieval and planning pipeline for context engineering and agent memory.
 - [What I Learned Building an Evaluation Framework for RAG](https://ayeangad.xyz/writing/retrieval-arena): Comparing BM25, vector search, hybrid retrieval, and LLM-as-a-judge under identical conditions.
 
-## Projects
+## Selected work
 
-- [Tacit Routes](https://github.com/ayeangad/tacit-routes): A 147k-weight model that predicts how Amazon drivers order their stops, beating Claude Opus 5.5 in a pre-registered evaluation.
-- [Check and Retry](https://github.com/ayeangad/check-and-retry): What self-checking and retrying does for image-workflow agents on real ComfyUI.
-- [basediff](https://github.com/ayeangad/basediff): Paired regression gate for swapping the model under a working system.
-- [Trace-to-Specialist](https://github.com/ayeangad/Trace-to-Specialist): Trace mining, model routing, and SFT + GRPO specialist training.
-- [CacheSpeech](https://github.com/ayeangad/CacheSpeech): Cache-aware streaming ASR inference study.
-- [ContextOS](https://github.com/ayeangad/ContextOS): Token-budget-aware context orchestration and retrieval for long-horizon LLM agents.
-- [Retrieval Arena](https://ayeangad.xyz/writing/retrieval-arena): An evaluation framework comparing chunking and retrieval strategies.
+- [Tacit Routes](https://github.com/ayeangad/tacit-routes): A 147k-weight model, trained on a laptop CPU from 5,762 past routes, that puts an Amazon driver’s stops in order. On 500 unseen routes it beat Opus 5.5 at max effort used directly as the model, at ~8,000× lower cost; when Opus wrote its own program instead, that program won.
+- [basediff](https://github.com/ayeangad/basediff): Shows what upgrading a fine-tuned model will quietly break. Rebuilding a payments model, the best rebuild scored 11 points higher yet broke 79 of 600 tickets that used to work, six times the seed noise.
+- [Trace-to-Specialist](https://github.com/ayeangad/Trace-to-Specialist): From AI usage logs to a 3B specialist: mines usage traces into tasks and routes each to the cheapest model that clears a 90% bar. Fine-tuned, a 3B model solves 96% of tasks from unseen companies; reinforcement learning on top added nothing.
+- [Check and Retry](https://github.com/ayeangad/check-and-retry): Self-checking image-workflow agents on real ComfyUI: a check that says how to fix the problem took brief compliance from 9% to 88%, and checking the plan first matched it with half the renders.
+- [CacheSpeech](https://github.com/ayeangad/CacheSpeech): Cache-aware streaming speech recognition: carrying the encoder’s state between chunks cuts encoded frames by 75–98%, for a modest 1.07–1.25× wall-clock speedup.
+- [Centralised Exchange](https://github.com/ayeangad/Centralised-Exchange): A matching engine for spot and perpetual markets, exploring how an exchange fills orders against its book.
+
+## Earlier projects (archive and writing)
+
+- [ContextOS](https://github.com/ayeangad/ContextOS): Token-budget-aware context orchestration and retrieval for long-horizon LLM agents. Written up in the context-window article above.
+- [Retrieval Arena](https://ayeangad.xyz/writing/retrieval-arena): An evaluation framework comparing chunking and retrieval strategies. Written up in the RAG evaluation article above.
 
 ## Contact
 

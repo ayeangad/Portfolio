@@ -9,9 +9,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="mask-icon" href="/favicon.svg" color="#151514" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <title data-static-seo>Angad Sankhla — Engineer</title>
@@ -46,7 +44,7 @@
           "alternateName": "Ayeangad",
           "url": "https://ayeangad.xyz/",
           "image": "https://ayeangad.xyz/og-image.png",
-          "jobTitle": "Applied AI Engineer",
+          "jobTitle": "Engineer",
           "worksFor": { "@type": "Organization", "name": "Urumi AI", "url": "https://urumi.ai/" },
           "knowsAbout": ["Retrieval systems", "AI infrastructure", "LLM evaluation", "Context engineering", "Distributed systems"],
           "sameAs": [
@@ -69,6 +67,11 @@
       })();
     </script>
     <style>
+      /* Self-hosted fonts (latin subset): no third-party render-blocking request. */
+      @font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/fonts/instrument-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'Instrument Sans'; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/instrument-sans-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/ibm-plex-mono-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
       html[data-theme='light'] { background-color: #F1EFE9; }
       html[data-theme='dark'] { background-color: #151514; }
       body { margin: 0; background-color: transparent; }
@@ -78,7 +81,7 @@
     <div id="root"></div>
     <noscript>
       <main>
-        <h1>Angad Sankhla — Applied AI Engineer</h1>
+        <h1>Angad Sankhla — Engineer</h1>
         <p>Engineer specializing in retrieval systems, AI infrastructure, and LLM evaluation. Currently at <a href="https://urumi.ai/">Urumi AI</a>.</p>
         <nav aria-label="Site">
           <ul>
@@ -95,11 +98,12 @@
         </ul>
         <h2>Selected projects</h2>
         <ul>
-          <li><a href="https://github.com/ayeangad/tacit-routes">Tacit Routes</a> — a 147k-weight model predicting how delivery drivers order their stops.</li>
-          <li><a href="https://github.com/ayeangad/basediff">basediff</a> — paired regression gate for swapping the model under a working system.</li>
-          <li><a href="https://github.com/ayeangad/check-and-retry">Check and Retry</a> — self-checking and retrying for image-workflow agents.</li>
-          <li><a href="https://github.com/ayeangad/Trace-to-Specialist">Trace-to-Specialist</a> — trace mining, model routing, SFT + GRPO specialists.</li>
-          <li><a href="https://github.com/ayeangad/ContextOS">ContextOS</a> — token-budget-aware context orchestration for LLM agents.</li>
+          <li><a href="https://github.com/ayeangad/tacit-routes">Tacit Routes</a> — I beat Opus 5.5 at max effort with a model trained on my laptop’s CPU.</li>
+          <li><a href="https://github.com/ayeangad/basediff">basediff</a> — Upgrading your fine-tuned model? basediff shows what it will quietly break.</li>
+          <li><a href="https://github.com/ayeangad/Trace-to-Specialist">Trace-to-Specialist</a> — From AI usage logs to a 3B model that solves 96% of the tasks.</li>
+          <li><a href="https://github.com/ayeangad/check-and-retry">Check and Retry</a> — Telling an image agent how to fix its own mistakes took it from 9% to 88%.</li>
+          <li><a href="https://github.com/ayeangad/CacheSpeech">CacheSpeech</a> — Without a cache, streaming speech recognition redoes up to 98% of its encoder work.</li>
+          <li><a href="https://github.com/ayeangad/Centralised-Exchange">Centralised Exchange</a> — Inside an exchange: a matching engine for spot and perpetual markets.</li>
         </ul>
         <p><a href="https://github.com/ayeangad">GitHub</a> · <a href="https://linkedin.com/in/angad-sankhla">LinkedIn</a> · <a href="https://twitter.com/ayeangad">X / Twitter</a></p>
       </main>

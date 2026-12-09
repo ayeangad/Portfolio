@@ -15,7 +15,8 @@ export const ReadingProgress: React.FC = () => {
 
   // Hook into scrollYProgress to update the percentage display safely
   useEffect(() => {
-    return scrollYProgress.onChange((latest) => {
+    // `.on('change')` returns its own unsubscribe, which the effect hands back as cleanup.
+    return scrollYProgress.on('change', (latest) => {
       setPercentage(Math.round(latest * 100));
 
       // Show indicator

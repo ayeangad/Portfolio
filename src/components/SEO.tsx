@@ -50,7 +50,7 @@ export const SEO: React.FC<SEOProps> = ({
     "alternateName": "Ayeangad",
     "url": "https://ayeangad.xyz/",
     "image": "https://ayeangad.xyz/og-image.png",
-    "jobTitle": "Applied AI Engineer",
+    "jobTitle": "Engineer",
     "worksFor": { "@type": "Organization", "name": "Urumi AI", "url": "https://urumi.ai/" },
     "knowsAbout": ["Retrieval systems", "AI infrastructure", "LLM evaluation", "Context engineering", "Distributed systems"],
     "description": "Engineer specializing in Retrieval Systems, AI Infrastructure, and LLM Evaluation.",

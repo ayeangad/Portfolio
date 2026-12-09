@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PeekingElf, ChristmasSignoff } from './christmas/ChristmasBits';
 import { ChampagneToast, NewYearSignoff } from './christmas/NewYearBits';
+import { scrollToTop } from '../utils/scrollToTop';
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -13,7 +14,7 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section style={{ height: '100vh', display: 'flex', alignItems: 'center', width: '100%' }}>
+    <section style={{ height: '100vh', display: 'flex', alignItems: 'center', width: '100%', position: 'relative' }}>
       
       <div className="grid-container" style={{ width: '100%' }}>
         
@@ -49,7 +50,6 @@ export const Contact: React.FC = () => {
                 color: 'var(--text-primary)',
                 fontFamily: 'inherit',
                 letterSpacing: '-0.02em',
-                outline: 'none',
               }}
             >
               contact.angadsankhla<br className="mobile-break" />@gmail.com
@@ -73,6 +73,10 @@ export const Contact: React.FC = () => {
 
         </div>
       </div>
+      {/* Outside the centred block, so the email stays in the middle of the screen */}
+      <button type="button" className="meta-tiny back-to-top" onClick={scrollToTop}>
+        Back to top <span aria-hidden>↑</span>
+      </button>
     </section>
   );
 };

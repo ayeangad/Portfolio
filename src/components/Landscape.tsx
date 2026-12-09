@@ -1277,19 +1277,6 @@ export const Landscape: React.FC = () => {
         </motion.span>
       )}
       <AnimatePresence>
-        {seedLabel !== null && (
-          <motion.span
-            key={seedLabel}
-            className="meta-tiny"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            style={{ position: 'absolute', right: '0.6rem', bottom: '0.5rem', zIndex: 11, pointerEvents: 'none', fontVariantNumeric: 'tabular-nums' }}
-          >
-            SEED {seedLabel}
-          </motion.span>
-        )}
       </AnimatePresence>
     </>
   );
