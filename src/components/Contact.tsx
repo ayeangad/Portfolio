@@ -3,6 +3,10 @@ import { motion } from 'framer-motion';
 import { PeekingElf, ChristmasSignoff } from './christmas/ChristmasBits';
 import { ChampagneToast, NewYearSignoff } from './christmas/NewYearBits';
 import { scrollToTop } from '../utils/scrollToTop';
+import { SLOPE_ON } from './slope/room';
+
+// With the slope on, the way back up is the chairlift (unless motion is turned down).
+const hasLift = () => SLOPE_ON && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -28,7 +32,7 @@ export const Contact: React.FC = () => {
             style={{ textAlign: 'center', width: '100%' }}
           >
             {/* Subtle editorial divider */}
-            <div style={{ position: 'relative', marginBottom: '5rem' }}>
+            <div data-slope="cabin" style={{ position: 'relative', marginBottom: '5rem' }}>
               <PeekingElf />
               <ChampagneToast />
               <div style={{ width: '100%', height: '1px', backgroundColor: 'var(--text-tertiary)', opacity: 0.2 }} />
@@ -74,8 +78,8 @@ export const Contact: React.FC = () => {
         </div>
       </div>
       {/* Outside the centred block, so the email stays in the middle of the screen */}
-      <button type="button" className="meta-tiny back-to-top" onClick={scrollToTop}>
-        Back to top <span aria-hidden>↑</span>
+      <button type="button" className="meta-tiny back-to-top" onClick={() => (hasLift() ? window.dispatchEvent(new Event('slope-lift')) : scrollToTop())}>
+        {hasLift() ? 'Take the lift up' : 'Back to top'} <span aria-hidden>↑</span>
       </button>
     </section>
   );

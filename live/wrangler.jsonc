@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slope-live",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "send_metrics": false,
+  // New Workers log every request by default, and a request carries the visitor's address.
+  "observability": { "enabled": false },
+  "vars": {
+    "PER_ADDRESS": 8, // most sockets from one network address
+    "TOTAL": 600, // most sockets altogether
+    "SILENT_SECONDS": 300 // the page pings every 25 seconds, or every minute from a background tab
+  },
+  "durable_objects": { "bindings": [{ "name": "SLOPE", "class_name": "Slope" }] },
+  // The free plan only has the SQLite kind of Durable Object.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Slope"] }]
+}

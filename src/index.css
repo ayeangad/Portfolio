@@ -1835,3 +1835,78 @@ body {
     font-size: clamp(1.2rem, 6.6vw, 1.6rem) !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   The slope report, under the landscape (prototype: ski down the page).
+   Hangs below the frame without taking space, so the hero stays centred.
+   ------------------------------------------------------------------ */
+.slope-report {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 0;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.55rem;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.slope-report header,
+.slope-report footer,
+.slope-report li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.slope-report header,
+.slope-report footer {
+  justify-content: space-between;
+}
+
+.slope-report header {
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-tertiary) 35%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.slope-report ul {
+  list-style: none;
+  padding: 0.3rem 0;
+}
+
+.slope-report li {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.slope-report li i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+}
+
+.slope-report li b {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.slope-report li span {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slope-report .is-earlier b,
+.slope-report .is-earlier i {
+  opacity: 0.55;
+}
+
+.slope-report footer {
+  padding-top: 0.2rem;
+  border-top: 1px solid color-mix(in srgb, var(--text-tertiary) 35%, transparent);
+}

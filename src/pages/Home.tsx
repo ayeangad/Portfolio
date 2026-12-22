@@ -8,6 +8,8 @@ import { Thesis } from '../components/Thesis';
 import { Contact } from '../components/Contact';
 import { easeLuxury } from '../utils/animations';
 import { PinnedWorkPreview } from '../components/projects/PinnedWork';
+import { SLOPE_ON } from '../components/slope/room';
+import { Slope } from '../components/slope/Slope';
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 20, filter: 'blur(4px)' },
@@ -41,6 +43,7 @@ export const Home: React.FC = () => {
       <div className="spacer-large" />
 
       <Contact />
+      {SLOPE_ON && <Slope />}
     </motion.main>
   );
 };

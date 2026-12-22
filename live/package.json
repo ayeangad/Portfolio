@@ -1,0 +1,16 @@
+{
+  "name": "slope-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --var ALLOW_LOCALHOST:1",
+    "test": "node test.mjs",
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "~6.0.2",
+    "wrangler": "^4.177.0",
+    "ws": "^8.23.4"
+  }
+}

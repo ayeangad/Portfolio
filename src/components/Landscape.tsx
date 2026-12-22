@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { useTheme } from './ThemeContext';
 import { currentSeason, currentOccasion, kindFor, countFor, makeParticle, stepParticle, drawParticle } from './particles';
 import type { Particle, Kind } from './particles';
+import { SLOPE_ON } from './slope/room';
+import { SlopeReport } from './slope/SlopeReport';
 
 const HOME_SEED = 8888;
 
@@ -1475,6 +1477,7 @@ export const Landscape: React.FC = () => {
   return (
     <motion.div
       ref={frameRef}
+      data-slope="summit"
       style={frameBox}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -1482,6 +1485,7 @@ export const Landscape: React.FC = () => {
       onAnimationComplete={() => (returning.current = false)}
     >
       {inner}
+      {SLOPE_ON && <SlopeReport />}
     </motion.div>
   );
 };
