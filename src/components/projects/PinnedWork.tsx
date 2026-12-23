@@ -353,7 +353,7 @@ export const PinnedWork: React.FC = () => {
                         <NameTag p={p} shared={i === pi && beat === FIRST_BEAT[i] && calm} />
                       )}
                     </p>
-                    <h3>{p.headline}</h3>
+                    <h2>{p.headline}</h2>
                   </div>
                 );
               })}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 
@@ -17,11 +17,20 @@ const pageVariants: Variants = {
   exit: { opacity: 0, y: -20, filter: 'blur(4px)', transition: { duration: 0.8, ease: easeLuxury } }
 };
 
+// The first page of a visit is there from the first frame; only moving between pages fades. Text that
+// starts at opacity 0 isn't counted as the largest contentful paint until its fade is over, about 4 s
+// in, and PageSpeed often stops recording before that (its NO_LCP error).
+let firstPage = window.location.pathname === '/';
+
 export const Home: React.FC = () => {
+  useEffect(() => {
+    firstPage = false;
+  }, []);
+
   return (
     <motion.main
       variants={pageVariants}
-      initial="initial"
+      initial={firstPage ? false : 'initial'}
       animate="animate"
       exit="exit"
     >

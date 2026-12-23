@@ -1,3 +1,7 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  Cross-Origin-Opener-Policy: same-origin
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

@@ -706,7 +706,7 @@ body {
   color: var(--text-tertiary);
 }
 
-.pw-title h3 {
+.pw-title h2 {
   font-size: clamp(1.7rem, 2.3vw, 2.3rem);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -720,7 +720,7 @@ body {
   justify-content: flex-end;
 }
 
-.pw-title--intro h3 {
+.pw-title--intro h2 {
   font-size: clamp(2.6rem, 4.4vw, 3.6rem);
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -1404,12 +1404,12 @@ body {
   visibility: hidden;
 }
 
-.pw-stage.is-handoff .pw-title h3 {
+.pw-stage.is-handoff .pw-title h2 {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-.pw-stage.is-handoff .pw-title.is-current h3 {
+.pw-stage.is-handoff .pw-title.is-current h2 {
   opacity: 1;
   animation: pw-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
 }
@@ -1449,7 +1449,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .pw-stage.is-intro .pw-contents li,
   .pw-stage.is-handoff .pw-figure.is-current,
-  .pw-stage.is-handoff .pw-title.is-current h3,
+  .pw-stage.is-handoff .pw-title.is-current h2,
   .pw-stage.is-handoff .pw-statement.is-current,
   .pw-stage.is-handoff .pw-title.is-current .pw-kicker-intro {
     animation: none;
